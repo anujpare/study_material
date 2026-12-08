@@ -115,7 +115,7 @@
     const left=read(el,'left'),right=100-left,net=(left-right)/10;
     let b=rect(22,34,147,102,'#e1efe6',8)+rect(191,34,147,102,'#edf2f7',8)+path('M180 31V139','#71877a',2,'4 4');
     [[0,left],[1,right]].forEach(([side,count])=>{
-      for(let i=0;i<Math.round(count/4);i++)b+=circle(37+side*169+(i%7)*18,53+Math.floor(i/7)*21,4,side===0?GREEN:BLUE);
+      for(let i=0;i<count;i++)b+=circle(33+side*169+(i%10)*13,44+Math.floor(i/10)*9,2.5,side===0?GREEN:BLUE);
     });
     b+=text(95,23,left+' molecules','middle')+text(264,23,right+' molecules','middle')+text(180,162,fmt(left/10)+' rightward; '+fmt(right/10)+' leftward','middle')+text(180,190,'Expected crossings in one interval','middle');
     return {svg:svg('Unequal populations produce net movement with equal crossing probabilities',b,210),

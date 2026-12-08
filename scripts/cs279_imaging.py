@@ -77,7 +77,7 @@ add(6,1,'When smoothing erases the event',
 add(6,2,'A filter makes every cell brighter',
     '<p>An image region has brightness 12 at every pixel. After a 3-by-3 smoothing filter, every interior pixel becomes 108. The programmer says this is harmless smoothing. What went wrong, and how would you repair it?</p>',
     r'''<p>A grayscale image stores one brightness value for each horizontal and vertical position. A <strong>two-dimensional convolution</strong> replaces each pixel by a weighted sum of surrounding pixels. The small array of weights is called the <strong>kernel</strong>.</p>
-<p>Here the programmer added nine values of 12, rather than taking their average. The kernel evidently contains nine ones. A constant region therefore becomes \(9\times12=108\): the filter changes brightness as well as smoothing.</p>'''+
+<p>Here the programmer added nine values of 12, rather than taking their average. A likely mistake is using nine ones; more generally, the weights sum to nine. A constant region therefore becomes \(9\times12=108\): the filter changes brightness as well as smoothing.</p>'''+
     table(['Kernel entries','Sum of weights','Output on constant 12'],[['Nine entries of 1','9','108'],['Nine entries of 1/9','1','12'],['Unequal positive weights','1','12']], 'A normalization check using a uniform image')+
     r'''<p>To repair the mean filter, divide each weight by nine. More generally, if the original constant brightness is \(b\), and the kernel entries are \(w_j\), its output is</p>
 <div class="math">\[b_{\mathrm{out}}=b\sum_j w_j.\]</div>
@@ -431,8 +431,8 @@ def flux_counts_svg(left=80):
     body='<rect x="22" y="34" width="147" height="102" rx="8" fill="#e1efe6"/><rect x="191" y="34" width="147" height="102" rx="8" fill="#edf2f7"/>'
     body+='<path d="M180 31V139" stroke="#71877a" stroke-dasharray="4 4"/>'
     for side,count in [(0,left),(1,right)]:
-        for i in range(round(count/4)):
-            body+=f'<circle cx="{37+side*169+(i%7)*18}" cy="{53+(i//7)*21}" r="4" fill="{GREEN if side==0 else BLUE}"/>'
+        for i in range(count):
+            body+=f'<circle cx="{33+side*169+(i%10)*13}" cy="{44+(i//10)*9}" r="2.5" fill="{GREEN if side==0 else BLUE}"/>'
     body+=f'<text x="95" y="23" text-anchor="middle">{left} molecules</text><text x="264" y="23" text-anchor="middle">{right} molecules</text>'
     body+=f'<text x="180" y="162" text-anchor="middle">{left/10:g} rightward; {right/10:g} leftward</text>'
     body+='<text x="180" y="190" text-anchor="middle">Expected crossings in one interval</text>'
@@ -536,7 +536,7 @@ add(9,6,'Why Fick’s law has a minus sign',
     '22–24',['10','11'],['Fick first law','gradient','flux sign','equilibrium motion'],['l09-q01','l09-q04'])
 
 add(9,7,'Zero flux at a minimum, yet concentration rises',
-    '<p>A smooth concentration profile has a local minimum. Its slope is zero at the exact minimum, so Fick’s first law gives zero flux there. A student concludes the concentration cannot change there. Why is that conclusion wrong?',
+    '<p>A smooth concentration profile has a rounded local minimum with positive curvature. Its slope is zero at the exact minimum, so Fick’s first law gives zero flux there. A student concludes the concentration cannot change there. Why is that conclusion wrong?',
     r'''<p>Fick’s first law describes the flow <em>across a location</em>. The concentration in a small region changes according to the difference between flow entering and flow leaving that region. Zero flux at its center does not imply zero inflow through both sides.</p>
 <p>At a local minimum, concentration is higher on either side. Molecules flow toward the minimum from the left and from the right. The central region therefore gains molecules even though the flux changes direction and passes through zero at its center.</p>'''+
     figure('A low-concentration region receives diffusive flow from both neighbors',
@@ -547,7 +547,7 @@ add(9,7,'Zero flux at a minimum, yet concentration rises',
       'A three-region schematic of a smooth concentration valley. The central concentration rises while nearby higher regions lose molecules.',180)+
     r'''<p>Conservation of molecules is written as \(\partial c/\partial t=-\partial J/\partial x\): concentration \(c\) rises when flux \(J\) decreases from the left side to the right side. Substituting \(J=-D\,\partial c/\partial x\), for constant \(D\), gives <strong>Fick’s second law</strong>:</p>
 <div class="math">\[\frac{\partial c}{\partial t}=D\,\frac{\partial^2c}{\partial x^2}.\]</div>
-<p>The second derivative describes how the slope changes with position. At a smooth valley it is positive, so concentration rises; at a peak it is negative, so concentration falls. The first derivative alone does not determine this change.</p>
+<p>The second derivative describes how the slope changes with position. At this rounded valley it is positive, so concentration rises; at a rounded peak with negative curvature, concentration falls. The first derivative alone does not determine this change.</p>
 <p>In three dimensions, curvature contributions from all three coordinate directions add. To predict an entire simulation, the initial concentration and boundary conditions must also be specified: a reflecting wall and a maintained reservoir produce different evolutions.</p>''',
     '25–28',['11'],['conservation','Fick second law','curvature','boundary conditions'],['l09-q06'])
 

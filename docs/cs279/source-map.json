@@ -155,7 +155,7 @@
     "requires": [
       "l02-q02"
     ],
-    "words": 279,
+    "words": 289,
     "interactive": false,
     "figures": 0
   },
@@ -431,7 +431,7 @@
     "requires": [
       "l03-q06"
     ],
-    "words": 246,
+    "words": 249,
     "interactive": true,
     "figures": 1
   },
@@ -460,7 +460,7 @@
       "l03-q06",
       "l03-q07"
     ],
-    "words": 282,
+    "words": 291,
     "interactive": true,
     "figures": 1
   },
@@ -681,9 +681,9 @@
       "l03-q05",
       "l04-q04"
     ],
-    "words": 278,
+    "words": 289,
     "interactive": false,
-    "figures": 1
+    "figures": 0
   },
   {
     "number": 26,
@@ -795,7 +795,7 @@
       "l02-q07",
       "l05-q01"
     ],
-    "words": 274,
+    "words": 273,
     "interactive": false,
     "figures": 1
   },
@@ -1048,7 +1048,7 @@
       "l02-q09",
       "l05-q10"
     ],
-    "words": 272,
+    "words": 273,
     "interactive": false,
     "figures": 1
   },
@@ -1157,7 +1157,7 @@
     "requires": [
       "l06-q01"
     ],
-    "words": 263,
+    "words": 271,
     "interactive": false,
     "figures": 0
   },
@@ -1955,7 +1955,7 @@
     "requires": [
       "l09-q06"
     ],
-    "words": 237,
+    "words": 241,
     "interactive": false,
     "figures": 1
   },
@@ -2428,7 +2428,7 @@
     "requires": [
       "l12-q06"
     ],
-    "words": 265,
+    "words": 275,
     "interactive": true,
     "figures": 1
   },
@@ -2691,7 +2691,7 @@
     "sources": [
       {
         "lecture": 14,
-        "pages": "6,9,11–15",
+        "pages": "6,9,11–15,24–27",
         "transcripts": [
           "17"
         ]
@@ -2706,7 +2706,7 @@
     "requires": [
       "l13-q01"
     ],
-    "words": 292,
+    "words": 309,
     "interactive": false,
     "figures": 0
   },
@@ -2746,7 +2746,7 @@
     "sources": [
       {
         "lecture": 14,
-        "pages": "21–23",
+        "pages": "17,21–23",
         "transcripts": [
           "17"
         ]
@@ -2761,7 +2761,7 @@
     "requires": [
       "l14-q02"
     ],
-    "words": 251,
+    "words": 268,
     "interactive": true,
     "figures": 1
   },

@@ -15,6 +15,12 @@
     }
   } catch (_) {}
   let current = null, route = [];
+  // Reset this picker after each use so the current lecture can be restarted.
+  const lecturePlaceholder = document.createElement('option');
+  lecturePlaceholder.value = '';
+  lecturePlaceholder.textContent = 'Choose a lecture…';
+  lecturePlaceholder.disabled = true;
+  $('#lecture-select').prepend(lecturePlaceholder);
   const save = () => { try { localStorage.setItem(key,JSON.stringify(state)); } catch (_) {} };
   const makeRoute = () => state.mode === 'review' ? cards.filter(c => state.marks[c.id] === 'revisit') : [...cards];
   const hashId = () => {try{return decodeURIComponent(location.hash.slice(1));}catch(_){return ''}};
@@ -36,7 +42,13 @@
   function updateMarks(card) {
     const value = state.marks[card.id];
     for (const btn of card.querySelectorAll('[data-mark]')) btn.setAttribute('aria-pressed',String(btn.dataset.mark === value));
-    card.querySelector('.study-status').textContent = value === 'understood' ? 'Marked understood. You can revisit this question at any time.' : value === 'revisit' ? 'Saved for another attempt.' : '';
+    let message = value === 'understood' ? 'Marked understood. You can revisit this question at any time.' : value === 'revisit' ? 'Saved for another attempt.' : '';
+    if (state.mode === 'review' && value !== 'revisit') {
+      const remaining = makeRoute().length;
+      message = (value === 'understood' ? 'Marked understood. ' : 'Removed from the revisit list. ') +
+        (remaining ? remaining + ' question' + (remaining === 1 ? ' remains' : 's remain') + ' to revisit. Use Next to continue.' : 'No questions remain to revisit. You can keep reading this question.');
+    }
+    card.querySelector('.study-status').textContent = message;
   }
   function updateMenu() {
     const marked = cards.filter(c => state.marks[c.id] === 'revisit');
@@ -50,15 +62,34 @@
       link.textContent = `${c.dataset.number}. ${c.dataset.title}`; list.append(link);
     }
     $('#marked-section').hidden = !marked.length;
-    if (current) {$('#lecture-select').value=current.dataset.lecture;$('#question-select').value=current.id;}
+    $('#lecture-select').value='';
+    if (current) $('#question-select').value=current.id;
+  }
+  function navigationTargets() {
+    const i = route.indexOf(current);
+    if (i >= 0) return {previous:route[i-1] || null,next:route[i+1] || null};
+    if (!current || !route.length) return {previous:null,next:null};
+    // A just-completed review stays on screen, but is no longer a navigation stop.
+    const order = cards.indexOf(current);
+    return {
+      previous:route.filter(c=>cards.indexOf(c)<order).at(-1) || null,
+      next:route.find(c=>cards.indexOf(c)>order) || route[0]
+    };
   }
   function updateNav() {
     const i = route.indexOf(current), total = route.length;
-    $('#position').textContent = total ? `${i+1} / ${total}` : '0 / 0';
+    const heldReview = state.mode === 'review' && current && i < 0;
+    $('#position').textContent = heldReview ? total + ' left' : total ? (i+1) + ' / ' + total : '0 / 0';
     const slider = $('#deck-slider'); slider.max = String(Math.max(total,1)); slider.value=String(Math.max(i+1,1)); slider.disabled=!total;
-    slider.setAttribute('aria-valuetext',total ? `Question ${i+1} of ${total}: ${current.dataset.title}` : 'No questions marked to revisit');
-    $('#previous').disabled=i<=0;$('#next').disabled=!total || i>=total-1;
-    $('#bar-title').textContent=total ? `${current.dataset.lectureLabel} · ${current.dataset.title}` : 'CS279 · Nothing marked to revisit';
+    slider.setAttribute('aria-valuetext',heldReview ?
+      (total ? total + ' marked questions remain. Choose one to continue.' : 'No questions remain to revisit') :
+      total ? 'Question ' + (i+1) + ' of ' + total + ': ' + current.dataset.title : 'No questions marked to revisit');
+    const targets = navigationTargets();
+    $('#previous').disabled=!targets.previous;$('#next').disabled=!targets.next;
+    $('#next').setAttribute('aria-label',heldReview && total ? 'Continue to next marked question' : 'Next question');
+    $('#bar-title').textContent=current ?
+      (heldReview && !total ? 'Review complete · ' : current.dataset.lectureLabel + ' · ') + current.dataset.title :
+      'CS279 · Nothing marked to revisit';
     $('#bar-title').title=$('#bar-title').textContent;
     updateMenu();
   }
@@ -83,15 +114,17 @@
   }
   function go(id,{replace=false,all=false,focus=false}={}) {
     if(!byId.has(id))return;
-    if(all || !route.some(c=>c.id===id)){state.mode='all';route=makeRoute();}
+    if(all)state.mode='all';
+    route=makeRoute();
+    if(!route.some(c=>c.id===id)){state.mode='all';route=makeRoute();}
     const hash='#'+id;
     if(location.hash!==hash)history[replace?'replaceState':'pushState'](null,'',hash);
     show(id,{focus});
   }
   function mode(value) {
-    state.mode=value;route=makeRoute();save();
-    if(route.length)go(route.includes(current)?current.id:route[0].id,{replace:true});
-    else show(null);
+    state.mode=value === 'review' ? 'review' : 'all';route=makeRoute();save();
+    if(route.length)go(route.includes(current)?current.id:route[0].id,{replace:true,focus:true});
+    else show(null,{focus:true});
   }
   $('#menu-toggle').addEventListener('click',()=>$('#chapter-menu').hidden?openMenu():closeMenu(true));
   $('#menu-close').addEventListener('click',()=>closeMenu(true));
@@ -101,8 +134,8 @@
   $('#question-select').addEventListener('change',e=>go(e.target.value,{all:true,focus:true}));
   $('#saved-list').addEventListener('click',e=>{const link=e.target.closest('a');if(link){e.preventDefault();go(link.hash.slice(1),{all:true,focus:true});}});
   $('#deck-slider').addEventListener('input',e=>{const c=route[Number(e.target.value)-1];if(c)go(c.id,{replace:true});});
-  $('#previous').addEventListener('click',()=>{const i=route.indexOf(current);if(i>0)go(route[i-1].id,{focus:true});});
-  $('#next').addEventListener('click',()=>{const i=route.indexOf(current);if(i<route.length-1)go(route[i+1].id,{focus:true});});
+  $('#previous').addEventListener('click',()=>{const target=navigationTargets().previous;if(target)go(target.id,{focus:true});});
+  $('#next').addEventListener('click',()=>{const target=navigationTargets().next;if(target)go(target.id,{focus:true});});
   $('#return-all').addEventListener('click',()=>mode('all'));
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!$('#chapter-menu').hidden){closeMenu(true);return;}
@@ -126,16 +159,17 @@
     card.querySelectorAll('[data-mark]').forEach(btn=>btn.addEventListener('click',()=>{
       const value=btn.dataset.mark;
       if(state.marks[card.id]===value)delete state.marks[card.id];else state.marks[card.id]=value;
-      save();updateMarks(card);updateMenu();
-      // Keep the current review readable until the learner moves on or rebuilds the route.
+      if(state.mode==='review')route=makeRoute();
+      save();updateMarks(card);updateNav();
+      // Keep the current answer readable; subsequent navigation uses only remaining reviews.
     }));
   }
   function historyChange(){const id=hashId();if(byId.has(id)){if(!route.some(c=>c.id===id)){state.mode='all';route=makeRoute();}show(id);}else if(location.hash)go(cards[0].id,{replace:true,all:true});}
   window.addEventListener('popstate',historyChange);
   window.addEventListener('hashchange',historyChange);
   const explicit=hashId();
-  if(byId.has(explicit))state.mode='all';
   route=makeRoute();
+  if(byId.has(explicit)&&!route.some(c=>c.id===explicit)){state.mode='all';route=makeRoute();}
   document.documentElement.classList.add('reader-ready');$('#reader').classList.add('enhanced');
   const initial=byId.has(explicit)?explicit:state.last;
   show(initial,{scroll:!!explicit});

@@ -104,9 +104,55 @@ def secondary_fig():
     return fig('Backbone hydrogen bonds organize helices and sheets',b,'The covalent backbone stays continuous. Hydrogen bonds stabilize repeated spatial arrangements; the sketch omits individual atoms.')
 
 
+def hinge_structure():
+    b=text(90,24,'Unbound: open',text_anchor='middle')+text(270,24,'Bound: closed',text_anchor='middle')
+    for hinge,left,right in [((90,135),(43,66),(137,66)),((270,135),(248,66),(292,66))]:
+        b+=line(*hinge,*left,stroke='#357c69',width=34,stroke_linecap='round')
+        b+=line(*hinge,*right,stroke='#5986a1',width=34,stroke_linecap='round')
+        b+=circle(*hinge,8,'#24483d')
+    b+=circle(270,81,9,'#b5743b')+line(270,91,270,169,'#b5743b',1.5,stroke_dasharray='3 3')
+    b+=text(270,190,'Ligand',text_anchor='middle')
+    return fig('A ligand can favor closure around a hinge in the same protein',b,
+               'A binding event can favor a different conformation without changing the amino acid sequence.',205)
+
+
+def sequence_fold_comparison():
+    query='AVDKLGTFRA'; template='SIENLGAYKT'
+    b=text(12,28,'Query')+text(12,56,'Template')
+    for i,(a,z) in enumerate(zip(query,template)):
+        x=107+23*i
+        if a==z:b+=f'<rect x="{x-9}" y="10" width="18" height="52" rx="4" fill="#dcefe1"/>'
+        b+=text(x,28,a,text_anchor='middle',font_family='monospace')
+        b+=text(x,56,z,text_anchor='middle',font_family='monospace')
+    pts=[(31,157),(39,122),(65,114),(88,138),(115,150),(137,135),(126,107),(99,98),(78,120),(70,161)]
+    for shift,col in [(0,'#357c69'),(180,'#5986a1')]:
+        coords=[(x+shift+(2*sin(i) if shift else 0),y+(3*cos(i) if shift else 0)) for i,(x,y) in enumerate(pts)]
+        b+='<polyline points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in coords)+'" fill="none" stroke="'+col+'" stroke-width="4"/>'
+        for x,y in coords:b+=circle(x,y,4,col)
+    b+=text(90,194,'Query backbone',text_anchor='middle')+text(270,194,'Template backbone',text_anchor='middle')
+    return fig('Aligned sequences with two matching positions above similar backbone shapes',b,
+               'Schematic homologs: two of ten positions match, while their overall backbone arrangements remain similar.',210)
+
+
+def representation_fig():
+    b=text(90,24,'Residue beads',text_anchor='middle')+text(270,24,'Atoms and bonds',text_anchor='middle')
+    pts=[(29,125),(62,76),(102,111),(140,71)]
+    for a,z in zip(pts,pts[1:]):b+=line(*a,*z)
+    for (x,y),label in zip(pts,'ALGS'):
+        b+=circle(x,y,13,'#357c69')+text(x,y+5,label,text_anchor='middle',fill='#ffffff')
+    ring=[(256+37*cos(i*pi/3),108+37*sin(i*pi/3)) for i in range(6)]
+    for a,z in zip(ring,ring[1:]+ring[:1]):b+=line(*a,*z,stroke='#5986a1',width=2.5)
+    b+=line(*ring[0],326,108,stroke='#5986a1',width=2.5)
+    for x,y in ring:b+=circle(x,y,10,'#5986a1')+text(x,y+5,'C',text_anchor='middle',fill='#ffffff')
+    b+=circle(326,108,11,'#aa6548')+text(326,113,'O',text_anchor='middle',fill='#ffffff')
+    b+=text(90,184,'Protein chain',text_anchor='middle')+text(270,184,'Non-protein molecule',text_anchor='middle')
+    return fig('A chain of amino-acid beads versus a molecule with a ring and a branch',b,
+               'Residue beads hide atomic detail. An atom-and-bond graph can express different connectivity; hydrogens are omitted.',200)
+
+
 add(2,1,'One sequence, several structures',r'''<p>Two structures of the same protein have different shapes. One was measured with a ligand bound, the other without it. Must one structure be wrong? Explain what a structural picture does—and does not—tell us.</p>''',r'''
 <p><strong>A protein is a moving molecule.</strong> Its atoms continually change position. A <strong>conformation</strong> is one precise arrangement of those atoms; the word <strong>structure</strong> often describes an experimentally inferred, representative arrangement. A deposited model is therefore not a claim that every copy has exactly those coordinates at every instant.</p>
-'''+nodes_diagram('Same sequence in different environments',[('Unbound','shape A'),('Ligand bound','shape B')],'A binding event can favor a different conformation without changing the amino acid sequence.')+r'''
+'''+hinge_structure()+r'''
 <p>The amino acid sequence specifies a chain with particular chemical properties. Those properties determine which interactions are favorable, but interactions also involve <strong>surrounding water, ions, lipids, and binding partners</strong>. A bound ligand can stabilize an arrangement that was less common without the ligand. Temperature and solution conditions can also change the population of conformations.</p>
 <p>The <strong>Protein Data Bank (PDB)</strong> stores experimentally determined biomolecular structures. Such a structure is inferred from experimental measurements through a computational reconstruction or fitting process. It is not a direct photograph of every atom, and its interpretation depends on resolution and experimental conditions.</p>
 <p>Both structures can therefore be useful and correct for their respective conditions. To judge a proposed functional change, compare the molecule, bound partners, conditions, and reliability of the changing region. A still picture can suggest a mechanism, but it does not by itself reveal the order, speed, or probability of the motions connecting two shapes.</p>
@@ -150,7 +196,7 @@ add(2,6,'Why opposite charges cannot collapse together',r'''<p>Two atoms have op
 <p>An atom can carry a <strong>partial charge</strong>: electrons are shared unevenly within a molecule, so its effective charge need not be a whole elementary charge. Opposite charges attract, and like charges repel. Electrostatic interactions act between atoms in the same molecule and in different molecules.</p>
 '''+table(['Interaction','At shorter separation'],[['Opposite-charge electrostatics','Attraction becomes stronger'],['van der Waals repulsion','Rises very steeply if electron clouds overlap'],['Combined interaction','Can have a preferred finite separation']])+r'''
 <p>Electrostatics is only one contribution. <strong>van der Waals interactions</strong> include a steep repulsion at very short distances and a weaker attraction at longer distances. The repulsion prevents atoms from occupying the same space. A favorable arrangement balances these effects with the other forces in the system.</p>
-<p>A <strong>hydrogen bond</strong> forms when hydrogen attached to an electronegative donor, such as nitrogen or oxygen, interacts favorably with an appropriate acceptor. Both distance and alignment matter. Merely putting two polar atoms near each other does not ensure a favorable hydrogen bond.</p>
+<p>A <strong>hydrogen bond</strong> forms when hydrogen attached to an electronegative donor, such as nitrogen or oxygen, interacts favorably with an <strong>acceptor</strong>: usually oxygen or nitrogen with an available lone pair of electrons. Both distance and alignment matter. Merely putting two polar atoms near each other does not ensure a favorable hydrogen bond.</p>
 <p>In the molecular mechanics description used in these lectures, hydrogen bonding emerges largely from the combined electrostatic and van der Waals interactions of the relevant atoms. It is not necessary to add a separate “hydrogen bond” term to every force field. Other modeling approaches may choose an explicit geometry-dependent term.</p>
 <p>The practical lesson is to evaluate the <strong>total interaction</strong>. A favorable charge pair can still be part of an unfavorable arrangement if atoms clash, covalent bonds are distorted, or favorable interactions with water are lost.</p>
 ''','26, 30–35',['02','03'],['partial charges','electrostatics','van der Waals','hydrogen bonding'],['l02-q02'])
@@ -309,7 +355,7 @@ add(3,6,'Turning energies into probabilities',r'''<p>A toy system has three equa
 add(3,7,'Heating a fixed energy landscape',r'''<p>Two conformations have a fixed energy difference. When the temperature increases, does the higher-energy conformation become less likely because the atoms move faster? Explain what happens to their relative probabilities and to the underlying energy curve.</p>''',r'''
 <p>Let \(U_B-U_A=\Delta U>0\), so conformation B has higher potential energy than A. Taking the ratio of their Boltzmann probabilities cancels the shared normalization:</p>
 <div class="math">\[\frac{p_B}{p_A}=\exp\!\left(-\frac{\Delta U}{k_BT}\right).\]</div>
-<p>The ratio measures how often B appears relative to A, for equal-sized conformational bins. Increasing \(T\) makes the negative exponent closer to zero, so the ratio moves toward one. <strong>Higher-energy arrangements become less strongly suppressed relative to lower-energy ones.</strong></p>
+<p>Here \(p_A\) and \(p_B\) are probabilities for equal-sized conformational bins, \(k_B\) is Boltzmann’s constant, and \(T\) is absolute temperature in kelvin. Increasing \(T\) makes the negative exponent closer to zero, so the ratio moves toward one. <strong>Higher-energy arrangements become less strongly suppressed relative to lower-energy ones.</strong></p>
 '''+lab('boltzmann','Heat the same potential landscape',boltzmann_figure(),range_control('temperature','kBT (fixed toy energy units)',.2,3,.6,.1),'The potential curve is unchanged. At low temperature, probability concentrates near low-energy conformations.')+r'''
 <p>For example, if the energy gap equals \(k_B T_0\) at some reference temperature \(T_0\), the ratio is \(e^{-1}\approx0.37\). At twice that temperature, the same gap gives \(e^{-1/2}\approx0.61\). B is still less likely per bin, but the difference is smaller.</p>
 <p>In the illustration, the <strong>potential energy function is held fixed</strong>. Heating changes the Boltzmann distribution, not that curve’s barriers or minima. The probability peaks flatten and broaden because higher-energy neighboring arrangements become more accessible.</p>
@@ -320,7 +366,7 @@ add(3,8,'A broad state defeats a deeper minimum',r'''<p>State A contains one con
 <p>A <strong>conformational state</strong> is a set of related atomic arrangements. Its population is the sum of their probabilities, so both <strong>energy and multiplicity</strong> matter. Many moderately favorable arrangements can outweigh one exceptionally favorable arrangement.</p>
 <p>For this toy model, A has one Boltzmann weight of 1, while B has four weights of \(e^{-1/(k_BT)}\). Thus</p>
 <div class="math">\[\frac{P(B)}{P(A)}=4e^{-1/(k_BT)}.\]</div>
-<p>Here \(P(A)\) and \(P(B)\) are whole-state probabilities; the number 1 in the exponent is the energy gap in the specified units.</p>
+<p>Here \(P(A)\) and \(P(B)\) are whole-state probabilities, \(k_B\) is Boltzmann’s constant, and \(T\) is absolute temperature in kelvin. The number 1 in the exponent is the energy gap in the specified units.</p>
 '''+lab('population','Change temperature and state width',population_figure(),range_control('temperature','kBT (fixed toy energy units)',.2,3,1,.1)+range_control('multiplicity','Number of bins in state B',1,12,4,1),'At kBT = 1, P(A) = 40.5% and P(B) = 59.5%. Each B bin is less likely than A, but the four together win.')+r'''
 <p>At \(k_BT=1\), the ratio is \(4/e\approx1.47\), so B has about 59.5% of the total population. At \(k_BT=0.25\), the ratio is \(4e^{-4}\approx0.073\), so A dominates. Cooling strengthens the penalty for B’s higher energy.</p>
 <p>A wide energy well is the continuous version of having many bins. Its probability is an integral over the whole well, not merely the height of its probability-density peak. Solvent arrangements count too: many water configurations can belong to the same approximate protein state.</p>
@@ -425,7 +471,10 @@ add(4,5,'Removing water is a modeling decision',r'''<p>You remove all surroundin
 
 add(4,6,'More simulation cannot fix the wrong physics',r'''<p>A standard MD trajectory never forms a new covalent bond during an enzyme reaction. You propose running it a thousand times longer. Why might that fail even with unlimited sampling, and what other source of error must be separated from sampling?</p>''',r'''
 <p>Ordinary molecular mechanics starts from a specified <strong>bond topology</strong>: a list of atoms and covalent connections, with fixed interaction parameters. Bond stretching terms allow existing bonds to fluctuate, but they do not normally create new chemical bonds or remove old ones.</p>
-'''+nodes_diagram('Two independent requirements for a trustworthy simulation',[('Suitable','physical model'),('Adequate','sampling')],'A long run can explore the model thoroughly while the model still omits the chemistry of interest.')+r'''
+'''+table(['Sampling','Suitable model','Unsuitable model'],[
+    ['Limited','Sampling uncertainty','Sampling and model error'],
+    ['Thorough','Converged for the model','Converged to wrong physics']
+],'Model quality and sampling require separate checks.')+r'''
 <p>If a reaction requires a bond to break or form, the necessary event may be absent from the model’s allowed behavior. Running longer cannot discover a process the model cannot represent. Proton gain or loss can pose a related problem when protonation states and charges are fixed.</p>
 <p>Methods incorporating quantum mechanics, reactive force fields, or specialized treatments of protonation can address some of these processes. The important exam-level distinction is why standard fixed-topology MD is limited, rather than memorizing software names.</p>
 <p>Even when no chemical reaction is involved, the force field remains approximate. Its parameters may favor one conformation too strongly or describe a particular interaction poorly. <strong>Sampling error</strong> means not exploring the chosen model long enough; <strong>model error</strong> means the model’s predictions differ from the physical system even with thorough exploration.</p>
@@ -496,7 +545,7 @@ add(5,1,'Predicting a fold without simulating folding',r'''<p>A predictor produc
 
 add(5,2,'A useful template with only 20% identity',r'''<p>A known protein structure is proposed as a template for a query protein with only 20% sequence identity. Why can this still produce a reasonable structural model? What would be too strong a conclusion from the percentage alone?</p>''',r'''
 <p><strong>Sequence can change faster than overall structure during evolution.</strong> Proteins descended from a common ancestor are called <strong>homologs</strong>. Many substitutions can accumulate while selection preserves the overall fold and the function it supports.</p>
-'''+nodes_diagram('Different sequences can preserve a similar fold',[('Sequence','many changes'),('Overall fold','often conserved')],'The useful evidence is an evolutionary or structural relationship, not an identity threshold in isolation.')+r'''
+'''+sequence_fold_comparison()+r'''
 <p><strong>Sequence identity</strong> is the fraction of aligned positions containing exactly the same amino acid. It discards useful chemical distinctions: replacing an acidic side chain with another acidic side chain can preserve an interaction even though the residues are no longer identical. Structural constraints can also be maintained by compensating changes at different positions.</p>
 <p><strong>Template-based modeling</strong> uses the known structure of a related protein to guide the unknown structure. First identify a suitable template, align corresponding sequence positions, and transfer structural information to the query. If the fold has been conserved, that gives a strong starting model despite substantial sequence divergence.</p>
 <p>The lecture emphasizes that even low-identity homologs can share similar structures. It does <em>not</em> mean that any pair of unrelated sequences with 20% identity must share a fold. The quality of the alignment, coverage, evolutionary evidence, and structural context matter.</p>
@@ -580,7 +629,7 @@ add(5,10,'A confident complex is not proof of binding',r'''<p>A structure predic
 
 add(5,11,'Why arbitrary chemistry needs atom-level detail',r'''<p>A predictor represents every component as a standard amino acid with a backbone and side-chain angles. Why is that representation awkward for a drug molecule or a modified nucleotide? What conceptual change in AlphaFold 3 helps?</p>''',r'''
 <p>A protein-specific representation takes advantage of a repeating chemical pattern: the backbone is similar from residue to residue, and standard side chains have known forms. This simplifies structure prediction, but a small-molecule drug need not have that pattern at all.</p>
-'''+nodes_diagram('Representation must describe the chemistry supplied',[('Residue level','standard units'),('Atom level','arbitrary bonds')],'A mixed representation can retain useful residue structure while describing molecules with different connectivity.')+r'''
+'''+representation_fig()+r'''
 <p>A drug can contain rings, branches, and a connectivity unlike any amino acid chain. Modified residues and nucleotides also introduce atoms or bonds that a fixed list of standard residues cannot fully specify. If the representation cannot express the molecule correctly, an accurate geometry is impossible regardless of the optimizer.</p>
 <p>AlphaFold 3 combines <strong>residue-level and atom-level representations</strong>. Its inputs can describe sequences alongside ligands, ions, modifications, and covalent relationships. This broadens the kinds of biomolecules and complexes whose structures can be modeled.</p>
 <p>Its final coordinate-generating stage uses <strong>denoising diffusion</strong>, which gradually converts noisy atomic positions into a proposed arrangement conditioned on information about the molecules. That is a change in how coordinates are generated, not a claim that arbitrary chemistry has become easy or exact.</p>

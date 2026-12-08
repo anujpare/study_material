@@ -46,13 +46,20 @@
       output(el,`Stopping at ${duration} ns gives an observed bound fraction of ${(100*(duration-20)/duration).toFixed(1)}%. There is still only one binding event and no unbinding event; equilibrium occupancy is undetermined.`);
     },
     pose(el) {
-      const r=value(el,'rotation')*Math.PI/180,b=value(el,'bend')*Math.PI/180;
-      const a=[175,85],c=[a[0]+34*Math.cos(r),a[1]+34*Math.sin(r)],d=[c[0]+34*Math.cos(r+b),c[1]+34*Math.sin(r+b)];
-      let body='<rect x="12" y="10" width="336" height="155" rx="8" fill="#edf2f4" stroke="#b6c8d0"/>'+path([a,c,d],green,6);
-      for (const [i,p] of [a,c,d].entries()) body+=`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${i===2?amber:green}"/>`;
-      body+=line(a[0],a[1],d[0],d[1],'stroke-dasharray="3 4"')+txt(180,186,'Dashed line: end-to-end distance','text-anchor="middle"');
-      draw(el,'Internal bend changes ligand shape while global rotation preserves it',body,200);
-      output(el,`End-to-end distance: ${Math.hypot(d[0]-a[0],d[1]-a[1]).toFixed(1)} schematic units. Both bonds remain 34 units long. Change whole-ligand rotation to verify that this distance stays fixed.`);
+      const r=value(el,'rotation')*Math.PI/180,chi=value(el,'bend')*Math.PI/180;
+      // Rotation about the central x-axis bond preserves both adjacent bond
+      // lengths and bond angles. Only the four-atom dihedral changes.
+      const model=[[-51,30,0],[-17,0,0],[17,0,0],[51,30*Math.cos(chi),30*Math.sin(chi)]];
+      const pts=model.map(([x,y,z])=>{
+        const gx=x*Math.cos(r)-y*Math.sin(r),gy=x*Math.sin(r)+y*Math.cos(r);
+        return [180+.75*gx+.38*z,90+.8*gy-.25*z];
+      });
+      let body='<rect x="12" y="10" width="336" height="150" rx="8" fill="#edf2f4" stroke="#b6c8d0"/>'+path(pts,green,5)+path([pts[1],pts[2]],'#527fa4',7);
+      for(const [i,p] of pts.entries())body+=`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${i===3?amber:green}"/>`;
+      body+=txt(180,184,'Blue bond: internal rotation axis','text-anchor="middle"');
+      draw(el,'A four-atom torsion changes conformation while bond angles and lengths stay fixed',body,200);
+      const first=model[0],last=model[3],distance=Math.hypot(...last.map((v,i)=>v-first[i]));
+      output(el,`3D end-to-end distance: ${distance.toFixed(1)} schematic units. Bond lengths and bond angles stay fixed. Torsion changes this distance; whole-ligand rotation does not. This screen shows a projection of the 3D coordinates.`);
     },
     phase(el) {
       const degrees=value(el,'phase'),phase=degrees*Math.PI/180;
