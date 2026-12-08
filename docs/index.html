@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f3f3f2">
-  <title>PETS</title>
-  <meta name="description" content="PETS chapter and homework decks with worked solutions and interactive learning.">
+  <title>Study material · CS279 and PETS</title>
+  <meta name="description" content="CS279 computational biology exam practice and PETS study decks, with teaching answers and interactive diagrams.">
   <style>
     :root{--bg:#f3f3f2;--paper:#ececea;--ink:#212321;--muted:#747875;--line:rgba(32,35,33,.10);--accent:#2d5bff}
     *{box-sizing:border-box} html,body{margin:0} body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,Arial,sans-serif}
@@ -18,21 +18,37 @@
     .card{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 28px rgba(0,0,0,.05)}
     .card:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
     .tag{display:inline-flex;width:max-content;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-    .card h2{line-height:1.1;margin:0}
+    .card h2,.card h3{line-height:1.1;margin:0}
     .meta{color:var(--muted);font-weight:600}
     .card p{margin:0;line-height:1.55;color:#2d302e}
     .cta{margin-top:auto;font-weight:700}
+    .course-title{margin:0 0 10px;font-weight:750}.course{margin-top:24px}.course+.course{margin-top:48px;padding-top:30px;border-top:1px solid var(--line)}.course .grid{margin-top:20px}.cs-card{border-color:#bfcfc1;background:#edf3ec}.course-desc{line-height:1.55;max-width:740px;margin:0;color:#465148}
     .foot{margin-top:24px;color:var(--muted);line-height:1.5}
   </style>
 <link rel="stylesheet" href="./typography.css"/></head>
 <body>
   <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">PETS</div>
-      <h1>Choose a deck</h1>
-      <p class="sub">Explore Commitment, Zero Knowledge, SNARKs, PIR and Secure MPC, or work through the dedicated homework decks. Learn the cryptographic definitions, follow the protocol diagrams, and practise with worked homework solutions. Ordinary undergraduate mathematics is assumed.</p>
+    <header class="hero">
+      <h1>Study material</h1>
+      <p class="sub">Questions, teaching explanations, and visual experiments.</p>
+    </header>
+    <section class="course" aria-labelledby="cs279-title">
+      <h2 class="course-title" id="cs279-title">CS279</h2>
+      <p class="course-desc">Computational biology · final exam preparation</p>
+      <div class="grid">
+        <a class="card cs-card" href="./cs279/">
+          <span class="tag">Exam practice · 12 lectures</span>
+          <h3>Computational Biology</h3>
+          <div class="meta">107 questions · teaching answers · interactive diagrams</div>
+          <p>Think through a short scenario, then reveal an explanation that builds the topic from the lecture foundations. Study molecular structure, energy, simulation, prediction, imaging, diffusion, design, docking, crystallography, and cryo-EM in lecture order.</p>
+          <div class="cta">Open CS279 exam deck →</div>
+        </a>
+      </div>
     </section>
-    <section class="grid" aria-label="Deck selection">
+    <section class="course" aria-labelledby="pets-title">
+      <h2 class="course-title" id="pets-title">PETS</h2>
+      <p class="course-desc">Privacy Enhancing Technologies · chapters, learning labs, and homework</p>
+    <section class="grid" aria-label="PETS deck selection">
       <a class="card" href="./midterm-2025/">
         <span class="tag">2025 Mock Midterm · 60 marks</span>
         <h2>Midterm 2025 · Guided Exam Deck</h2>
@@ -84,6 +100,7 @@
       <a class="card" href="./hw4/"><span class="tag">Homework 4</span><h2>HW4</h2><div class="meta">15 cards · 15 exercises</div><p>All HW4 questions: PIR assumptions, polynomial IOPs, polynomial commitments and PIR from FHE, with local preparation and worked solutions.</p><div class="cta">Work through HW4 →</div></a>
     </section>
     <p class="foot">Homework remains integrated in the chapter decks. The dedicated homework decks add prerequisite notes and reasoning checks, organized by problem number.</p>
+    </section>
   </main>
 </body>
 </html>

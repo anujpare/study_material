@@ -1,4 +1,27 @@
-# PETS
+# Study material
+
+[Open all study decks](https://anujpare.github.io/study_material/).
+
+## CS279 · Computational Biology
+
+[Open the CS279 exam deck](https://anujpare.github.io/study_material/cs279/): **107 application questions across 12 examinable lecture topics**, ordered L2–L10 and L12–L14. Each question starts with its answer concealed. Expanded answers introduce the lecture concepts, explain the reasoning, and use original diagrams and interactive experiments. The question style follows the supplied 2026 practice exam. Introduction, project topics, assignment-only content, and explicitly optional material are excluded.
+
+The reader scrolls as a normal page with **no fixed top header**. A 52-pixel bottom navigation strip (plus the device safe area) holds the menu, previous/next buttons, slider, position, and small current title. The menu jumps to lectures or questions and offers a route through questions marked to revisit. Self-assessment progress stays in this browser. The existing PETS readers have independent layouts and retain their current interfaces.
+
+Authoring sources: `scripts/cs279_molecular.py`, `scripts/cs279_imaging.py`, and `scripts/cs279_experimental.py`. `scripts/build-cs279.py` builds the reader and its [course/source map](https://anujpare.github.io/study_material/cs279/sources.html). MathJax renders at build time with self-contained glyphs; text, formulas, and static diagrams remain available without JavaScript. No source lecture PDFs or transcripts are republished.
+
+```sh
+npm ci
+npm run build:cs279
+npx playwright install chromium
+python3 -m http.server 8765 --directory docs
+# In another terminal:
+npm run test:cs279
+```
+
+The CS279 checks cover source allocation, all questions and expanded answers, notation rendering, live controls, the fixed navigation, lecture jumps, history, local progress, no-JavaScript reading, and 320/375-pixel mobile and desktop layouts. They use Chromium emulation, not a physical iPhone or Safari.
+
+## PETS
 
 Connected explanations, worked exercises and visual experiments for undergraduates learning cryptography.
 

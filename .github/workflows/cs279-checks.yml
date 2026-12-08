@@ -1,0 +1,40 @@
+name: CS279 exam reader checks
+on:
+  push:
+    paths:
+      - 'docs/cs279/**'
+      - 'scripts/cs279_*.py'
+      - 'scripts/build-cs279.py'
+      - 'scripts/render-cs279-math.cjs'
+      - 'tests/cs279_*'
+      - 'package*.json'
+      - '.github/workflows/cs279-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:cs279
+      - run: python3 tests/cs279_content.py
+      - name: Check reading, experiments and mobile navigation
+        env:
+          CS279_SCREENSHOTS: test-results/cs279
+        run: |
+          python3 -m http.server 8765 --directory docs > /tmp/cs279-http.log 2>&1 &
+          node tests/cs279_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cs279-mobile-reading
+          path: test-results/cs279
+          retention-days: 14

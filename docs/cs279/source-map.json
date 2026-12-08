@@ -1,0 +1,2963 @@
+[
+  {
+    "number": 1,
+    "id": "l02-q01",
+    "lecture": 2,
+    "title": "One sequence, several structures",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "5–12",
+        "transcripts": [
+          "02"
+        ]
+      }
+    ],
+    "concepts": [
+      "conformation",
+      "structural ensembles",
+      "PDB",
+      "environment"
+    ],
+    "requires": [],
+    "words": 250,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 2,
+    "id": "l02-q02",
+    "lecture": 2,
+    "title": "Same chemistry, different geometry",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "15–25, 64",
+        "transcripts": [
+          "02",
+          "03"
+        ]
+      }
+    ],
+    "concepts": [
+      "connectivity",
+      "Cartesian coordinates",
+      "internal coordinates",
+      "torsion"
+    ],
+    "requires": [
+      "l02-q01"
+    ],
+    "words": 265,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 3,
+    "id": "l02-q03",
+    "lecture": 2,
+    "title": "A backbone that folds without breaking",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "16–19, 25, 51–53",
+        "transcripts": [
+          "02"
+        ]
+      }
+    ],
+    "concepts": [
+      "backbone",
+      "residue",
+      "phi psi omega",
+      "rotamers"
+    ],
+    "requires": [
+      "l02-q02"
+    ],
+    "words": 249,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 4,
+    "id": "l02-q04",
+    "lecture": 2,
+    "title": "Why some backbone angles are rare",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "29, 38, 51–53",
+        "transcripts": [
+          "02"
+        ]
+      }
+    ],
+    "concepts": [
+      "Ramachandran plot",
+      "steric constraints",
+      "secondary structure geometry"
+    ],
+    "requires": [
+      "l02-q03"
+    ],
+    "words": 242,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 5,
+    "id": "l02-q05",
+    "lecture": 2,
+    "title": "Packing a protein in water or a membrane",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "5, 33–38",
+        "transcripts": [
+          "02"
+        ]
+      }
+    ],
+    "concepts": [
+      "hydrophobic effect",
+      "solvent",
+      "membrane environment"
+    ],
+    "requires": [
+      "l02-q01"
+    ],
+    "words": 275,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 6,
+    "id": "l02-q06",
+    "lecture": 2,
+    "title": "Why opposite charges cannot collapse together",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "26, 30–35",
+        "transcripts": [
+          "02",
+          "03"
+        ]
+      }
+    ],
+    "concepts": [
+      "partial charges",
+      "electrostatics",
+      "van der Waals",
+      "hydrogen bonding"
+    ],
+    "requires": [
+      "l02-q02"
+    ],
+    "words": 279,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 7,
+    "id": "l02-q07",
+    "lecture": 2,
+    "title": "Similar local shapes in unrelated proteins",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "40–46",
+        "transcripts": [
+          "02"
+        ]
+      }
+    ],
+    "concepts": [
+      "alpha helix",
+      "beta sheet",
+      "secondary structure",
+      "loops"
+    ],
+    "requires": [
+      "l02-q03",
+      "l02-q06"
+    ],
+    "words": 259,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 8,
+    "id": "l02-q08",
+    "lecture": 2,
+    "title": "Chains and domains are different descriptions",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "48–49, 54",
+        "transcripts": [
+          "02"
+        ]
+      }
+    ],
+    "concepts": [
+      "domain",
+      "chain",
+      "multimer",
+      "domain motion",
+      "disulfide"
+    ],
+    "requires": [
+      "l02-q07"
+    ],
+    "words": 263,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 9,
+    "id": "l02-q09",
+    "lecture": 2,
+    "title": "RNA secondary structure is not an alpha helix",
+    "sources": [
+      {
+        "lecture": 2,
+        "pages": "55–63",
+        "transcripts": [
+          "03"
+        ]
+      }
+    ],
+    "concepts": [
+      "RNA secondary structure",
+      "nucleic acid folding",
+      "representation scope"
+    ],
+    "requires": [
+      "l02-q02",
+      "l02-q07"
+    ],
+    "words": 247,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 10,
+    "id": "l03-q01",
+    "lecture": 3,
+    "title": "What does an energy landscape describe?",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "5–13, 31–37",
+        "transcripts": [
+          "03",
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "energy function",
+      "3N dimensional space",
+      "landscape",
+      "local and global minima"
+    ],
+    "requires": [
+      "l02-q01",
+      "l02-q02"
+    ],
+    "words": 247,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 11,
+    "id": "l03-q02",
+    "lecture": 3,
+    "title": "Doubling a bond distortion",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "16–17, 22–23",
+        "transcripts": [
+          "03"
+        ]
+      }
+    ],
+    "concepts": [
+      "harmonic bond",
+      "bond bending",
+      "quadratic scaling"
+    ],
+    "requires": [
+      "l03-q01"
+    ],
+    "words": 271,
+    "interactive": true,
+    "figures": 2
+  },
+  {
+    "number": 12,
+    "id": "l03-q03",
+    "lecture": 3,
+    "title": "Why torsion needs a different energy curve",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "18, 22–23",
+        "transcripts": [
+          "03"
+        ]
+      }
+    ],
+    "concepts": [
+      "periodic torsion potential",
+      "dihedral barriers",
+      "additive energy"
+    ],
+    "requires": [
+      "l02-q03",
+      "l03-q02"
+    ],
+    "words": 240,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 13,
+    "id": "l03-q04",
+    "lecture": 3,
+    "title": "Which interaction survives at long distance?",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "19–22",
+        "transcripts": [
+          "03",
+          "05"
+        ]
+      }
+    ],
+    "concepts": [
+      "Coulomb energy",
+      "Lennard-Jones potential",
+      "distance scaling"
+    ],
+    "requires": [
+      "l02-q06"
+    ],
+    "words": 247,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 14,
+    "id": "l03-q05",
+    "lecture": 3,
+    "title": "Does a better contact guarantee a better structure?",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "13, 22–23",
+        "transcripts": [
+          "03",
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "force-field sum",
+      "parameterization",
+      "potential versus stability"
+    ],
+    "requires": [
+      "l03-q02",
+      "l03-q03",
+      "l03-q04"
+    ],
+    "words": 252,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 15,
+    "id": "l03-q06",
+    "lecture": 3,
+    "title": "Turning energies into probabilities",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "27–31",
+        "transcripts": [
+          "03",
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "Boltzmann distribution",
+      "partition function",
+      "density",
+      "equilibrium"
+    ],
+    "requires": [
+      "l03-q01"
+    ],
+    "words": 207,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 16,
+    "id": "l03-q07",
+    "lecture": 3,
+    "title": "Heating a fixed energy landscape",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "28–34",
+        "transcripts": [
+          "03",
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "temperature",
+      "Boltzmann ratio",
+      "potential versus free-energy landscape"
+    ],
+    "requires": [
+      "l03-q06"
+    ],
+    "words": 246,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 17,
+    "id": "l03-q08",
+    "lecture": 3,
+    "title": "A broad state defeats a deeper minimum",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "31–37",
+        "transcripts": [
+          "03",
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "macrostate",
+      "microstate",
+      "multiplicity",
+      "entropy"
+    ],
+    "requires": [
+      "l03-q06",
+      "l03-q07"
+    ],
+    "words": 282,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 18,
+    "id": "l03-q09",
+    "lecture": 3,
+    "title": "Reading a free-energy difference",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "31–37",
+        "transcripts": [
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "free energy",
+      "probability ratio",
+      "state definition"
+    ],
+    "requires": [
+      "l03-q08"
+    ],
+    "words": 240,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 19,
+    "id": "l03-q10",
+    "lecture": 3,
+    "title": "A large RMSD without a structural change",
+    "sources": [
+      {
+        "lecture": 3,
+        "pages": "38",
+        "transcripts": [
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "RMSD",
+      "rigid alignment",
+      "atom correspondence"
+    ],
+    "requires": [
+      "l02-q08",
+      "l03-q01"
+    ],
+    "words": 248,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 20,
+    "id": "l04-q01",
+    "lecture": 4,
+    "title": "Zero force does not mean zero motion",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "4–5, 15–25",
+        "transcripts": [
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "force as negative gradient",
+      "Newton law",
+      "MD update",
+      "minimization versus dynamics"
+    ],
+    "requires": [
+      "l03-q01",
+      "l03-q02"
+    ],
+    "words": 227,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 21,
+    "id": "l04-q02",
+    "lecture": 4,
+    "title": "Potential energy rises during a valid simulation",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "21–26",
+        "transcripts": [
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "kinetic energy",
+      "energy conservation",
+      "thermostat",
+      "equilibrium ensemble"
+    ],
+    "requires": [
+      "l04-q01",
+      "l03-q06"
+    ],
+    "words": 266,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "l04-q03",
+    "lecture": 4,
+    "title": "Why a microsecond takes so many steps",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "5, 22–23, 30, 38–41",
+        "transcripts": [
+          "04",
+          "05"
+        ]
+      }
+    ],
+    "concepts": [
+      "femtosecond timestep",
+      "sequential cost",
+      "numerical stability"
+    ],
+    "requires": [
+      "l04-q01"
+    ],
+    "words": 260,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 23,
+    "id": "l04-q04",
+    "lecture": 4,
+    "title": "Two trajectories disagree about the favored state",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "7–11, 25, 30",
+        "transcripts": [
+          "04",
+          "05"
+        ]
+      }
+    ],
+    "concepts": [
+      "sampling",
+      "metastability",
+      "initial condition",
+      "equilibrium estimation"
+    ],
+    "requires": [
+      "l03-q06",
+      "l03-q09",
+      "l04-q03"
+    ],
+    "words": 273,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 24,
+    "id": "l04-q05",
+    "lecture": 4,
+    "title": "Removing water is a modeling decision",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "27–28",
+        "transcripts": [
+          "04"
+        ]
+      }
+    ],
+    "concepts": [
+      "explicit solvent",
+      "implicit solvent",
+      "periodic boundary conditions"
+    ],
+    "requires": [
+      "l02-q05",
+      "l04-q01"
+    ],
+    "words": 281,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 25,
+    "id": "l04-q06",
+    "lecture": 4,
+    "title": "More simulation cannot fix the wrong physics",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "30–32",
+        "transcripts": [
+          "05"
+        ]
+      }
+    ],
+    "concepts": [
+      "fixed topology",
+      "chemical reactions",
+      "force-field accuracy",
+      "model versus sampling error"
+    ],
+    "requires": [
+      "l03-q05",
+      "l04-q04"
+    ],
+    "words": 278,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 26,
+    "id": "l04-q07",
+    "lecture": 4,
+    "title": "Why adding processors has diminishing returns",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "37–41",
+        "transcripts": [
+          "05"
+        ]
+      }
+    ],
+    "concepts": [
+      "pair scaling",
+      "parallelization",
+      "sequential dependency",
+      "acceleration trade-offs"
+    ],
+    "requires": [
+      "l03-q04",
+      "l04-q03",
+      "l04-q04"
+    ],
+    "words": 280,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 27,
+    "id": "l04-q08",
+    "lecture": 4,
+    "title": "Accepting an uphill move on purpose",
+    "sources": [
+      {
+        "lecture": 4,
+        "pages": "42–44",
+        "transcripts": [
+          "05"
+        ]
+      }
+    ],
+    "concepts": [
+      "Metropolis criterion",
+      "Monte Carlo",
+      "sampling versus kinetics",
+      "simulated annealing"
+    ],
+    "requires": [
+      "l03-q06",
+      "l04-q01"
+    ],
+    "words": 248,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 28,
+    "id": "l05-q01",
+    "lecture": 5,
+    "title": "Predicting a fold without simulating folding",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "6–13, 88",
+        "transcripts": [
+          "05",
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "structure prediction versus folding",
+      "MD limitations",
+      "data-driven prediction"
+    ],
+    "requires": [
+      "l04-q03",
+      "l04-q06"
+    ],
+    "words": 272,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 29,
+    "id": "l05-q02",
+    "lecture": 5,
+    "title": "A useful template with only 20% identity",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "17–25",
+        "transcripts": [
+          "05",
+          "06"
+        ]
+      }
+    ],
+    "concepts": [
+      "homology",
+      "sequence identity",
+      "fold conservation",
+      "template-based modeling"
+    ],
+    "requires": [
+      "l02-q07",
+      "l05-q01"
+    ],
+    "words": 274,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 30,
+    "id": "l05-q03",
+    "lecture": 5,
+    "title": "A template covers only part of the sequence",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "23–25, 28–32, 89–91",
+        "transcripts": [
+          "06",
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "template coverage",
+      "alignment",
+      "local versus global accuracy"
+    ],
+    "requires": [
+      "l02-q08",
+      "l05-q02"
+    ],
+    "words": 292,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 31,
+    "id": "l05-q04",
+    "lecture": 5,
+    "title": "Learning contacts from sequences alone",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "37–41, 63",
+        "transcripts": [
+          "06"
+        ]
+      }
+    ],
+    "concepts": [
+      "MSA",
+      "coevolution",
+      "contact constraints",
+      "compensating mutations"
+    ],
+    "requires": [
+      "l02-q06",
+      "l05-q02"
+    ],
+    "words": 300,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 32,
+    "id": "l05-q05",
+    "lecture": 5,
+    "title": "Can ab initio prediction still use known structures?",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "19, 42–46, 49–54",
+        "transcripts": [
+          "06"
+        ]
+      }
+    ],
+    "concepts": [
+      "ab initio definition",
+      "knowledge-based prior",
+      "information sources"
+    ],
+    "requires": [
+      "l05-q02",
+      "l05-q04"
+    ],
+    "words": 268,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 33,
+    "id": "l05-q06",
+    "lecture": 5,
+    "title": "Why MD and Rosetta score different objects",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "45–51",
+        "transcripts": [
+          "06"
+        ]
+      }
+    ],
+    "concepts": [
+      "potential versus free-energy scoring",
+      "knowledge-based energy",
+      "clustering"
+    ],
+    "requires": [
+      "l03-q08",
+      "l03-q09",
+      "l05-q05"
+    ],
+    "words": 270,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 34,
+    "id": "l05-q07",
+    "lecture": 5,
+    "title": "Why fragment moves help a huge search",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "45–46, 52–57",
+        "transcripts": [
+          "06"
+        ]
+      }
+    ],
+    "concepts": [
+      "fragment assembly",
+      "coarse-to-fine search",
+      "Monte Carlo search",
+      "refinement"
+    ],
+    "requires": [
+      "l02-q03",
+      "l04-q08",
+      "l05-q06"
+    ],
+    "words": 290,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 35,
+    "id": "l05-q08",
+    "lecture": 5,
+    "title": "Distances contain more information than contacts",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "61–65",
+        "transcripts": [
+          "06",
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "distance prediction",
+      "contact versus distance",
+      "geometric consistency",
+      "first-generation deep learning"
+    ],
+    "requires": [
+      "l05-q04"
+    ],
+    "words": 288,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 36,
+    "id": "l05-q09",
+    "lecture": 5,
+    "title": "What end-to-end structure prediction adds",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "66–72",
+        "transcripts": [
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "AF2",
+      "end-to-end learning",
+      "MSA templates",
+      "representations"
+    ],
+    "requires": [
+      "l05-q02",
+      "l05-q04",
+      "l05-q08"
+    ],
+    "words": 277,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 37,
+    "id": "l05-q10",
+    "lecture": 5,
+    "title": "A confident complex is not proof of binding",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "73, 89–92",
+        "transcripts": [
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "multimers",
+      "stoichiometry",
+      "structural confidence versus affinity"
+    ],
+    "requires": [
+      "l03-q09",
+      "l05-q09"
+    ],
+    "words": 290,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 38,
+    "id": "l05-q11",
+    "lecture": 5,
+    "title": "Why arbitrary chemistry needs atom-level detail",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "74–78",
+        "transcripts": [
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "AF3",
+      "all-atom representation",
+      "chemical diversity",
+      "ligand pose"
+    ],
+    "requires": [
+      "l02-q02",
+      "l02-q09",
+      "l05-q10"
+    ],
+    "words": 272,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 39,
+    "id": "l05-q12",
+    "lecture": 5,
+    "title": "Denoising is not a folding movie",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "77–83, 88",
+        "transcripts": [
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "denoising training",
+      "conditional generation",
+      "algorithmic versus physical trajectory"
+    ],
+    "requires": [
+      "l04-q01",
+      "l05-q01",
+      "l05-q11"
+    ],
+    "words": 296,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 40,
+    "id": "l05-q13",
+    "lecture": 5,
+    "title": "Choosing a structure for the actual question",
+    "sources": [
+      {
+        "lecture": 5,
+        "pages": "89–92",
+        "transcripts": [
+          "07"
+        ]
+      }
+    ],
+    "concepts": [
+      "confidence interpretation",
+      "conditions",
+      "prediction versus experiment",
+      "application-specific accuracy"
+    ],
+    "requires": [
+      "l02-q08",
+      "l05-q09",
+      "l05-q10"
+    ],
+    "words": 293,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 41,
+    "id": "l06-q01",
+    "lecture": 6,
+    "title": "When smoothing erases the event",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "6–15",
+        "transcripts": [
+          "08",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "moving average",
+      "convolution",
+      "noise–signal tradeoff"
+    ],
+    "requires": [],
+    "words": 273,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 42,
+    "id": "l06-q02",
+    "lecture": 6,
+    "title": "A filter makes every cell brighter",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "17–20",
+        "transcripts": [
+          "08",
+          "09"
+        ]
+      }
+    ],
+    "concepts": [
+      "2D convolution",
+      "kernel normalization",
+      "constant brightness"
+    ],
+    "requires": [
+      "l06-q01"
+    ],
+    "words": 263,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 43,
+    "id": "l06-q03",
+    "lecture": 6,
+    "title": "Predict a blurred image from one point",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "17–20",
+        "transcripts": [
+          "08"
+        ]
+      }
+    ],
+    "concepts": [
+      "convolution as superposition",
+      "multidimensional signals",
+      "point response"
+    ],
+    "requires": [
+      "l06-q01",
+      "l06-q02"
+    ],
+    "words": 262,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 44,
+    "id": "l06-q04",
+    "lecture": 6,
+    "title": "Does a Fourier transform throw information away?",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "23–29",
+        "transcripts": [
+          "08",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "Fourier representation",
+      "inverse transform",
+      "frequency truncation"
+    ],
+    "requires": [
+      "l06-q01"
+    ],
+    "words": 271,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 45,
+    "id": "l06-q05",
+    "lecture": 6,
+    "title": "Same magnitudes, different structures",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "25–29",
+        "transcripts": [
+          "08",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "magnitude",
+      "phase",
+      "complex coefficients",
+      "nonuniqueness"
+    ],
+    "requires": [
+      "l06-q04"
+    ],
+    "words": 260,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 46,
+    "id": "l06-q06",
+    "lecture": 6,
+    "title": "Which direction has high frequency?",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "34–36",
+        "transcripts": [
+          "08",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "2D Fourier transform",
+      "spatial frequency direction",
+      "3D generalization"
+    ],
+    "requires": [
+      "l06-q04"
+    ],
+    "words": 249,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 47,
+    "id": "l06-q07",
+    "lecture": 6,
+    "title": "Why the FFT changes feasibility",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "31–36",
+        "transcripts": [
+          "08"
+        ]
+      }
+    ],
+    "concepts": [
+      "FFT",
+      "computational scaling",
+      "exact transform versus approximation"
+    ],
+    "requires": [
+      "l06-q04"
+    ],
+    "words": 284,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 48,
+    "id": "l06-q08",
+    "lecture": 6,
+    "title": "Multiply images—or their transforms?",
+    "sources": [
+      {
+        "lecture": 6,
+        "pages": "37–39",
+        "transcripts": [
+          "08",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "convolution theorem",
+      "frequency-domain multiplication",
+      "FFT application"
+    ],
+    "requires": [
+      "l06-q04",
+      "l06-q07"
+    ],
+    "words": 279,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 49,
+    "id": "l07-q01",
+    "lecture": 7,
+    "title": "When denoising deletes the biology",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "9–12, 21–23",
+        "transcripts": [
+          "09",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "denoising assumptions",
+      "biological signal versus noise",
+      "low-pass limitation"
+    ],
+    "requires": [
+      "l06-q01",
+      "l06-q08"
+    ],
+    "words": 318,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 50,
+    "id": "l07-q02",
+    "lecture": 7,
+    "title": "More averaging, less noise—and less edge",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "14–19",
+        "transcripts": [
+          "09"
+        ]
+      }
+    ],
+    "concepts": [
+      "mean filter",
+      "noise averaging",
+      "spatial versus repeated-image averaging"
+    ],
+    "requires": [
+      "l07-q01"
+    ],
+    "words": 276,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 51,
+    "id": "l07-q03",
+    "lecture": 7,
+    "title": "A wider filter has a narrower spectrum",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "16–23",
+        "transcripts": [
+          "09",
+          "08"
+        ]
+      }
+    ],
+    "concepts": [
+      "Gaussian filter",
+      "space–frequency width relationship",
+      "low-pass filtering"
+    ],
+    "requires": [
+      "l06-q08",
+      "l07-q02"
+    ],
+    "words": 285,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 52,
+    "id": "l07-q04",
+    "lecture": 7,
+    "title": "One extreme pixel: mean or median?",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "24–26",
+        "transcripts": [
+          "09"
+        ]
+      }
+    ],
+    "concepts": [
+      "median filter",
+      "salt-and-pepper noise",
+      "nonlinear versus convolution"
+    ],
+    "requires": [
+      "l06-q08",
+      "l07-q02"
+    ],
+    "words": 273,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 53,
+    "id": "l07-q05",
+    "lecture": 7,
+    "title": "Keep the puncta, remove the background",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "27–29",
+        "transcripts": [
+          "09"
+        ]
+      }
+    ],
+    "concepts": [
+      "high-pass filtering",
+      "background subtraction",
+      "frequency interpretation"
+    ],
+    "requires": [
+      "l06-q08",
+      "l07-q03"
+    ],
+    "words": 248,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 54,
+    "id": "l07-q06",
+    "lecture": 7,
+    "title": "Sharper does not mean newly resolved",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "28–30",
+        "transcripts": [
+          "09"
+        ]
+      }
+    ],
+    "concepts": [
+      "unsharp masking",
+      "noise amplification",
+      "sharpness versus resolution"
+    ],
+    "requires": [
+      "l07-q05"
+    ],
+    "words": 286,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 55,
+    "id": "l07-q07",
+    "lecture": 7,
+    "title": "Compress two measurements into one",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "31–34",
+        "transcripts": [
+          "09",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "PCA",
+      "centering",
+      "projection",
+      "variance and reconstruction"
+    ],
+    "requires": [
+      "l07-q01"
+    ],
+    "words": 290,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 56,
+    "id": "l07-q08",
+    "lecture": 7,
+    "title": "PCA finds variation, not diagnoses",
+    "sources": [
+      {
+        "lecture": 7,
+        "pages": "32–36",
+        "transcripts": [
+          "09",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "PCA on images",
+      "classification",
+      "reconstruction versus relevance"
+    ],
+    "requires": [
+      "l07-q07"
+    ],
+    "words": 304,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 57,
+    "id": "l08-q01",
+    "lecture": 8,
+    "title": "A better sensor cannot replace a lens",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "5–7",
+        "transcripts": [
+          "09"
+        ]
+      }
+    ],
+    "concepts": [
+      "image formation",
+      "focusing",
+      "magnification versus sampling"
+    ],
+    "requires": [],
+    "words": 255,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 58,
+    "id": "l08-q02",
+    "lecture": 8,
+    "title": "Finding one protein among thousands of types",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "8–13",
+        "transcripts": [
+          "09",
+          "10"
+        ]
+      }
+    ],
+    "concepts": [
+      "fluorescence",
+      "excitation and emission",
+      "specific labeling",
+      "tag perturbation"
+    ],
+    "requires": [
+      "l08-q01"
+    ],
+    "words": 270,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 59,
+    "id": "l08-q03",
+    "lecture": 8,
+    "title": "Two molecules become one bright spot",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "14–18",
+        "transcripts": [
+          "09",
+          "10"
+        ]
+      }
+    ],
+    "concepts": [
+      "point spread function",
+      "Airy pattern",
+      "diffraction-limited resolution",
+      "optical convolution"
+    ],
+    "requires": [
+      "l06-q03",
+      "l08-q01"
+    ],
+    "words": 274,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 60,
+    "id": "l08-q04",
+    "lecture": 8,
+    "title": "Change the wavelength or enlarge the picture?",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "16–21",
+        "transcripts": [
+          "09",
+          "10"
+        ]
+      }
+    ],
+    "concepts": [
+      "wavelength scaling",
+      "numerical aperture",
+      "resolution versus magnification"
+    ],
+    "requires": [
+      "l08-q03"
+    ],
+    "words": 262,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 61,
+    "id": "l08-q05",
+    "lecture": 8,
+    "title": "Locate a center more precisely than a spot’s width",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "13, 22–23",
+        "transcripts": [
+          "09",
+          "10"
+        ]
+      }
+    ],
+    "concepts": [
+      "localization versus resolution",
+      "point-spread fitting",
+      "single-molecule tracking"
+    ],
+    "requires": [
+      "l08-q02",
+      "l08-q03"
+    ],
+    "words": 261,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 62,
+    "id": "l08-q06",
+    "lecture": 8,
+    "title": "Why blinking can improve the final image",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "22–23",
+        "transcripts": [
+          "10",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "STORM",
+      "PALM",
+      "sparse activation",
+      "temporal-resolution tradeoff"
+    ],
+    "requires": [
+      "l08-q05"
+    ],
+    "words": 293,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 63,
+    "id": "l08-q07",
+    "lecture": 8,
+    "title": "STED suppresses light instead of merely focusing it",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "22–24",
+        "transcripts": [
+          "10",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "STED",
+      "depletion",
+      "patterned illumination",
+      "comparison with localization"
+    ],
+    "requires": [
+      "l08-q04",
+      "l08-q06"
+    ],
+    "words": 261,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 64,
+    "id": "l08-q08",
+    "lecture": 8,
+    "title": "Choose a microscope for the biological question",
+    "sources": [
+      {
+        "lecture": 8,
+        "pages": "9–13, 18–23",
+        "transcripts": [
+          "09",
+          "10"
+        ]
+      }
+    ],
+    "concepts": [
+      "method selection",
+      "electron versus fluorescence microscopy",
+      "live dynamics",
+      "spatial versus temporal resolution"
+    ],
+    "requires": [
+      "l08-q02",
+      "l08-q05",
+      "l08-q06"
+    ],
+    "words": 301,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 65,
+    "id": "l09-q01",
+    "lecture": 9,
+    "title": "Random motion can have a predictable net flow",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "7–13, 22–24",
+        "transcripts": [
+          "10",
+          "11",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "Brownian motion",
+      "random walk",
+      "net flux",
+      "particle and continuum views"
+    ],
+    "requires": [
+      "l08-q08"
+    ],
+    "words": 292,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 66,
+    "id": "l09-q02",
+    "lecture": 9,
+    "title": "Zero average displacement does not mean no motion",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "13–17",
+        "transcripts": [
+          "10"
+        ]
+      }
+    ],
+    "concepts": [
+      "expectation",
+      "endpoint multiplicity",
+      "mean-squared displacement"
+    ],
+    "requires": [
+      "l09-q01"
+    ],
+    "words": 258,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 67,
+    "id": "l09-q03",
+    "lecture": 9,
+    "title": "Four times as long is not four times as far",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "16–20",
+        "transcripts": [
+          "10",
+          "11",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "MSD scaling",
+      "RMS distance",
+      "Gaussian endpoint distribution"
+    ],
+    "requires": [
+      "l09-q02"
+    ],
+    "words": 257,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 68,
+    "id": "l09-q04",
+    "lecture": 9,
+    "title": "The dimension changes the diffusion calculation",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "12, 18–20",
+        "transcripts": [
+          "10",
+          "11"
+        ]
+      }
+    ],
+    "concepts": [
+      "diffusion coefficient",
+      "dimensionality",
+      "units",
+      "distance–time scaling"
+    ],
+    "requires": [
+      "l09-q03"
+    ],
+    "words": 246,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 69,
+    "id": "l09-q05",
+    "lecture": 9,
+    "title": "Changing the simulation clock changes the physics",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "17–19, 30–35",
+        "transcripts": [
+          "10",
+          "11"
+        ]
+      }
+    ],
+    "concepts": [
+      "diffusion timestep",
+      "random-walk calibration",
+      "physical versus numerical time"
+    ],
+    "requires": [
+      "l09-q03",
+      "l09-q04"
+    ],
+    "words": 234,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 70,
+    "id": "l09-q06",
+    "lecture": 9,
+    "title": "Why Fick’s law has a minus sign",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "22–24",
+        "transcripts": [
+          "10",
+          "11"
+        ]
+      }
+    ],
+    "concepts": [
+      "Fick first law",
+      "gradient",
+      "flux sign",
+      "equilibrium motion"
+    ],
+    "requires": [
+      "l09-q01",
+      "l09-q04"
+    ],
+    "words": 259,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 71,
+    "id": "l09-q07",
+    "lecture": 9,
+    "title": "Zero flux at a minimum, yet concentration rises",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "25–28",
+        "transcripts": [
+          "11"
+        ]
+      }
+    ],
+    "concepts": [
+      "conservation",
+      "Fick second law",
+      "curvature",
+      "boundary conditions"
+    ],
+    "requires": [
+      "l09-q06"
+    ],
+    "words": 237,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 72,
+    "id": "l09-q08",
+    "lecture": 9,
+    "title": "What a reaction–diffusion particle represents",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "29–33",
+        "transcripts": [
+          "11",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "reaction–diffusion",
+      "coarse particles",
+      "probabilistic reactions",
+      "model scope"
+    ],
+    "requires": [
+      "l09-q01",
+      "l09-q05"
+    ],
+    "words": 278,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 73,
+    "id": "l09-q09",
+    "lecture": 9,
+    "title": "Half a molecule is not a typical cell",
+    "sources": [
+      {
+        "lecture": 9,
+        "pages": "30–35",
+        "transcripts": [
+          "11",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "stochastic versus deterministic",
+      "voxel concentration",
+      "low-copy effects",
+      "simulation tradeoffs"
+    ],
+    "requires": [
+      "l09-q07",
+      "l09-q08"
+    ],
+    "words": 304,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 74,
+    "id": "l10-q01",
+    "lecture": 10,
+    "title": "Predicting a fold versus designing one",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "5–13",
+        "transcripts": [
+          "12",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "design versus prediction",
+      "designability",
+      "sequence space",
+      "design workflow"
+    ],
+    "requires": [],
+    "words": 236,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 75,
+    "id": "l10-q02",
+    "lecture": 10,
+    "title": "Why favorable side chains can clash together",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "15–16",
+        "transcripts": [
+          "12"
+        ]
+      }
+    ],
+    "concepts": [
+      "rotamers",
+      "fixed backbone",
+      "pairwise energy",
+      "coupled choices"
+    ],
+    "requires": [
+      "l10-q01"
+    ],
+    "words": 268,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 76,
+    "id": "l10-q03",
+    "lecture": 10,
+    "title": "When accepting a worse design helps",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "15–17",
+        "transcripts": [
+          "12"
+        ]
+      }
+    ],
+    "concepts": [
+      "Metropolis Monte Carlo",
+      "local minima",
+      "simulated annealing"
+    ],
+    "requires": [
+      "l10-q02"
+    ],
+    "words": 267,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 77,
+    "id": "l10-q04",
+    "lecture": 10,
+    "title": "Why a sequence designer sees noisy backbones",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "21–23",
+        "transcripts": [
+          "12",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "ProteinMPNN",
+      "backbone noise",
+      "conditional sampling",
+      "design generalization"
+    ],
+    "requires": [
+      "l10-q02"
+    ],
+    "words": 263,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 78,
+    "id": "l10-q05",
+    "lecture": 10,
+    "title": "Why RFdiffusion needs a design goal",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "25–31",
+        "transcripts": [
+          "13",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "RFdiffusion",
+      "conditioning",
+      "backbone generation",
+      "prediction versus generation"
+    ],
+    "requires": [
+      "l10-q01",
+      "l10-q04"
+    ],
+    "words": 260,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 79,
+    "id": "l10-q06",
+    "lecture": 10,
+    "title": "Why low target energy is not enough",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "13,15–16,23",
+        "transcripts": [
+          "12",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "competing folds",
+      "design filtering",
+      "RMSD",
+      "confidence"
+    ],
+    "requires": [
+      "l10-q04"
+    ],
+    "words": 304,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 80,
+    "id": "l10-q07",
+    "lecture": 10,
+    "title": "An enzyme folds correctly but works poorly",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "34–36",
+        "transcripts": [
+          "13",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "directed evolution",
+      "experimental validation",
+      "function versus structure",
+      "selection"
+    ],
+    "requires": [
+      "l10-q01",
+      "l10-q06"
+    ],
+    "words": 263,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 81,
+    "id": "l10-q08",
+    "lecture": 10,
+    "title": "Designing from sequences and activity measurements",
+    "sources": [
+      {
+        "lecture": 10,
+        "pages": "Transcript only",
+        "transcripts": [
+          "13",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "protein language models",
+      "masked prediction",
+      "sequence-function learning",
+      "experimental feedback"
+    ],
+    "requires": [
+      "l10-q07"
+    ],
+    "words": 273,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 82,
+    "id": "l12-q01",
+    "lecture": 12,
+    "title": "A plausible pose is not a measured affinity",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "7–13",
+        "transcripts": [
+          "14",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "ligand",
+      "binding pose",
+      "binding affinity",
+      "pose versus population"
+    ],
+    "requires": [],
+    "words": 252,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 83,
+    "id": "l12-q02",
+    "lecture": 12,
+    "title": "Which ligand occupies more targets?",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "11–13",
+        "transcripts": [
+          "14",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "dissociation constant",
+      "occupancy",
+      "equilibrium",
+      "concentration"
+    ],
+    "requires": [
+      "l12-q01"
+    ],
+    "words": 237,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 84,
+    "id": "l12-q03",
+    "lecture": 12,
+    "title": "Same affinity, different residence times",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "13",
+        "transcripts": [
+          "14"
+        ]
+      }
+    ],
+    "concepts": [
+      "affinity versus kinetics",
+      "on-rate",
+      "off-rate",
+      "residence time"
+    ],
+    "requires": [
+      "l12-q02"
+    ],
+    "words": 242,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 85,
+    "id": "l12-q04",
+    "lecture": 12,
+    "title": "One binding event is not an equilibrium sample",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "15–21",
+        "transcripts": [
+          "14",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "equilibrium sampling",
+      "correlation",
+      "finite trajectories",
+      "MD limits"
+    ],
+    "requires": [
+      "l12-q02",
+      "l12-q03"
+    ],
+    "words": 278,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 86,
+    "id": "l12-q05",
+    "lecture": 12,
+    "title": "More contacts can still mean weaker binding",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "12–13,17–24",
+        "transcripts": [
+          "14"
+        ]
+      }
+    ],
+    "concepts": [
+      "binding free energy",
+      "solvation",
+      "conformational entropy",
+      "potential versus free energy"
+    ],
+    "requires": [
+      "l12-q01",
+      "l12-q04"
+    ],
+    "words": 297,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 87,
+    "id": "l12-q06",
+    "lecture": 12,
+    "title": "When more pose search cannot fix the answer",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "18–21,26,32",
+        "transcripts": [
+          "14",
+          "15"
+        ]
+      }
+    ],
+    "concepts": [
+      "search versus scoring",
+      "pose ranking",
+      "optimization error",
+      "model error"
+    ],
+    "requires": [
+      "l12-q01",
+      "l12-q05"
+    ],
+    "words": 286,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 88,
+    "id": "l12-q07",
+    "lecture": 12,
+    "title": "Rotating the whole ligand does not change its shape",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "7,21,26",
+        "transcripts": [
+          "14"
+        ]
+      }
+    ],
+    "concepts": [
+      "pose degrees of freedom",
+      "torsions",
+      "rigid receptor",
+      "search space"
+    ],
+    "requires": [
+      "l12-q06"
+    ],
+    "words": 265,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 89,
+    "id": "l12-q08",
+    "lecture": 12,
+    "title": "Why a docking score is not a force field",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "18–21,24",
+        "transcripts": [
+          "14",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "empirical scoring",
+      "hydrogen bond geometry",
+      "hydrophobic effects",
+      "force fields versus affinity scores"
+    ],
+    "requires": [
+      "l12-q05",
+      "l12-q06"
+    ],
+    "words": 303,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 90,
+    "id": "l12-q09",
+    "lecture": 12,
+    "title": "A useful screen can miss many real binders",
+    "sources": [
+      {
+        "lecture": 12,
+        "pages": "8,29–32",
+        "transcripts": [
+          "14",
+          "15",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "virtual screening",
+      "enrichment",
+      "false positives",
+      "experimental validation"
+    ],
+    "requires": [
+      "l12-q06",
+      "l12-q08"
+    ],
+    "words": 269,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 91,
+    "id": "l13-q01",
+    "lecture": 13,
+    "title": "Why rotating a crystal adds information",
+    "sources": [
+      {
+        "lecture": 13,
+        "pages": "5–11,15–17",
+        "transcripts": [
+          "15",
+          "17"
+        ]
+      }
+    ],
+    "concepts": [
+      "crystal lattice",
+      "interference",
+      "diffraction",
+      "orientation coverage"
+    ],
+    "requires": [],
+    "words": 243,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 92,
+    "id": "l13-q02",
+    "lecture": 13,
+    "title": "A missing water molecule may still be there",
+    "sources": [
+      {
+        "lecture": 13,
+        "pages": "11–13,29",
+        "transcripts": [
+          "15",
+          "17"
+        ]
+      }
+    ],
+    "concepts": [
+      "electron density",
+      "structural averaging",
+      "mobile solvent",
+      "missing atoms"
+    ],
+    "requires": [
+      "l13-q01"
+    ],
+    "words": 266,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 93,
+    "id": "l13-q03",
+    "lecture": 13,
+    "title": "A brighter spot is not a denser atom",
+    "sources": [
+      {
+        "lecture": 13,
+        "pages": "18,21",
+        "transcripts": [
+          "17",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "Fourier coefficients",
+      "intensity versus amplitude",
+      "phase information",
+      "FFT"
+    ],
+    "requires": [
+      "l13-q02"
+    ],
+    "words": 255,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 94,
+    "id": "l13-q04",
+    "lecture": 13,
+    "title": "The missing phases change the map",
+    "sources": [
+      {
+        "lecture": 13,
+        "pages": "18,21–24",
+        "transcripts": [
+          "17"
+        ]
+      }
+    ],
+    "concepts": [
+      "phase problem",
+      "nonuniqueness",
+      "physical constraints"
+    ],
+    "requires": [
+      "l13-q03"
+    ],
+    "words": 268,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 95,
+    "id": "l13-q05",
+    "lecture": 13,
+    "title": "Why an imperfect predicted structure can help",
+    "sources": [
+      {
+        "lecture": 13,
+        "pages": "23–26",
+        "transcripts": [
+          "17",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "molecular replacement",
+      "initial phasing",
+      "placement",
+      "model bias"
+    ],
+    "requires": [
+      "l13-q04"
+    ],
+    "words": 261,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 96,
+    "id": "l13-q06",
+    "lecture": 13,
+    "title": "A perfect fit with impossible bonds",
+    "sources": [
+      {
+        "lecture": 13,
+        "pages": "22,25–26",
+        "transcripts": [
+          "17",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "refinement",
+      "physical restraints",
+      "objective weighting",
+      "data versus model"
+    ],
+    "requires": [
+      "l13-q05"
+    ],
+    "words": 287,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 97,
+    "id": "l13-q07",
+    "lecture": 13,
+    "title": "Why the withheld reflections matter",
+    "sources": [
+      {
+        "lecture": 13,
+        "pages": "25–26",
+        "transcripts": [
+          "17",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "overfitting",
+      "held-out validation",
+      "Rfree",
+      "Rwork"
+    ],
+    "requires": [
+      "l13-q06"
+    ],
+    "words": 245,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 98,
+    "id": "l14-q01",
+    "lecture": 14,
+    "title": "Choosing a method for a large complex",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "6,9,11–15",
+        "transcripts": [
+          "17"
+        ]
+      }
+    ],
+    "concepts": [
+      "cryo-EM versus crystallography",
+      "vitrification",
+      "particle size",
+      "unknown orientations"
+    ],
+    "requires": [
+      "l13-q01"
+    ],
+    "words": 292,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 99,
+    "id": "l14-q02",
+    "lecture": 14,
+    "title": "A projection adds depth instead of selecting a slice",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "11–14",
+        "transcripts": [
+          "17",
+          "18"
+        ]
+      }
+    ],
+    "concepts": [
+      "projection versus slice",
+      "line sums",
+      "depth ambiguity",
+      "viewing direction"
+    ],
+    "requires": [
+      "l14-q01"
+    ],
+    "words": 267,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 100,
+    "id": "l14-q03",
+    "lecture": 14,
+    "title": "Why image correction must treat noise carefully",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "21–23",
+        "transcripts": [
+          "17"
+        ]
+      }
+    ],
+    "concepts": [
+      "motion correction",
+      "background filtering",
+      "CTF",
+      "noise amplification"
+    ],
+    "requires": [
+      "l14-q02"
+    ],
+    "words": 251,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 101,
+    "id": "l14-q04",
+    "lecture": 14,
+    "title": "Why plain backprojection stays blurry",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "Transcript only",
+        "transcripts": [
+          "18",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "backprojection",
+      "filtered backprojection",
+      "known angles",
+      "tomographic blur"
+    ],
+    "requires": [
+      "l14-q02"
+    ],
+    "words": 276,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 102,
+    "id": "l14-q05",
+    "lecture": 14,
+    "title": "Estimating unknown viewing directions",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "Transcript only",
+        "transcripts": [
+          "18",
+          "19"
+        ]
+      }
+    ],
+    "concepts": [
+      "projection matching",
+      "unknown angles",
+      "iterative refinement",
+      "orientation uncertainty"
+    ],
+    "requires": [
+      "l14-q04"
+    ],
+    "words": 255,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 103,
+    "id": "l14-q06",
+    "lecture": 14,
+    "title": "Starting without a known structure",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "Transcript only",
+        "transcripts": [
+          "18"
+        ]
+      }
+    ],
+    "concepts": [
+      "ab initio density initialization",
+      "stochastic gradient descent",
+      "unknown structure",
+      "likelihood"
+    ],
+    "requires": [
+      "l14-q05"
+    ],
+    "words": 263,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 104,
+    "id": "l14-q07",
+    "lecture": 14,
+    "title": "Can two maps agree because they share noise?",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "Transcript only",
+        "transcripts": [
+          "18"
+        ]
+      }
+    ],
+    "concepts": [
+      "half-map validation",
+      "Fourier shell correlation",
+      "overfitting",
+      "resolution"
+    ],
+    "requires": [
+      "l14-q05",
+      "l14-q06"
+    ],
+    "words": 260,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 105,
+    "id": "l14-q08",
+    "lecture": 14,
+    "title": "Different views or different conformations?",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "Transcript only",
+        "transcripts": [
+          "18"
+        ]
+      }
+    ],
+    "concepts": [
+      "conformational heterogeneity",
+      "3D classification",
+      "orientation versus conformation",
+      "snapshot versus dynamics"
+    ],
+    "requires": [
+      "l14-q05",
+      "l14-q07"
+    ],
+    "words": 255,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 106,
+    "id": "l14-q09",
+    "lecture": 14,
+    "title": "A density map is not yet an atomic structure",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "17; transcript continuation",
+        "transcripts": [
+          "18"
+        ]
+      }
+    ],
+    "concepts": [
+      "density versus atomic model",
+      "flexible fitting",
+      "real-space refinement",
+      "model uncertainty"
+    ],
+    "requires": [
+      "l14-q07",
+      "l13-q06"
+    ],
+    "words": 275,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 107,
+    "id": "l14-q10",
+    "lecture": 14,
+    "title": "Identifying an unknown protein inside a complex",
+    "sources": [
+      {
+        "lecture": 14,
+        "pages": "Transcript only",
+        "transcripts": [
+          "18"
+        ]
+      }
+    ],
+    "concepts": [
+      "ModelAngelo",
+      "protein identification",
+      "residue probabilities",
+      "sequence assignment"
+    ],
+    "requires": [
+      "l14-q09",
+      "l10-q08"
+    ],
+    "words": 307,
+    "interactive": false,
+    "figures": 0
+  }
+]
