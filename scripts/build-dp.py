@@ -11,11 +11,15 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
+APPROX = '--approx' in sys.argv
+TITLE = 'Approximate Differential Privacy' if APPROX else 'Differential Privacy'
+SLUG = 'approximate-dp' if APPROX else 'differential-privacy'
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/differential-privacy'
+OUT = ROOT / 'docs' / SLUG
 OUT.mkdir(exist_ok=True)
-content = importlib.import_module('dp_content')
+content = importlib.import_module('approx_dp_content' if APPROX else 'dp_content')
 CARDS = content.CARDS
 assert 1 <= len(CARDS) <= 30, 'The DP deck must contain at most 30 cards.'
 ids = [card['id'] for card in CARDS]
@@ -54,6 +58,8 @@ BOX_LABELS = {
     'laplace-tail': 'Laplace tail bound',
     **getattr(content, 'BOX_LABELS', {}),
 }
+if APPROX:
+    BOX_LABELS = content.BOX_LABELS
 coverage = {key: [card for card in CARDS if key in card.get('boxes', [])] for key in BOX_LABELS}
 missing_boxes = [key for key, cards in coverage.items() if not cards]
 assert not missing_boxes, 'Unmapped source boxes: ' + ', '.join(missing_boxes)
@@ -110,13 +116,13 @@ for section in sections:
 
 head = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f3f2">
-<title>PETS · Differential Privacy</title><meta name="description" content="Learn pure differential privacy through {count} connected lessons, explained definitions and proofs, interactive figures, and exam applications from lectures 23–25.">
+<title>PETS · {TITLE}</title><meta name="description" content="Learn {TITLE} through {count} connected lessons, definitions, proofs, interactive figures and exam applications.">
 <link rel="stylesheet" href="../compact-reader.css?v={version}"><link rel="stylesheet" href="./style.css?v={version}"><link rel="stylesheet" href="./labs.css?v={version}">
 <script defer src="./labs.js?v={version}"></script><script defer src="../compact-reader.js?v={version}"></script>
 </head><body>'''
 menu = f'''<div class="menu-backdrop" id="menu-backdrop" hidden aria-hidden="true"></div>
 <section class="chapter-menu" id="chapter-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
-<div class="menu-heading"><h2 id="menu-title">PETS · Differential Privacy</h2><button class="menu-close" id="menu-close" type="button" aria-label="Close menu">✕</button></div>
+<div class="menu-heading"><h2 id="menu-title">PETS · {TITLE}</h2><button class="menu-close" id="menu-close" type="button" aria-label="Close menu">✕</button></div>
 <label for="section-select">Start a section</label><select id="section-select">{section_options}</select>
 <label for="card-select">Jump to a slide</label><select id="card-select">{card_options}</select>
 <div class="menu-links"><a href="../">All study decks</a><a href="./sources.html">Sources and definition coverage</a></div>
@@ -127,7 +133,7 @@ footer = f'''<footer class="bottom-bar js-only" aria-label="Slide navigation"><d
 <div class="bar-middle"><div class="bar-title" id="bar-title">{e(CARDS[0]['title'])}</div><div class="slider-row"><input id="deck-slider" type="range" min="1" max="{count}" step="1" value="1" aria-label="Jump to slide"><output class="position" id="position" for="deck-slider">1 / {count}</output></div></div>
 <button id="next" class="icon-button" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"/></svg></button>
 </div></footer><p id="reader-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>'''
-body = '<main class="reader" id="reader" data-compact-reader data-deck-id="differential-privacy" data-deck-label="PETS · Differential Privacy" data-lab-module="DPLabs"><noscript><p class="no-js-note">All slides appear below in learning order. Equations and static figures remain readable. JavaScript adds one-slide navigation and interactive controls.</p></noscript>'
+body = f'<main class="reader" id="reader" data-compact-reader data-deck-id="{SLUG}" data-deck-label="PETS · {TITLE}" data-lab-module="DPLabs"><noscript><p class="no-js-note">All slides appear below in learning order. Equations and static figures remain readable. JavaScript adds one-slide navigation and interactive controls.</p></noscript>'
 body += '\n'.join(article(card, index) for index,card in enumerate(CARDS)) + '</main>'
 (OUT/'index.html').write_text(head+menu+body+footer+'</body></html>')
 
@@ -165,9 +171,9 @@ for box,label in BOX_LABELS.items():
     links = ', '.join(f'<a href="./#{card["id"]}">{ids.index(card["id"])+1}</a>' for card in coverage[box])
     box_rows += f'<tr><th scope="row">{e(label)}</th><td>{links}</td></tr>'
 issues_html = ''.join(f'<li>{e(issue)}</li>' for issue in SOURCE_ISSUES)
-sources_page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PETS · Differential Privacy sources</title><link rel="stylesheet" href="../compact-reader.css?v={version}"><link rel="stylesheet" href="./style.css?v={version}"></head><body><main class="reader sources-page">
-<p><a href="./">← Return to Differential Privacy</a></p><h1>Differential Privacy · Sources and coverage</h1>
-<p>The {count} slides teach pure differential privacy from lectures 23–25. The typed notes determine the formal scope; the two handwritten sets identify the live lecture’s emphasis. Worked applications use the available 2025 endterm and HW7–HW8. Approximate DP, advanced composition, DP-SGD, and later membership-inference material require their own lecture blocks.</p>
+sources_page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PETS · {TITLE} sources</title><link rel="stylesheet" href="../compact-reader.css?v={version}"><link rel="stylesheet" href="./style.css?v={version}"></head><body><main class="reader sources-page">
+<p><a href="./">← Return to {TITLE}</a></p><h1>{TITLE} · Sources and coverage</h1>
+<p>The {count} slides teach {TITLE}. The typed notes define the scope; the available class notes and transcripts clarify the emphasis. Worked applications use the 2025 endterm and relevant homework.</p>
 <p>Definitions use the course’s replacement convention: neighboring databases have the same size and differ in at most one row. Core explanations and proofs are visible directly. Optional checks alone may conceal an answer. Original diagrams use the same quantities as the surrounding explanation.</p>
 <h2>Supplied sources</h2><ul>{sources_html}</ul>
 <p>These are source labels and citations. The uploaded PDFs and handwritten pages are not republished here.</p>
@@ -175,7 +181,7 @@ sources_page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><m
 <h2>Source clarifications</h2><ul>{issues_html}</ul>
 <h2>Reading and navigation</h2><p>The page scrolls normally. The compact bottom controls switch slides, and the menu jumps to any section or slide. Each slide has a stable bookmark. This browser remembers the last slide; there is no required self-assessment or account.</p>
 <p>Without JavaScript, the complete sequence, formulas, and static diagrams remain available with ordinary previous/next links. MathJax renders notation during the build, so the deck needs no runtime math service.</p>
-<h2>Slide-by-slide source map</h2>{sections_html}<p><a href="./">Return to Differential Privacy →</a></p>
+<h2>Slide-by-slide source map</h2>{sections_html}<p><a href="./">Return to {TITLE} →</a></p>
 </main></body></html>'''
 (OUT/'sources.html').write_text(sources_page)
-print(f'Differential Privacy: {count} cards, {len(sections)} sections, {len(expressions)} MathJax expressions, {len(coverage)} mapped source statements, {(OUT/"index.html").stat().st_size:,} bytes')
+print(f'{TITLE}: {count} cards, {len(sections)} sections, {len(expressions)} MathJax expressions, {len(coverage)} mapped source statements, {(OUT/"index.html").stat().st_size:,} bytes')

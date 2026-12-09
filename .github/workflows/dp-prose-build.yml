@@ -1,0 +1,25 @@
+name: Build revised DP decks
+on:
+  push:
+    branches: [dp-prose-rewrite]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: python3 scripts/build-dp.py && python3 scripts/build-dp.py --approx
+      - run: python3 tests/dp_content.py
+      - name: Save rendered decks on the revision branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/differential-privacy docs/approximate-dp
+          git commit -m "Render both revised DP decks with static MathJax"
+          git push origin HEAD:dp-prose-rewrite

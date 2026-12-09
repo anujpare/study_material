@@ -10,3 +10,7 @@ Before changing teaching content, read [TEACHING_GUIDE.md](TEACHING_GUIDE.md) an
 
 - Use the undergraduate prerequisite boundary in S1. For every formal definition, check E8; for every message exchange, check V8. Review the full prose, not just the coverage checklist.
 - Enforce the DP-specific budget and phone checks in the guide: at most 30 cards, each at most three phone viewports including expanded optional checks. Run `npm run test:dp`; never meet the limit by shrinking teaching text or hiding required reasoning.
+
+## Non-negotiable prose and mathematics standard
+
+Write grammatical, connected textbook paragraphs, with a specific question motivating every formal definition and derivation. Introduce mathematical notation from the beginning and render mathematical variables consistently in LaTeX, including inline prose and visual labels when possible. Use transitions to explain why an equation is introduced and what its result means. Never replace a complete explanation with keywords, pseudo-code phrasing, or unexplained leaps. The 30-card / three-screen limit constrains scope, not grammar. Read Stanford CS229 linear regression notes (https://cs229.stanford.edu/notes_archive/cs229-notes-all/cs229-notes1.pdf, pp. 1–4) as a model for exposition; mathematical content must follow PETS sources. Approximate DP uses `scripts/approx_dp_content.py` and `python3 scripts/build-dp.py --approx`.
