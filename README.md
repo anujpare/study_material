@@ -36,6 +36,8 @@ Connected explanations, worked exercises and visual experiments for undergraduat
 - [Chapter 4 — PIR and midterm review](https://anujpare.github.io/study_material/pir/)
 - [Secure MPC · Interactive Learning Lab](https://anujpare.github.io/study_material/mpc-workbench/) — 48 cards, 21 experiments and a question on every card
 - [Differential Privacy · a connected learning route](https://anujpare.github.io/study_material/differential-privacy/) — 28 cards and 6 interactive experiments for lectures 23–25
+- [Approximate Differential Privacy](https://anujpare.github.io/study_material/approximate-dp/) — the connected textbook route for lectures 26–28
+- [Approximate DP · Math and exam route](https://anujpare.github.io/study_material/approximate-dp-math/) — 30 cards, all 13 boxed lecture items and 6 interactive labs, ending with stable-histogram and private-learning exam applications
 - [HW6 — secure MPC exercises](https://anujpare.github.io/study_material/hw6/) — all 16 assigned subquestions in assignment order
 - [HW1 — exercises and solutions](https://anujpare.github.io/study_material/hw1/)
 - [HW2 — exercises and solutions](https://anujpare.github.io/study_material/hw2/)
@@ -53,6 +55,8 @@ Start at the beginning of a chapter. The three-line popup switches decks and off
 | SNARKs | 48 | 36 teaching cards and all 12 HW3 subquestions |
 | PIR | 44 | 27 teaching cards, all 15 HW4 questions and 2 HW3 review questions |
 | Differential Privacy | 28 | A running survey, all 11 boxed source items, 6 experiments and exam checks |
+| Approximate DP | 30 | The connected textbook route, including the conservative Gaussian calibration and norm experiment |
+| Approximate DP · Math and exam route | 30 | All 13 boxed source items, 6 labs and actual endterm Q1(c), Q2(b) and Q2(d) applications |
 | HW1 | 15 | All exercises, with preparation explained in their worked solutions |
 | HW2 | 13 | All exercises, with preparation explained in their worked solutions |
 | HW3 | 12 | All 12 subquestions, with self-contained worked solutions |
@@ -131,6 +135,21 @@ npm run test:dp
 The DP browser check starts its own local server; no separate server command is needed. It checks all cards with optional answers open, six experiments, navigation, bookmarks, menus, math and no-JavaScript reading. The hard limit is **30 cards and three phone viewport heights per expanded card**, checked at 320×568, 320×650, 375×650 and 375×812. Teaching text is never reduced or hidden to meet that limit. These are Chromium viewport checks, not physical iPhone or Safari testing.
 
 An additional 320×568 check uses DejaVu Sans to catch differences in font width and line wrapping. That font must be installed for the test; it is available on the Ubuntu CI runner. The report records the actual fonts used.
+
+## Approximate DP — Math and exam route: lectures 26–28
+
+The [Approximate DP math and exam route](https://anujpare.github.io/study_material/approximate-dp-math/) contains **30 cards and 6 interactive labs**. It introduces the mathematical setup with the ideas from the first card, then develops privacy loss, Euclidean sensitivity, Gaussian noise and accuracy, advanced composition, and the exponential mechanism. All **13 boxed source items** are mapped: seven definitions, five theorems and the Gaussian tail bound. The actual 2025 PETS endterm supplies Q1(c) on Gaussian privacy loss, Q2(b) on stable histograms, and Q2(d) on private stable learning. Later DP-SGD is a separate lecture block.
+
+Edit `scripts/approx_dp_math_content.py` and `scripts/approx_dp_math_exam.py`. `scripts/build-approx-dp-math.py` uses the shared `scripts/compact_deck.py` builder to generate the reader, source page and `docs/approximate-dp-math/source-map.json`. The six labs explore output events, Gaussian spread, privacy loss, composition, exponential selection and sparse-histogram survival. Mathematical objects use consistent rendered TeX in prose, figures and controls. Source PDFs are not republished.
+
+```sh
+npm ci
+npm run build:approx-dp-math
+npx playwright install chromium
+npm run test:approx-dp-math
+```
+
+The browser check starts its own local server and checks all cards, expanded optional answers, six labs, navigation, mathematical rendering and no-JavaScript reading. It enforces the same **limit of three phone viewport heights** at 320×568, 320×650, 375×650 and 375×812, with additional Noto Sans and DejaVu Sans checks at 320×568. Both fonts must be installed. The reader uses normal page scrolling, no fixed top header and the shared 52px compact bottom bar; the checks use Chromium emulation.
 
 ## Secure MPC interactive learning lab
 

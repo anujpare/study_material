@@ -1,0 +1,46 @@
+/* Mathematical labels are built as MathJax; plots show exact functions. */
+.statement {
+  border-left: 3px solid var(--green);
+  border-radius: 0 7px 7px 0;
+  background: var(--tint);
+  padding: 12px 14px;
+  margin: 18px 0;
+  line-height: 1.5;
+}
+.statement h2 { margin: 0 0 9px; color: var(--green); }
+.statement p:last-child { margin-bottom: 0; }
+.checkpoint { margin: 20px 0; }
+.checkpoint > p { font-weight: 650; margin-bottom: 4px; }
+.checkpoint details.answer { margin-top: 0; }
+.checkpoint details.answer > div { padding: 0 0 2px; }
+.checkpoint details.answer p:last-child { margin-bottom: 0; }
+.control-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
+.lab .lab-controls:first-child { margin-top: 0; }
+.lab .lab-controls output { color: var(--green); font-weight: 700; }
+.event-buttons > span { flex-basis: 100%; }
+.event-buttons button { flex: 1; min-height: 40px; }
+.readout-grid { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.readout-grid > span { display: block; }
+.readout-grid output { color: var(--green); font-weight: 650; }
+.lab-readout { margin-bottom: 0 !important; }
+.plot-label { color: var(--muted); margin: 8px 0 0; }
+.plot-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 8px; }
+.plot-legend > span:first-child { color: var(--green); }
+.plot-legend > span:last-child { color: var(--blue); }
+.plot-ticks { display: flex; justify-content: space-between; gap: 8px; margin: -4px 4px 0 14px; color: var(--muted); }
+.density-plot { max-height: 170px; }
+.plot-axis { stroke: #9baa9c; fill: none; stroke-width: 1.2; }
+.curve { fill: none; stroke: var(--green); stroke-width: 2.8; stroke-linejoin: round; }
+.curve.second { stroke: var(--blue); stroke-dasharray: 6 3; }
+.output-marker { stroke: #765240; stroke-width: 1.4; stroke-dasharray: 3 3; fill: none; }
+.probability-stack { display: flex; overflow: hidden; height: 19px; border-radius: 4px; margin: 12px 0; }
+.probability-stack > div { min-width: 0; background: var(--green); }
+.probability-stack > div:nth-child(2) { background: var(--blue); }
+.probability-stack > div:nth-child(3) { background: #ad754c; }
+.small-table td, .small-table th { font-variant-numeric: tabular-nums; }
+.lab .small-table { margin-bottom: 0; }
+.lab .small-table th, .lab .small-table td { padding-top: 5px; padding-bottom: 5px; }
+@media (max-width: 340px) {
+  .statement { padding: 11px; }
+  .control-pair { gap: 9px; }
+}

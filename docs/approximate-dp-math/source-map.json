@@ -1,0 +1,681 @@
+[
+  {
+    "number": 1,
+    "id": "the-new-guarantee",
+    "title": "A small additive allowance changes what we can release.",
+    "section": "Read the guarantee",
+    "sources": [
+      "A pp. 1–2",
+      "T18 ending"
+    ],
+    "concepts": [
+      "approximate DP definition",
+      "replacement adjacency",
+      "additive allowance"
+    ],
+    "requires": [],
+    "boxes": [
+      "def-approx-dp"
+    ],
+    "words": 100,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 2,
+    "id": "what-delta-pays",
+    "title": "Read the extra term as a probability allowance.",
+    "section": "Read the guarantee",
+    "sources": [
+      "A pp. 2–3"
+    ],
+    "concepts": [
+      "event probability",
+      "zero epsilon with positive delta",
+      "distribution versus bad execution"
+    ],
+    "requires": [
+      "the-new-guarantee"
+    ],
+    "boxes": [],
+    "words": 93,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 3,
+    "id": "one-budget-per-event",
+    "title": "One allowance covers the whole event.",
+    "section": "Read the guarantee",
+    "sources": [
+      "A pp. 2–3"
+    ],
+    "concepts": [
+      "singleton counterexample",
+      "event-wide additive budget"
+    ],
+    "requires": [
+      "what-delta-pays"
+    ],
+    "boxes": [],
+    "words": 125,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 4,
+    "id": "delta-and-records",
+    "title": "A small number can still permit a serious disclosure.",
+    "section": "Read the guarantee",
+    "sources": [
+      "A p. 2",
+      "W8 Q2(a)"
+    ],
+    "concepts": [
+      "random-record disclosure",
+      "delta relative to sample size",
+      "coupling argument"
+    ],
+    "requires": [
+      "one-budget-per-event"
+    ],
+    "boxes": [],
+    "words": 94,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 5,
+    "id": "reuse-or-requery",
+    "title": "Reusing an answer and asking again still differ.",
+    "section": "Read the guarantee",
+    "sources": [
+      "A p. 2",
+      "T19 basic composition"
+    ],
+    "concepts": [
+      "approximate post-processing",
+      "basic composition",
+      "adaptive conditional guarantee"
+    ],
+    "requires": [
+      "delta-and-records"
+    ],
+    "boxes": [
+      "thm-basic-composition"
+    ],
+    "words": 100,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 6,
+    "id": "sample-then-measure",
+    "title": "Sample an answer, then measure its evidence.",
+    "section": "Measure privacy loss",
+    "sources": [
+      "A p. 3",
+      "T19 privacy loss"
+    ],
+    "concepts": [
+      "privacy-loss definition",
+      "ordered pair",
+      "sampling distribution",
+      "density versus mass"
+    ],
+    "requires": [
+      "reuse-or-requery"
+    ],
+    "boxes": [
+      "def-privacy-loss"
+    ],
+    "words": 102,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 7,
+    "id": "tails-prove-privacy",
+    "title": "A rare large loss gives a bound for every event.",
+    "section": "Measure privacy loss",
+    "sources": [
+      "A p. 3"
+    ],
+    "concepts": [
+      "privacy-loss sufficient condition",
+      "good-bad event decomposition",
+      "all events"
+    ],
+    "requires": [
+      "sample-then-measure"
+    ],
+    "boxes": [],
+    "words": 72,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 8,
+    "id": "not-a-failure-switch",
+    "title": "The sufficient test is not the definition itself.",
+    "section": "Measure privacy loss",
+    "sources": [
+      "A pp. 2–3"
+    ],
+    "concepts": [
+      "sufficient not necessary",
+      "approximate DP versus probabilistic interpretation"
+    ],
+    "requires": [
+      "tails-prove-privacy",
+      "what-delta-pays"
+    ],
+    "boxes": [],
+    "words": 96,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 9,
+    "id": "measure-a-vector-change",
+    "title": "A different measure of one person’s influence.",
+    "section": "Build a Gaussian release",
+    "sources": [
+      "A pp. 3–4"
+    ],
+    "concepts": [
+      "\\(\\ell_2\\) sensitivity",
+      "norm operations",
+      "norm comparison"
+    ],
+    "requires": [
+      "not-a-failure-switch"
+    ],
+    "boxes": [
+      "def-l2-sensitivity"
+    ],
+    "words": 93,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 10,
+    "id": "read-a-gaussian",
+    "title": "Read the bell curve’s parameters correctly.",
+    "section": "Build a Gaussian release",
+    "sources": [
+      "A p. 4"
+    ],
+    "concepts": [
+      "Gaussian distribution",
+      "standard deviation versus variance",
+      "density"
+    ],
+    "requires": [
+      "measure-a-vector-change"
+    ],
+    "boxes": [
+      "def-gaussian"
+    ],
+    "words": 94,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 11,
+    "id": "the-gaussian-mechanism",
+    "title": "Choose the noise from sensitivity and both privacy parameters.",
+    "section": "Build a Gaussian release",
+    "sources": [
+      "A p. 4",
+      "T19 Gaussian calibration"
+    ],
+    "concepts": [
+      "Gaussian mechanism",
+      "classic parameter range",
+      "noise calibration"
+    ],
+    "requires": [
+      "read-a-gaussian"
+    ],
+    "boxes": [
+      "def-gaussian-mechanism",
+      "thm-gaussian"
+    ],
+    "words": 77,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 12,
+    "id": "derive-gaussian-loss",
+    "title": "The squared distances simplify into a line.",
+    "section": "Build a Gaussian release",
+    "sources": [
+      "A pp. 4–5",
+      "E Q1(c)",
+      "T19 Gaussian privacy loss"
+    ],
+    "concepts": [
+      "Gaussian likelihood ratio",
+      "expansion and cancellation",
+      "neighbor separation"
+    ],
+    "requires": [
+      "the-gaussian-mechanism",
+      "sample-then-measure"
+    ],
+    "boxes": [],
+    "words": 72,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 13,
+    "id": "gaussian-loss-distribution",
+    "title": "The privacy loss is itself Gaussian.",
+    "section": "Build a Gaussian release",
+    "sources": [
+      "A p. 5",
+      "E Q1(c)",
+      "T19 nonzero loss mean"
+    ],
+    "concepts": [
+      "Gaussian privacy-loss distribution",
+      "positive mean",
+      "unbounded loss",
+      "variance scaling"
+    ],
+    "requires": [
+      "derive-gaussian-loss"
+    ],
+    "boxes": [],
+    "words": 89,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 14,
+    "id": "use-the-gaussian-tail",
+    "title": "A tail bound turns noise spread into an accuracy promise.",
+    "section": "Build a Gaussian release",
+    "sources": [
+      "A p. 5"
+    ],
+    "concepts": [
+      "Gaussian tail",
+      "accuracy confidence",
+      "privacy delta versus accuracy beta"
+    ],
+    "requires": [
+      "gaussian-loss-distribution"
+    ],
+    "boxes": [
+      "gaussian-tail"
+    ],
+    "words": 100,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 15,
+    "id": "many-counting-queries",
+    "title": "The gain comes from how several changes add up.",
+    "section": "Build a Gaussian release",
+    "sources": [
+      "A pp. 3–6"
+    ],
+    "concepts": [
+      "multiple normalized counts",
+      "\\(\\ell_2\\) improvement",
+      "simultaneous Gaussian accuracy",
+      "upper-bound sensitivities"
+    ],
+    "requires": [
+      "measure-a-vector-change",
+      "use-the-gaussian-tail"
+    ],
+    "boxes": [],
+    "words": 103,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 16,
+    "id": "losses-add",
+    "title": "Repeated releases add privacy loss.",
+    "section": "Compose many releases",
+    "sources": [
+      "A pp. 2,6",
+      "T19 adaptive composition"
+    ],
+    "concepts": [
+      "chain rule for probabilities",
+      "conditional privacy loss",
+      "sum of log ratios"
+    ],
+    "requires": [
+      "many-counting-queries",
+      "reuse-or-requery"
+    ],
+    "boxes": [],
+    "words": 100,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 17,
+    "id": "advanced-composition",
+    "title": "Account for accumulated privacy loss and its tail.",
+    "section": "Compose many releases",
+    "sources": [
+      "A p. 6"
+    ],
+    "concepts": [
+      "advanced composition",
+      "per-release versus total budget",
+      "additional delta",
+      "adaptive theorem"
+    ],
+    "requires": [
+      "losses-add"
+    ],
+    "boxes": [
+      "thm-advanced-composition"
+    ],
+    "words": 95,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 18,
+    "id": "read-the-two-terms",
+    "title": "Square-root growth has a condition.",
+    "section": "Compose many releases",
+    "sources": [
+      "A p. 6"
+    ],
+    "concepts": [
+      "advanced-composition scaling",
+      "linear drift",
+      "comparison with basic bound"
+    ],
+    "requires": [
+      "advanced-composition"
+    ],
+    "boxes": [],
+    "words": 106,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 19,
+    "id": "select-a-course",
+    "title": "Choose a good answer without releasing every score.",
+    "section": "Choose an outcome",
+    "sources": [
+      "A p. 8"
+    ],
+    "concepts": [
+      "selection problem",
+      "quality function",
+      "per-candidate score sensitivity",
+      "fixed candidate set"
+    ],
+    "requires": [
+      "read-the-two-terms"
+    ],
+    "boxes": [
+      "def-selection"
+    ],
+    "words": 129,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 20,
+    "id": "exponential-weights",
+    "title": "Turn scores into weights, then weights into probabilities.",
+    "section": "Choose an outcome",
+    "sources": [
+      "A p. 8"
+    ],
+    "concepts": [
+      "exponential mechanism",
+      "normalization",
+      "proportional notation",
+      "finite versus continuous outputs"
+    ],
+    "requires": [
+      "select-a-course"
+    ],
+    "boxes": [
+      "def-exponential"
+    ],
+    "words": 96,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 21,
+    "id": "two-factors-in-the-proof",
+    "title": "Both the chosen weight and the total weight can change.",
+    "section": "Choose an outcome",
+    "sources": [
+      "A pp. 8–9"
+    ],
+    "concepts": [
+      "exponential privacy proof",
+      "normalizer ratio",
+      "two half-budgets",
+      "pure DP"
+    ],
+    "requires": [
+      "exponential-weights"
+    ],
+    "boxes": [
+      "thm-exponential-privacy"
+    ],
+    "words": 76,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "select-near-the-best",
+    "title": "Accuracy means a small score gap.",
+    "section": "Choose an outcome",
+    "sources": [
+      "A p. 9"
+    ],
+    "concepts": [
+      "optimal score",
+      "score deficit",
+      "exponential utility",
+      "accuracy beta versus privacy delta"
+    ],
+    "requires": [
+      "two-factors-in-the-proof"
+    ],
+    "boxes": [
+      "thm-exponential-utility"
+    ],
+    "words": 121,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 23,
+    "id": "why-selection-needs-log-k",
+    "title": "Bound one bad choice, then all bad choices.",
+    "section": "Choose an outcome",
+    "sources": [
+      "A p. 9"
+    ],
+    "concepts": [
+      "exponential utility proof",
+      "union over candidates",
+      "logarithmic candidate cost",
+      "approval-voting example"
+    ],
+    "requires": [
+      "select-near-the-best"
+    ],
+    "boxes": [],
+    "words": 88,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 24,
+    "id": "sparse-histogram-problem",
+    "title": "How do we count categories we cannot list?",
+    "section": "Exam · Count a huge domain",
+    "sources": [
+      "E Q2(b.1), pp. 3–4"
+    ],
+    "concepts": [
+      "sparse histogram",
+      "data-dependent support",
+      "rare-bin disclosure"
+    ],
+    "requires": [
+      "why-selection-needs-log-k"
+    ],
+    "boxes": [],
+    "words": 118,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 25,
+    "id": "stable-histogram-rule",
+    "title": "Noise occupied bins, then suppress small results.",
+    "section": "Exam · Count a huge domain",
+    "sources": [
+      "E Q2(b.1–b.3), pp. 3–4"
+    ],
+    "concepts": [
+      "stable histogram algorithm",
+      "threshold calibration",
+      "sparse output"
+    ],
+    "requires": [
+      "sparse-histogram-problem"
+    ],
+    "boxes": [],
+    "words": 100,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 26,
+    "id": "stable-histogram-privacy",
+    "title": "Prove privacy by separating two kinds of changed bin.",
+    "section": "Exam · Count a huge domain",
+    "sources": [
+      "E Q2(b.2–b.4), pp. 4–5"
+    ],
+    "concepts": [
+      "positive-bin privacy",
+      "singleton coupling",
+      "all output events",
+      "two-bin composition"
+    ],
+    "requires": [
+      "stable-histogram-rule"
+    ],
+    "boxes": [],
+    "words": 114,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 27,
+    "id": "noise-and-deletion",
+    "title": "Error comes from either noise or deletion.",
+    "section": "Exam · Count a huge domain",
+    "sources": [
+      "E Q2(b.5), p. 5",
+      "E Q2(c.2), p. 5"
+    ],
+    "concepts": [
+      "retained-bin error",
+      "deleted-bin error",
+      "threshold bias"
+    ],
+    "requires": [
+      "stable-histogram-privacy"
+    ],
+    "boxes": [],
+    "words": 103,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 28,
+    "id": "histogram-error-bound",
+    "title": "Choose a noise bound that covers every occupied bin.",
+    "section": "Exam · Count a huge domain",
+    "sources": [
+      "E Q2(b.5), p. 5"
+    ],
+    "concepts": [
+      "Laplace union bound",
+      "accuracy failure parameter",
+      "seven-constant histogram error"
+    ],
+    "requires": [
+      "noise-and-deletion"
+    ],
+    "boxes": [],
+    "words": 68,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 29,
+    "id": "private-learning-from-blocks",
+    "title": "Let independently trained models vote.",
+    "section": "Exam · Privately recover a stable model",
+    "sources": [
+      "E Q2(d.1), p. 7"
+    ],
+    "concepts": [
+      "super-stable learner definition",
+      "fixed partition",
+      "neighbor-preserving preprocessing",
+      "private model selection"
+    ],
+    "requires": [
+      "histogram-error-bound"
+    ],
+    "boxes": [],
+    "words": 132,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 30,
+    "id": "winning-gap",
+    "title": "A vote gap survives if the histogram error is smaller.",
+    "section": "Exam · Privately recover a stable model",
+    "sources": [
+      "E Q2(d.2), pp. 7–8",
+      "E Q2(b.5), p. 5"
+    ],
+    "concepts": [
+      "Chernoff vote concentration",
+      "collective competitor bound",
+      "winning gap",
+      "combined failure probabilities"
+    ],
+    "requires": [
+      "private-learning-from-blocks"
+    ],
+    "boxes": [],
+    "words": 102,
+    "interactive": false,
+    "figures": 0
+  }
+]

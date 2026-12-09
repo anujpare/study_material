@@ -1,0 +1,53 @@
+name: Approximate DP math route checks
+on:
+  push:
+    paths:
+      - 'docs/approximate-dp-math/**'
+      - 'docs/compact-reader.*'
+      - 'docs/index.html'
+      - 'scripts/approx_dp_math_*.py'
+      - 'scripts/build-approx-dp-math.py'
+      - 'scripts/compact_deck.py'
+      - 'scripts/render-cs279-math.cjs'
+      - 'tests/approx_dp_math_*'
+      - 'package*.json'
+      - '.github/workflows/approx-dp-math-checks.yml'
+  pull_request:
+    paths:
+      - 'docs/approximate-dp-math/**'
+      - 'docs/compact-reader.*'
+      - 'scripts/approx_dp_math_*.py'
+      - 'scripts/build-approx-dp-math.py'
+      - 'scripts/compact_deck.py'
+      - 'tests/approx_dp_math_*'
+      - 'package*.json'
+      - '.github/workflows/approx-dp-math-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Install both measured phone font families
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core fonts-dejavu-core
+      - run: npm run build:approx-dp-math
+      - run: python3 tests/approx_dp_math_content.py
+      - name: Check phone reading, navigation, and exact numerical controls
+        env:
+          PETS_SCREENSHOT_DIR: test-results/approximate-dp-math
+        run: node tests/approx_dp_math_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approximate-dp-math-mobile-reading
+          path: test-results/approximate-dp-math
+          retention-days: 14
