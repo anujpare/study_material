@@ -223,7 +223,7 @@
     "boxes": [
       "thm-composition"
     ],
-    "words": 147,
+    "words": 130,
     "interactive": false,
     "figures": 0
   },
@@ -294,7 +294,7 @@
     "boxes": [
       "def-sensitivity"
     ],
-    "words": 124,
+    "words": 111,
     "interactive": true,
     "figures": 0
   },
@@ -319,7 +319,7 @@
     "boxes": [
       "def-laplace"
     ],
-    "words": 138,
+    "words": 109,
     "interactive": true,
     "figures": 1
   },
@@ -506,7 +506,7 @@
       "all-errors-at-once"
     ],
     "boxes": [],
-    "words": 159,
+    "words": 132,
     "interactive": false,
     "figures": 0
   },
@@ -598,7 +598,7 @@
       "how-wrong-can-it-be"
     ],
     "boxes": [],
-    "words": 130,
+    "words": 104,
     "interactive": false,
     "figures": 0
   },
@@ -645,7 +645,7 @@
       "reuse-one-histogram"
     ],
     "boxes": [],
-    "words": 163,
+    "words": 142,
     "interactive": false,
     "figures": 0
   }

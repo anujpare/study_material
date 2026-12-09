@@ -38,6 +38,16 @@ fs.mkdirSync(output, {recursive:true});
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url);
   await page.waitForFunction(() => !!window.CompactReader);
+  const cdp=await context.newCDPSession(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  async function platformFonts() {
+    const {root}=await cdp.send('DOM.getDocument');
+    const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'.lesson-card:not([hidden]) .lesson-body p'});
+    const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
+    return fonts.map(({familyName,postScriptName,isCustomFont})=>({familyName,postScriptName,isCustomFont}));
+  }
+  const fontMetadata={native:await platformFonts()};
   const cards = await page.locator('.lesson-card').evaluateAll(elements => elements.map(el => ({id:el.id,title:el.dataset.title,section:el.dataset.section})));
   assert(cards.length > 0 && cards.length <= 30, 'Card budget');
   assert.equal(await page.locator('.lesson-card:visible').count(),1);
@@ -47,12 +57,24 @@ fs.mkdirSync(output, {recursive:true});
   assert(Math.abs(baseFont-19.653333)<0.02,'Standard PETS size');
   assert(Math.abs(boxFont-16.986667)<0.02,'Box PETS size');
   const results = [];
-  for (const viewport of [{width:375,height:650},{width:375,height:812},{width:320,height:568},{width:320,height:650},{width:1280,height:900}]) {
+  const scenarios=[{width:375,height:650},{width:375,height:812},{width:320,height:568},{width:320,height:650},{width:1280,height:900},
+    // DejaVu Sans reproduces Ubuntu CI's measured wrapping; local Chromium uses Noto Sans.
+    // Check the wider font on the smallest phone without changing product CSS.
+    {width:320,height:568,fontFamily:'DejaVu Sans',states:['answers-open']}];
+  for (const scenario of scenarios) {
+    const viewport={width:scenario.width,height:scenario.height};
     await page.setViewportSize(viewport);
+    let fontOverride;
+    if(scenario.fontFamily) {
+      fontOverride=await page.addStyleTag({content:'html {font-family:"DejaVu Sans",sans-serif !important;}'});
+      await page.evaluate(()=>document.fonts.ready);
+      fontMetadata[scenario.fontFamily]=await platformFonts();
+      assert(fontMetadata[scenario.fontFamily].some(font=>font.familyName==='DejaVu Sans'),'Font-variation check requires DejaVu Sans; do not silently test a fallback.');
+    }
     for (const card of cards) {
       await page.evaluate(id => window.CompactReader.go(id,{replace:true}),card.id);
       await page.locator('#'+card.id).waitFor({state:'visible'});
-      for (const state of ['default','answers-open']) {
+      for (const state of scenario.states || ['default','answers-open']) {
         if (state==='answers-open') await page.locator('#'+card.id+' details.answer').evaluateAll(elements => elements.forEach(el=>{el.open=true}));
         const measurements = await page.locator('#'+card.id).evaluate(el => {
           const footer = document.querySelector('.bottom-bar').getBoundingClientRect();
@@ -93,8 +115,15 @@ fs.mkdirSync(output, {recursive:true});
           return failures;
         });
         assert.deepEqual(unexpectedSizes,[],'Unexpected teaching text size on '+card.id);
-        results.push({viewport:viewport.width+'×'+viewport.height,id:card.id,state,cardHeight:Math.round(measurements.cardHeight),pageHeight:measurements.pageHeight,screenHeights:Number((measurements.pageHeight/viewport.height).toFixed(3)),overflowingMath:measurements.overflowingMath,formulaOverflows:measurements.formulaOverflows});
+        results.push({viewport:viewport.width+'×'+viewport.height,font:scenario.fontFamily || 'native',id:card.id,state,cardHeight:Math.round(measurements.cardHeight),pageHeight:measurements.pageHeight,screenHeights:Number((measurements.pageHeight/viewport.height).toFixed(3)),overflowingMath:measurements.overflowingMath,formulaOverflows:measurements.formulaOverflows});
       }
+    }
+    if(fontOverride) {
+      const tallest=results.filter(result=>result.font===scenario.fontFamily).sort((a,b)=>b.pageHeight-a.pageHeight)[0];
+      await page.evaluate(id=>window.CompactReader.go(id,{replace:true}),tallest.id);
+      await page.locator('#'+tallest.id+' details.answer').evaluateAll(elements=>elements.forEach(el=>{el.open=true}));
+      await page.screenshot({path:path.join(output,'dejavu-tallest-320.png'),fullPage:true});
+      await fontOverride.evaluate(el=>el.remove());
     }
   }
 
@@ -212,9 +241,9 @@ fs.mkdirSync(output, {recursive:true});
 
   const tall=results.filter(result=>!result.viewport.startsWith('1280') && result.screenHeights>3);
   const formulaOverflows=results.filter(result=>result.overflowingMath>0);
-  const report={browser:browser.version(),cards:cards.length,sections:sections.length,viewports:['375×650','375×812','320×568','320×650','1280×900'],sizes:{body:baseFont,box:boxFont},results,tall,formulaOverflows,errors};
+  const report={browser:browser.version(),cards:cards.length,sections:sections.length,viewports:['375×650','375×812','320×568','320×650','1280×900'],fontMetadata,sizes:{body:baseFont,box:boxFont},results,tall,formulaOverflows,errors};
   fs.writeFileSync(path.join(output,'layout-report.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({cards:cards.length,browser:report.browser,measurements:results.length,tall: tall.map(({viewport,id,state,pageHeight})=>({viewport,id,state,pageHeight})),formulaOverflows:formulaOverflows.map(({viewport,id,state,formulaOverflows})=>({viewport,id,state,formulaOverflows})),output},null,2));
+  console.log(JSON.stringify({cards:cards.length,browser:report.browser,fontMetadata,measurements:results.length,tall: tall.map(({viewport,font,id,state,pageHeight})=>({viewport,font,id,state,pageHeight})),formulaOverflows:formulaOverflows.map(({viewport,font,id,state,formulaOverflows})=>({viewport,font,id,state,formulaOverflows})),output},null,2));
   await browser.close();
   if(server) await new Promise(resolve=>server.close(resolve));
   assert.deepEqual(errors,[],'Browser runtime errors');

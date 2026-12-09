@@ -75,6 +75,7 @@
 .curve { fill: none; stroke: var(--green); stroke-width: 2.8; stroke-linejoin: round; }
 .small-table td, .small-table th { font-variant-numeric: tabular-nums; }
 .lab .small-table { margin-bottom: 0; }
+.lab .small-table th, .lab .small-table td { padding-top: 5px; padding-bottom: 5px; }
 @media (max-width: 340px) {
   .world-pair, .influence-pair, .support-pair, .model-pair { gap: 7px; }
   .world-pair > div, .influence-pair > div, .support-pair > div, .model-pair > div { padding: 8px; }

@@ -130,6 +130,8 @@ npm run test:dp
 
 The DP browser check starts its own local server; no separate server command is needed. It checks all cards with optional answers open, six experiments, navigation, bookmarks, menus, math and no-JavaScript reading. The hard limit is **30 cards and three phone viewport heights per expanded card**, checked at 320×568, 320×650, 375×650 and 375×812. Teaching text is never reduced or hidden to meet that limit. These are Chromium viewport checks, not physical iPhone or Safari testing.
 
+An additional 320×568 check uses DejaVu Sans to catch differences in font width and line wrapping. That font must be installed for the test; it is available on the Ubuntu CI runner. The report records the actual fonts used.
+
 ## Secure MPC interactive learning lab
 
 The [MPC lab](https://anujpare.github.io/study_material/mpc-workbench/) follows lectures 17–19 and the supplied handwritten notes. Its 48 cards develop the real/ideal definition, additive sharing, circuit evaluation, Beaver triples, malicious security, Shamir sharing and threshold BLS. All 16 HW6 subquestions appear after their prerequisites and also in a separate assignment-order HW6 deck, built from the same canonical sources.

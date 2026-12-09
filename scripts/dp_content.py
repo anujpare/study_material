@@ -189,10 +189,10 @@ r'''<span>Translate back:</span>\[\begin{gathered}\Pr[M(D')\in T]\\ =\Pr[g(M(D')
 card('fresh-answers-compose','Asking again produces new evidence.','Use a private answer',r'''
 <p>Repeated fresh releases can be averaged, reducing uncertainty about the true count. <strong>Each can therefore add evidence.</strong></p>
 '''+statement('Theorem 2 · Basic composition',r'''<p>Releasing results from mechanisms with privacy parameters \(\varepsilon_1,\ldots,\varepsilon_k\), using independent randomness or the adaptive condition below, gives the bound</p>\[\varepsilon_{\mathrm{total}}=\sum_{i=1}^{k}\varepsilon_i.\]''')+r'''
-<p>For independent releases, the probability of getting a particular pair of answers is the product of their probabilities. So its between-world ratio is a product too:</p>
-\[\text{joint ratio}\le e^{\varepsilon_1}e^{\varepsilon_2}=e^{\varepsilon_1+\varepsilon_2}.\]
+<p>For independent releases, probabilities of paired answers multiply. Their between-world ratio is therefore a product:</p>
+\[\begin{gathered}\text{joint ratio}\le e^{\varepsilon_1}e^{\varepsilon_2}\\ =e^{\varepsilon_1+\varepsilon_2}.\end{gathered}\]
 <p>That exponent rule is why the parameters add. It is an upper bound; it need not be tight.</p>
-<p>Queries can be chosen <strong>adaptively</strong>, after earlier answers, provided each next mechanism is DP for every fixed earlier history. Separately private outputs can fail this condition if they share arbitrary random coins.</p>
+<p><strong>Adaptive queries</strong> depend on earlier answers. Each next mechanism must be DP for every fixed earlier history. Arbitrarily shared random coins need not satisfy this condition.</p>
 '''+check('At ε = 0.1: ten fresh answers, or ten plots?',r'''<p>Fresh answers give a 1-DP composition bound. Ten plots of one saved release still have its 0.1-DP guarantee.</p>'''),('L pp. 5–6','C p. 3'),('basic composition','adaptive composition','privacy budget'),('use-the-saved-answer',),('thm-composition',))
 
 card('more-people-change','Protecting one person still permits population findings.','Use a private answer',r'''
@@ -216,27 +216,27 @@ card('one-persons-influence','How far can one person move the answer?','Build a 
 ''',('L p. 7','L p. 9','W7 Q4'),('scalar sensitivity','count and mean','sensitivity versus range'),('more-people-change',))
 
 card('histogram-sensitivity','A move between bins changes two answers.','Build a private answer',r'''
-<p>A histogram counts people in categories. For a smaller survey, let 10 students report “never” (A), “once” (B), or “more often” (C). Replacing A with B changes two bins.</p>
+<p>A histogram counts categories. For a smaller survey of 10 students, use “never” (A), “once” (B), and “more often” (C).</p>
 '''+histogram_lab()+r'''
-<p>The counts still sum to 10, but <strong>the released vector changed</strong>. Subtracting and adding cannot cancel when measuring what an observer sees.</p>
+<p>The total stays 10, but <strong>two bins change</strong>. Our measure must count both changes.</p>
 '''+statement('Definition 3 · ℓ₁ sensitivity',r'''
-<p>For a vector \(\mathbf f(D)=(f_1(D),\ldots,f_k(D))\),</p>
-\[\Delta_1=\max\limits_{D\sim D'}\|\mathbf f(D)-\mathbf f(D')\|_1.\]
-<p>The ℓ₁ norm means add absolute coordinate changes:</p>
+<p>Let \(\mathbf f(D)\) be a vector of k query answers.</p>
+\[\begin{gathered}\Delta_1=\\ \max\limits_{D\sim D'}\|\mathbf f(D)-\mathbf f(D')\|_1.\end{gathered}\]
+<p>Here \(f_j(D)\) is answer j. The ℓ₁ norm adds absolute changes:</p>
 \[\begin{gathered}\|\mathbf f(D)-\mathbf f(D')\|_1\\ =\sum_{j=1}^k|f_j(D)-f_j(D')|.\end{gathered}\]
 ''')+r'''
-<p>Our change is \((-1,+1,0)\), with ℓ₁ size 2. A replacement can affect at most two bins, so histogram sensitivity is exactly 2. For histogram <em>fractions</em>, divide by \(n\): sensitivity \(2/n\).</p>
+<p>A replacement affects at most two bins. Our change \((-1,+1,0)\) achieves ℓ₁ size 2, so sensitivity is exactly 2. For <em>fractions</em>, divide by n: sensitivity \(2/n\).</p>
 ''',('L p. 7','E Q2(a)'),('vector sensitivity','absolute coordinate changes','histogram sensitivity 2'),('one-persons-influence',),('def-sensitivity',))
 
 card('meet-laplace-noise','A noise curve with a center and a spread.','Build a private answer',r'''
-<p>Choose positive and negative noise, with small deviations more common than large ones. The <strong>Laplace distribution</strong> lets us control its spread.</p>
+<p><strong>Laplace noise</strong> allows positive and negative errors, with small deviations more common.</p>
 '''+laplace_lab()+statement('Definition 4 · Laplace distribution',r'''
-<p>\(Z\sim\operatorname{Laplace}(\mu,b)\) means the random noise Z is drawn from this distribution. For one possible value z, with \(b>0\), its density is</p>
+<p>\(Z\sim\operatorname{Laplace}(\mu,b)\) means “draw noise Z from this distribution”. For a possible value z and \(b>0\), its density is</p>
 \[p_Z(z)=\frac{1}{2b}e^{-|z-\mu|/b}.\]
 ''')+r'''
-<p><strong>μ moves the center; b controls the spread.</strong> The distance \(|z-\mu|\) grows into the tails, making the exponential smaller. The factor \(1/(2b)\) keeps total area equal to 1.</p>
-<p>Probability is <strong>area over an interval</strong>, not the curve’s height at one point. One exact real value has probability zero.</p>
-<p>The mean is μ and the variance is \(2b^2\). Variance measures average squared distance from the mean. For added noise we choose μ = 0, so it does not systematically shift the answer.</p>
+<p><strong>μ moves the center; b controls the spread.</strong> Farther from μ, the distance \(|z-\mu|\) grows and the exponential shrinks. The factor \(1/(2b)\) keeps total area equal to 1.</p>
+<p>Probabilities are <strong>areas under the curve</strong>. An exact real value has probability zero.</p>
+<p>The mean is μ and the variance \(2b^2\), the average squared distance from μ. We set μ = 0 to avoid systematic error.</p>
 ''',('L pp. 7–8','H pp. 11–14'),('Laplace density','center and scale','density versus probability','variance'),('histogram-sensitivity',),('def-laplace',))
 
 card('calibrate-the-noise','More influence—or stronger privacy—needs more noise.','Build a private answer',r'''
@@ -305,7 +305,7 @@ card('how-wrong-can-it-be','Privacy is proved. How accurate is the answer?','Bui
 card('more-questions-more-influence','One record can affect every new question.','Build a private answer',r'''
 <p>The university now wants three fractions: who cheated, who attended, and who passed. Replacing Mira’s full record could change <strong>all three answers</strong>.</p>
 <p>Each fraction changes by at most \(1/n\). For k fraction queries, add those changes:</p>
-\[\Delta_1\le\underbrace{1/n+\cdots+1/n}_{k\text{ answers}}=\frac{k}{n}.\]
+\[\begin{gathered}\Delta_1\le\underbrace{1/n+\cdots+1/n}_{k\text{ answers}}\\ =\frac{k}{n}.\end{gathered}\]
 <p>So a sufficient common Laplace scale is</p>
 \[b=\frac{k}{\varepsilon n}.\]
 <p>This protects the <em>entire vector</em> under a total budget ε. The k factor appears because one person can influence k released numbers.</p>
@@ -327,15 +327,15 @@ card('all-errors-at-once','Many chances for one answer to go wrong.','Build a pr
 ''',('L p. 10','E Q2(c.4)'),('union bound','simultaneous accuracy','two sources of k'),('more-questions-more-influence',))
 
 card('reuse-one-histogram','A better plan: publish once, calculate many times.','Build a private answer',r'''
-<p>In our survey, adding bins B and C estimates the fraction who ever cheated. If later questions can all use sums of bins, publish <strong>one</strong> noisy histogram and reuse it.</p>
-<p>Its sensitivity is 2. Each bin gets independent \(Z_i\sim\operatorname{Laplace}(0,2/\varepsilon)\). The full histogram is ε-DP; later calculations remain ε-DP by post-processing.</p>
-<p>Fix a public set I of bins <em>before seeing the noise</em>. Let \(c_i\) be their true counts. The fraction estimate is</p>
+<p>Bins B and C cover everyone who ever cheated. Publish <strong>one noisy histogram</strong> to answer that and other questions by adding bins.</p>
+<p>Because sensitivity is 2, add independent \(Z_i\sim\operatorname{Laplace}(0,2/\varepsilon)\) to each count. The whole histogram is ε-DP; reusing it costs no extra privacy.</p>
+<p>Let \(c_i\) count bin i. For a public bin set I fixed <em>before seeing noise</em>, estimate the fraction by</p>
 \[\widehat f_I=\frac1n\sum_{i\in I}(c_i+Z_i).\]
-<p>Its error is \(\frac1n\sum_{i\in I}Z_i\). Since each noise has mean zero, the estimate is <strong>unbiased</strong>: correct on average across repetitions.</p>
-<p>If I contains m bins, independent variances add. With \(b=2/\varepsilon\), the error’s standard deviation—the square root of its variance—is</p>
+<p>The error is \(\frac1n\sum_{i\in I}Z_i\). Each noise has mean zero, so the estimate is <strong>unbiased</strong>: correct on average.</p>
+<p>For m bins, independent variances add. With \(b=2/\varepsilon\), the error’s standard deviation—the square root of its variance—is</p>
 \[\frac{\sqrt{m\cdot2b^2}}{n}=\frac{2\sqrt{2m}}{\varepsilon n}.\]
-<p>With d bins total, compare growth like \(\sqrt d\) here with k for k fresh queries. Ignoring constants and confidence factors, reuse helps when \(\sqrt d\ll k\). Standard deviation is an error scale; the exam supplies a bound for high confidence.</p>
-<p>All of this trusts the university with the original records. What if the students do not?</p>
+<p>With d bins total, compare this \(\sqrt d\) growth with k for k fresh queries. Reuse helps when \(\sqrt d\ll k\), ignoring constants and confidence factors. The exam supplies a high-confidence bound.</p>
+<p>What if students do not trust the university with their records?</p>
 ''',('E Q2(a,c)','L pp. 5,7–10'),('histogram reuse','fixed-query unbiasedness','sum of independent noise'),('histogram-sensitivity','use-the-saved-answer','all-errors-at-once'))
 
 card('protect-before-collecting','What if you do not trust the collector?','Privatize before collecting',r'''
@@ -372,10 +372,10 @@ card('recover-the-population-fraction','The reports are biased in a predictable 
 ''',('L pp. 1–2','H pp. 3–4'),('reported fraction','expectation','unbiased estimator','debiasing randomized response'),('randomized-response-guarantee',))
 
 card('the-cost-of-local-noise','Correcting the bias also amplifies the noise.','Privatize before collecting',r'''
-<p>For q = 0.75, our correction multiplies by 2. A random fluctuation of 0.01 in the report fraction becomes 0.02 in the final estimate.</p>
-<p>In general, subtract the expected report fraction from the observed one:</p>
+<p>At q = 0.75, debiasing doubles random fluctuations: 0.01 in the report fraction becomes 0.02 in the final estimate.</p>
+<p>Subtract the true p from the estimator:</p>
 \[\widehat p-p=\frac{\bar y-\mathbb E[\bar y]}{2\gamma}.\]
-<p>An estimate error of at least α therefore requires a report error of at least \(2\gamma\alpha\). Here α is our desired accuracy threshold.</p>
+<p>Final error ≥ α requires report error ≥ \(2\gamma\alpha\). Here α is our chosen error threshold.</p>
 <p><strong>Hoeffding’s bound</strong> applies to averages of n independent values in [0, 1]: the chance of being at least u away from the expectation is at most \(2e^{-2nu^2}\).</p>
 <p>Our randomized reports satisfy those conditions. Substitute \(u=2\gamma\alpha\):</p>
 \[\begin{gathered}\Pr(|\widehat p-p|\ge\alpha)\\ \le2e^{-8n\gamma^2\alpha^2}.\end{gathered}\]
@@ -383,7 +383,7 @@ card('the-cost-of-local-noise','Correcting the bias also amplifies the noise.','
 \[\begin{gathered}e^{-8n\gamma^2\alpha^2}=\beta/2,\\8n\gamma^2\alpha^2=\ln(2/\beta).\end{gathered}\]
 <p>Divide by \(8n\gamma^2\) and take the square root. With confidence \(1-\beta\),</p>
 \[|\widehat p-p|\le\sqrt{\frac{\ln(2/\beta)}{8n\gamma^2}}.\]
-<p>More students reduce the error. A smaller γ protects each student more strongly, but makes the correction noisier.</p>
+<p>More students help; stronger local privacy makes the correction noisier.</p>
 ''',('L pp. 2,10','H p. 4'),('randomized response accuracy','Hoeffding bound','noise amplification','unbiased versus accurate'),('recover-the-population-fraction','how-wrong-can-it-be'))
 
 card('compare-the-trust-models','The place where noise enters matters.','Privatize before collecting',r'''
@@ -406,5 +406,4 @@ card('design-the-release','Put the pieces together: design the survey release.',
 ''')+check('Untrusted collector: what changes?',r'''
 <p>For a yes/no question, randomize on each student’s device. At ε = 0.5, choose \(q\approx0.622\), then correct the report fraction. Privacy holds before collection, with larger estimation error.</p>
 ''')+r'''
-<p>In an exam, these three design choices tell you which definition, sensitivity calculation, or theorem to use—and why it applies.</p>
 ''',('E Q1,Q2(a,c)','L pp. 3–11'),('exam decision process','mechanism design','histogram post-processing','local trust choice'),('compare-the-trust-models','reuse-one-histogram'))
