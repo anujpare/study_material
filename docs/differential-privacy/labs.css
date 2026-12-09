@@ -1,0 +1,82 @@
+/* Exact, lightweight teaching diagrams. All labels use the shared box size. */
+.statement {
+  border-left: 3px solid var(--green);
+  border-radius: 0 7px 7px 0;
+  background: var(--tint);
+  padding: 12px 14px;
+  margin: 18px 0;
+  line-height: 1.5;
+}
+.statement h2 { margin: 0 0 9px; color: var(--green); }
+.statement p:last-child { margin-bottom: 0; }
+.checkpoint { margin: 20px 0; }
+.checkpoint > p { font-weight: 650; margin-bottom: 4px; }
+.checkpoint details.answer { margin-top: 0; }
+.checkpoint details.answer > div { padding: 0 0 2px; }
+.checkpoint details.answer p:last-child { margin-bottom: 0; }
+.world-pair, .sample-runs, .influence-pair, .support-pair, .model-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  line-height: 1.45;
+}
+.world-pair > div, .sample-runs > div, .influence-pair > div,
+.support-pair > div, .model-pair > div {
+  min-width: 0;
+  border: 1px solid #d5e0d5;
+  border-radius: 8px;
+  background: #f5f8f3;
+  padding: 10px;
+}
+.world-pair > div:nth-child(2), .sample-runs > div:nth-child(2),
+.influence-pair > div:nth-child(2), .support-pair > div:nth-child(2),
+.model-pair > div:nth-child(2) { border-color: #d3dfe9; background: #f1f6fa; }
+.world-pair strong, .world-pair span, .sample-runs strong, .sample-runs span,
+.influence-pair strong, .influence-pair span, .support-pair strong,
+.support-pair span, .model-pair strong, .model-pair span { display: block; }
+.world-pair strong, .sample-runs strong, .influence-pair strong,
+.support-pair strong, .model-pair strong { margin-bottom: 7px; }
+.world-pair .changed { padding: 5px 0; margin: 5px 0; border-top: 1px solid #d6dfd4; border-bottom: 1px solid #d6dfd4; font-weight: 650; }
+.sample-runs { grid-template-columns: 1fr; }
+.flow-steps { display: grid; justify-items: center; gap: 3px; padding: 12px; background: #f4f7f2; border-radius: 8px; line-height: 1.4; }
+.flow-steps > strong, .flow-steps > span:not([aria-hidden]) { text-align: center; }
+.flow-steps > [aria-hidden] { color: var(--green); }
+.reuse-map { padding: 12px; background: #f4f7f2; border: 1px solid #d5e0d5; border-radius: 8px; }
+.reuse-map > strong { display: block; margin-bottom: 8px; color: var(--green); }
+.reuse-map > div { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.reuse-map span { display: block; }
+.inverse-map { display: grid; gap: 7px; }
+.inverse-map > div { display: grid; grid-template-columns: 1fr 22px 40px; align-items: center; gap: 7px; padding: 9px 10px; background: #f3f5f1; border-radius: 6px; }
+.inverse-map > .selected { color: #254c3d; background: #e7f1e7; border-left: 3px solid var(--green); }
+.group-chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 12px 8px; background: #f1f6ee; border-radius: 7px; }
+.group-chain span { white-space: nowrap; font-weight: 650; }
+.control-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
+.lab .lab-controls:first-child { margin-top: 0; }
+.lab .lab-controls > output { color: var(--green); font-weight: 700; }
+.lab label select { display: block; width: 100%; margin-top: 7px; }
+.prob-row { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin: 14px 0; }
+.prob-row > output { font-weight: 650; color: var(--green); }
+.prob-track { grid-column: 1 / -1; height: 13px; background: #e0e8de; border-radius: 3px; overflow: hidden; }
+.prob-track > div { height: 100%; background: var(--green); border-radius: 3px; }
+.prob-row.second > output { color: var(--blue); }
+.prob-row.second .prob-track { background: #e0e8ef; }
+.prob-row.second .prob-track > div { background: var(--blue); }
+.lab-readout { margin-bottom: 0 !important; }
+.lab-readout strong { font-variant-numeric: tabular-nums; }
+.factor-comparison, .noise-pair { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.factor-comparison strong { color: var(--green); }
+.noise-pair > span { flex: 1 1 120px; background: white; border: 1px solid #dce5d8; border-radius: 6px; padding: 8px; }
+.noise-pair strong { display: block; color: var(--green); }
+.noise-pair > span:nth-child(2) strong { color: var(--blue); }
+.plot-label { color: var(--muted); margin: 8px 0 0; }
+.plot-ticks { display: flex; justify-content: space-between; gap: 8px; margin: -4px 4px 0 14px; color: var(--muted); }
+.density-plot { max-height: 170px; }
+.plot-axis { stroke: #9baa9c; fill: none; stroke-width: 1.2; }
+.curve { fill: none; stroke: var(--green); stroke-width: 2.8; stroke-linejoin: round; }
+.small-table td, .small-table th { font-variant-numeric: tabular-nums; }
+.lab .small-table { margin-bottom: 0; }
+@media (max-width: 340px) {
+  .world-pair, .influence-pair, .support-pair, .model-pair { gap: 7px; }
+  .world-pair > div, .influence-pair > div, .support-pair > div, .model-pair > div { padding: 8px; }
+  .statement { padding: 11px; }
+}

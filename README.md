@@ -23,7 +23,7 @@ The CS279 checks cover source allocation, all questions and expanded answers, no
 
 ## PETS
 
-Connected explanations, worked exercises and visual experiments for undergraduates learning cryptography.
+Connected explanations, worked exercises and visual experiments for undergraduates learning privacy-enhancing technologies.
 
 ## Open the website
 
@@ -35,6 +35,7 @@ Connected explanations, worked exercises and visual experiments for undergraduat
 - [Chapter 3 — SNARKs](https://anujpare.github.io/study_material/snarks/)
 - [Chapter 4 — PIR and midterm review](https://anujpare.github.io/study_material/pir/)
 - [Secure MPC · Interactive Learning Lab](https://anujpare.github.io/study_material/mpc-workbench/) — 48 cards, 21 experiments and a question on every card
+- [Differential Privacy · a connected learning route](https://anujpare.github.io/study_material/differential-privacy/) — 28 cards and 6 interactive experiments for lectures 23–25
 - [HW6 — secure MPC exercises](https://anujpare.github.io/study_material/hw6/) — all 16 assigned subquestions in assignment order
 - [HW1 — exercises and solutions](https://anujpare.github.io/study_material/hw1/)
 - [HW2 — exercises and solutions](https://anujpare.github.io/study_material/hw2/)
@@ -51,6 +52,7 @@ Start at the beginning of a chapter. The three-line popup switches decks and off
 | Zero Knowledge | 46 | Integrated chapter practice and HW2 |
 | SNARKs | 48 | 36 teaching cards and all 12 HW3 subquestions |
 | PIR | 44 | 27 teaching cards, all 15 HW4 questions and 2 HW3 review questions |
+| Differential Privacy | 28 | A running survey, all 11 boxed source items, 6 experiments and exam checks |
 | HW1 | 15 | All exercises, with preparation explained in their worked solutions |
 | HW2 | 13 | All exercises, with preparation explained in their worked solutions |
 | HW3 | 12 | All 12 subquestions, with self-contained worked solutions |
@@ -60,7 +62,7 @@ Chapter 3 introduces notation and algebra where needed: Fiat–Shamir and challe
 
 Chapter 4 first develops PIR through private selectors, secret sharing, matrix queries, homomorphic encryption, recursion and FHE. A clearly signposted midterm review then builds the polynomial algebra needed by the rest of HW4. HW3 questions 1(a) and 1(c) are reused with their original labels. HW4 follows assignment order and shares its worked solutions with Chapter 4.
 
-The learning path assumes ordinary undergraduate maths. Course-specific concepts—PPT, the security parameter, indistinguishability, prime-order groups, simulation and extraction—receive precise definitions and connected explanations. The eight decks contain 251 cards, down from 352 after removing elementary primers and merging repeated explanations. Old card bookmarks resolve to the corresponding retained lesson.
+The learning path assumes ordinary undergraduate maths. Course-specific concepts—PPT, the security parameter, indistinguishability, prime-order groups, simulation and extraction—receive precise definitions and connected explanations. The eight original chapter/homework decks contain 251 cards, down from 352 after removing elementary primers and merging repeated explanations. Old card bookmarks resolve to the corresponding retained lesson.
 
 ## Learn visually
 
@@ -89,6 +91,7 @@ Written explanations are always visible. Protocol diagrams identify both partici
 - `scripts/teaching_visuals.py` and `scripts/homework_visuals.py` define static protocol diagrams; `docs/teaching.js` adds step highlighting.
 - The original chapter HTML remains the source for existing lessons. Generated homework preserves its source-card links.
 - `scripts/deck_catalog.py` defines public names and menu links.
+- `docs/compact-reader.css` and `docs/compact-reader.js` provide the latest CS279 navigation standard for future teaching decks: full-page scrolling, no fixed header and the 52px compact bottom bar. Existing readers retain their URLs and independent layouts.
 - `docs/learning.js`, `docs/homework.js`, `docs/concepts.js`, `docs/snarks.js` and `docs/pir.js` implement the interactive examples.
 - `docs/typography.css` defines the two text sizes.
 - `scripts/beginner-audit.json`, `scripts/snarks-audit.json` and `scripts/pir-audit.json` record coverage and prerequisite order; `scripts/teaching-audit.json` records the review disposition of every current card.
@@ -111,6 +114,21 @@ npm run test:browser
 ```
 
 Set `CHROMIUM_PATH` to an installed Chromium executable or `PETS_TEST_URL` to another local server. Checks cover all eight decks, stable links, sliders and history, popup menus, no-JavaScript navigation, expanded math, two text sizes, mobile layouts and numerical behavior of the visualizations. Browser automation uses Chromium; physical Safari/iOS device testing is not included.
+
+## Differential Privacy: lectures 23–25
+
+The [Differential Privacy deck](https://anujpare.github.io/study_material/differential-privacy/) contains **28 cards and 6 interactive experiments**. One student survey connects neighboring databases, events, the formal definition, post-processing, composition, group privacy, sensitivity, the Laplace mechanism, accuracy and randomized response. It uses the actual 2025 PETS endterm for relevant exam examples. Approximate DP and later lecture blocks remain outside this deck.
+
+Edit `scripts/dp_content.py`; `scripts/build-dp.py` generates the reader, source page and `docs/differential-privacy/source-map.json`. The map covers all 11 boxed lecture items. Mathematics is rendered at build time, and the full teaching remains visible without JavaScript. Source PDFs are not republished.
+
+```sh
+npm ci
+npm run build:dp
+npx playwright install chromium
+npm run test:dp
+```
+
+The DP browser check starts its own local server; no separate server command is needed. It checks all cards with optional answers open, six experiments, navigation, bookmarks, menus, math and no-JavaScript reading. The hard limit is **30 cards and three phone viewport heights per expanded card**, checked at 320×568, 320×650, 375×650 and 375×812. Teaching text is never reduced or hidden to meet that limit. These are Chromium viewport checks, not physical iPhone or Safari testing.
 
 ## Secure MPC interactive learning lab
 

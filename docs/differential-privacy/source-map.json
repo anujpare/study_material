@@ -1,0 +1,652 @@
+[
+  {
+    "number": 1,
+    "id": "a-useful-survey",
+    "title": "Learn about the class. Protect each answer.",
+    "section": "Protect one person",
+    "sources": [
+      "L pp. 1–3",
+      "E Q1(b)"
+    ],
+    "concepts": [
+      "population utility",
+      "central trust model",
+      "one-person influence"
+    ],
+    "requires": [],
+    "boxes": [],
+    "words": 109,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 2,
+    "id": "two-neighboring-worlds",
+    "title": "An exact count can reveal one person.",
+    "section": "Protect one person",
+    "sources": [
+      "L p. 3",
+      "C p. 1"
+    ],
+    "concepts": [
+      "replace-one adjacency",
+      "differencing attack"
+    ],
+    "requires": [
+      "a-useful-survey"
+    ],
+    "boxes": [
+      "def-neighbors"
+    ],
+    "words": 118,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 3,
+    "id": "a-distribution-of-answers",
+    "title": "One input can produce many possible answers.",
+    "section": "Protect one person",
+    "sources": [
+      "L pp. 3–4",
+      "C pp. 1–2"
+    ],
+    "concepts": [
+      "mechanism randomness",
+      "output distribution",
+      "informal promise"
+    ],
+    "requires": [
+      "two-neighboring-worlds"
+    ],
+    "boxes": [
+      "promise"
+    ],
+    "words": 124,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 4,
+    "id": "what-an-event-means",
+    "title": "Turn an answer into a yes-or-no question.",
+    "section": "Protect one person",
+    "sources": [
+      "L pp. 4–5",
+      "C p. 2"
+    ],
+    "concepts": [
+      "output event",
+      "probability over randomness"
+    ],
+    "requires": [
+      "a-distribution-of-answers"
+    ],
+    "boxes": [],
+    "words": 131,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 5,
+    "id": "read-the-definition",
+    "title": "The definition limits that change in evidence.",
+    "section": "Protect one person",
+    "sources": [
+      "L p. 4",
+      "C pp. 1–2"
+    ],
+    "concepts": [
+      "full DP definition",
+      "universal quantifiers",
+      "type notation"
+    ],
+    "requires": [
+      "what-an-event-means"
+    ],
+    "boxes": [
+      "def-dp"
+    ],
+    "words": 133,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 6,
+    "id": "epsilon-is-a-factor",
+    "title": "Epsilon controls how much more likely.",
+    "section": "Protect one person",
+    "sources": [
+      "L p. 4",
+      "C p. 2",
+      "E Q1(e)"
+    ],
+    "concepts": [
+      "epsilon",
+      "symmetry",
+      "likelihood-ratio lower bound"
+    ],
+    "requires": [
+      "read-the-definition"
+    ],
+    "boxes": [],
+    "words": 121,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 7,
+    "id": "rare-is-not-impossible",
+    "title": "A rare answer can still reveal too much.",
+    "section": "Protect one person",
+    "sources": [
+      "L pp. 3–4",
+      "C p. 2",
+      "E Q1(a,b)"
+    ],
+    "concepts": [
+      "zero-probability events",
+      "deterministic exception",
+      "population inference"
+    ],
+    "requires": [
+      "epsilon-is-a-factor"
+    ],
+    "boxes": [],
+    "words": 143,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 8,
+    "id": "use-the-saved-answer",
+    "title": "You can keep working with the saved answer.",
+    "section": "Use a private answer",
+    "sources": [
+      "L p. 5",
+      "C pp. 2–3",
+      "E Q2(c.1,c.4)",
+      "W8 Q1(a.iii)"
+    ],
+    "concepts": [
+      "post-processing",
+      "saved release versus raw access"
+    ],
+    "requires": [
+      "rare-is-not-impossible"
+    ],
+    "boxes": [
+      "thm-postprocessing"
+    ],
+    "words": 117,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 9,
+    "id": "translate-the-event",
+    "title": "The proof gives the same event a new name.",
+    "section": "Use a private answer",
+    "sources": [
+      "L p. 5",
+      "C pp. 2–3"
+    ],
+    "concepts": [
+      "post-processing proof",
+      "preimage event"
+    ],
+    "requires": [
+      "use-the-saved-answer"
+    ],
+    "boxes": [],
+    "words": 90,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 10,
+    "id": "fresh-answers-compose",
+    "title": "Asking again produces new evidence.",
+    "section": "Use a private answer",
+    "sources": [
+      "L pp. 5–6",
+      "C p. 3"
+    ],
+    "concepts": [
+      "basic composition",
+      "adaptive composition",
+      "privacy budget"
+    ],
+    "requires": [
+      "use-the-saved-answer"
+    ],
+    "boxes": [
+      "thm-composition"
+    ],
+    "words": 147,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 11,
+    "id": "more-people-change",
+    "title": "Protecting one person still permits population findings.",
+    "section": "Use a private answer",
+    "sources": [
+      "L p. 6",
+      "C p. 4"
+    ],
+    "concepts": [
+      "group privacy",
+      "one-row chain",
+      "population differences"
+    ],
+    "requires": [
+      "fresh-answers-compose"
+    ],
+    "boxes": [
+      "thm-group"
+    ],
+    "words": 112,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 12,
+    "id": "one-persons-influence",
+    "title": "How far can one person move the answer?",
+    "section": "Build a private answer",
+    "sources": [
+      "L p. 7",
+      "L p. 9",
+      "W7 Q4"
+    ],
+    "concepts": [
+      "scalar sensitivity",
+      "count and mean",
+      "sensitivity versus range"
+    ],
+    "requires": [
+      "more-people-change"
+    ],
+    "boxes": [],
+    "words": 126,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 13,
+    "id": "histogram-sensitivity",
+    "title": "A move between bins changes two answers.",
+    "section": "Build a private answer",
+    "sources": [
+      "L p. 7",
+      "E Q2(a)"
+    ],
+    "concepts": [
+      "vector sensitivity",
+      "absolute coordinate changes",
+      "histogram sensitivity 2"
+    ],
+    "requires": [
+      "one-persons-influence"
+    ],
+    "boxes": [
+      "def-sensitivity"
+    ],
+    "words": 124,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 14,
+    "id": "meet-laplace-noise",
+    "title": "A noise curve with a center and a spread.",
+    "section": "Build a private answer",
+    "sources": [
+      "L pp. 7–8",
+      "H pp. 11–14"
+    ],
+    "concepts": [
+      "Laplace density",
+      "center and scale",
+      "density versus probability",
+      "variance"
+    ],
+    "requires": [
+      "histogram-sensitivity"
+    ],
+    "boxes": [
+      "def-laplace"
+    ],
+    "words": 138,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 15,
+    "id": "calibrate-the-noise",
+    "title": "More influence—or stronger privacy—needs more noise.",
+    "section": "Build a private answer",
+    "sources": [
+      "L pp. 8–9"
+    ],
+    "concepts": [
+      "Laplace mechanism",
+      "independent coordinate noise",
+      "noise calibration"
+    ],
+    "requires": [
+      "meet-laplace-noise"
+    ],
+    "boxes": [
+      "def-mechanism",
+      "thm-laplace"
+    ],
+    "words": 122,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 16,
+    "id": "which-noise-produced-it",
+    "title": "Fix the released answer. Work backwards to the noise.",
+    "section": "Build a private answer",
+    "sources": [
+      "L pp. 8–9",
+      "H pp. 14–15"
+    ],
+    "concepts": [
+      "shifted density",
+      "same candidate output",
+      "likelihood ratio"
+    ],
+    "requires": [
+      "calibrate-the-noise"
+    ],
+    "boxes": [],
+    "words": 100,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 17,
+    "id": "why-the-bound-holds",
+    "title": "The difference in distances cannot exceed the shift.",
+    "section": "Build a private answer",
+    "sources": [
+      "L p. 9",
+      "H p. 15"
+    ],
+    "concepts": [
+      "Laplace proof",
+      "triangle inequality",
+      "density to event",
+      "vector proof"
+    ],
+    "requires": [
+      "which-noise-produced-it"
+    ],
+    "boxes": [
+      "thm-laplace"
+    ],
+    "words": 115,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 18,
+    "id": "an-unsafe-repair",
+    "title": "Changing the noise can break the guarantee.",
+    "section": "Build a private answer",
+    "sources": [
+      "E Q1(d)",
+      "L pp. 4,8",
+      "W8 Q1(a.vi)"
+    ],
+    "concepts": [
+      "support mismatch",
+      "absolute noise versus clipping",
+      "pure DP tails"
+    ],
+    "requires": [
+      "why-the-bound-holds",
+      "use-the-saved-answer"
+    ],
+    "boxes": [],
+    "words": 122,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 19,
+    "id": "how-wrong-can-it-be",
+    "title": "Privacy is proved. How accurate is the answer?",
+    "section": "Build a private answer",
+    "sources": [
+      "L p. 10",
+      "H p. 17"
+    ],
+    "concepts": [
+      "Laplace tail bound",
+      "accuracy confidence",
+      "beta versus epsilon"
+    ],
+    "requires": [
+      "an-unsafe-repair"
+    ],
+    "boxes": [
+      "laplace-tail"
+    ],
+    "words": 97,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 20,
+    "id": "more-questions-more-influence",
+    "title": "One record can affect every new question.",
+    "section": "Build a private answer",
+    "sources": [
+      "L pp. 9–10"
+    ],
+    "concepts": [
+      "multiple normalized counts",
+      "joint sensitivity",
+      "budget allocation"
+    ],
+    "requires": [
+      "how-wrong-can-it-be",
+      "fresh-answers-compose"
+    ],
+    "boxes": [],
+    "words": 117,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 21,
+    "id": "all-errors-at-once",
+    "title": "Many chances for one answer to go wrong.",
+    "section": "Build a private answer",
+    "sources": [
+      "L p. 10",
+      "E Q2(c.4)"
+    ],
+    "concepts": [
+      "union bound",
+      "simultaneous accuracy",
+      "two sources of k"
+    ],
+    "requires": [
+      "more-questions-more-influence"
+    ],
+    "boxes": [],
+    "words": 124,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "reuse-one-histogram",
+    "title": "A better plan: publish once, calculate many times.",
+    "section": "Build a private answer",
+    "sources": [
+      "E Q2(a,c)",
+      "L pp. 5,7–10"
+    ],
+    "concepts": [
+      "histogram reuse",
+      "fixed-query unbiasedness",
+      "sum of independent noise"
+    ],
+    "requires": [
+      "histogram-sensitivity",
+      "use-the-saved-answer",
+      "all-errors-at-once"
+    ],
+    "boxes": [],
+    "words": 159,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 23,
+    "id": "protect-before-collecting",
+    "title": "What if you do not trust the collector?",
+    "section": "Privatize before collecting",
+    "sources": [
+      "L pp. 1,6–7",
+      "H pp. 2,9–10"
+    ],
+    "concepts": [
+      "local versus central DP",
+      "randomized response",
+      "truth probability"
+    ],
+    "requires": [
+      "reuse-one-histogram"
+    ],
+    "boxes": [],
+    "words": 134,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 24,
+    "id": "randomized-response-guarantee",
+    "title": "A small probability table proves privacy.",
+    "section": "Privatize before collecting",
+    "sources": [
+      "L pp. 6–7",
+      "H pp. 8–9"
+    ],
+    "concepts": [
+      "randomized response privacy proof",
+      "gamma notation",
+      "parallel records versus repeated releases"
+    ],
+    "requires": [
+      "protect-before-collecting",
+      "fresh-answers-compose"
+    ],
+    "boxes": [],
+    "words": 129,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 25,
+    "id": "recover-the-population-fraction",
+    "title": "The reports are biased in a predictable way.",
+    "section": "Privatize before collecting",
+    "sources": [
+      "L pp. 1–2",
+      "H pp. 3–4"
+    ],
+    "concepts": [
+      "reported fraction",
+      "expectation",
+      "unbiased estimator",
+      "debiasing randomized response"
+    ],
+    "requires": [
+      "randomized-response-guarantee"
+    ],
+    "boxes": [],
+    "words": 123,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 26,
+    "id": "the-cost-of-local-noise",
+    "title": "Correcting the bias also amplifies the noise.",
+    "section": "Privatize before collecting",
+    "sources": [
+      "L pp. 2,10",
+      "H p. 4"
+    ],
+    "concepts": [
+      "randomized response accuracy",
+      "Hoeffding bound",
+      "noise amplification",
+      "unbiased versus accurate"
+    ],
+    "requires": [
+      "recover-the-population-fraction",
+      "how-wrong-can-it-be"
+    ],
+    "boxes": [],
+    "words": 130,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 27,
+    "id": "compare-the-trust-models",
+    "title": "The place where noise enters matters.",
+    "section": "Privatize before collecting",
+    "sources": [
+      "L pp. 6–7,9",
+      "H pp. 9–10,16"
+    ],
+    "concepts": [
+      "central-local comparison",
+      "trust boundary",
+      "sample-size scaling"
+    ],
+    "requires": [
+      "the-cost-of-local-noise",
+      "how-wrong-can-it-be"
+    ],
+    "boxes": [],
+    "words": 134,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 28,
+    "id": "design-the-release",
+    "title": "Put the pieces together: design the survey release.",
+    "section": "Apply the ideas",
+    "sources": [
+      "E Q1,Q2(a,c)",
+      "L pp. 3–11"
+    ],
+    "concepts": [
+      "exam decision process",
+      "mechanism design",
+      "histogram post-processing",
+      "local trust choice"
+    ],
+    "requires": [
+      "compare-the-trust-models",
+      "reuse-one-histogram"
+    ],
+    "boxes": [],
+    "words": 163,
+    "interactive": false,
+    "figures": 0
+  }
+]

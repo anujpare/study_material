@@ -1,0 +1,6 @@
+/* Differential Privacy uses the shared compact reader; diagrams live in labs.css. */
+.lesson-body .steps { padding-left: 24px; }
+.lesson-body .steps > li { padding-left: 2px; margin: 12px 0; }
+.lesson-body .steps p:last-child { margin-bottom: 0; }
+.lesson-body .bridge { margin-top: 18px; }
+.sources-page .box-coverage td:first-child { overflow-wrap: anywhere; }
