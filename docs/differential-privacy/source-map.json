@@ -2,7 +2,7 @@
   {
     "number": 1,
     "id": "a-useful-survey",
-    "title": "Learn about the class. Protect each answer.",
+    "title": "What should a private survey reveal?",
     "section": "Protect one person",
     "sources": [
       "L pp. 1–3",
@@ -15,14 +15,14 @@
     ],
     "requires": [],
     "boxes": [],
-    "words": 109,
+    "words": 126,
     "interactive": false,
     "figures": 1
   },
   {
     "number": 2,
     "id": "two-neighboring-worlds",
-    "title": "An exact count can reveal one person.",
+    "title": "Why do we compare neighboring databases?",
     "section": "Protect one person",
     "sources": [
       "L p. 3",
@@ -38,14 +38,14 @@
     "boxes": [
       "def-neighbors"
     ],
-    "words": 118,
+    "words": 170,
     "interactive": false,
     "figures": 1
   },
   {
     "number": 3,
     "id": "a-distribution-of-answers",
-    "title": "One input can produce many possible answers.",
+    "title": "Why does a private algorithm use randomness?",
     "section": "Protect one person",
     "sources": [
       "L pp. 3–4",
@@ -62,14 +62,14 @@
     "boxes": [
       "promise"
     ],
-    "words": 124,
+    "words": 151,
     "interactive": false,
     "figures": 1
   },
   {
     "number": 4,
     "id": "what-an-event-means",
-    "title": "Turn an answer into a yes-or-no question.",
+    "title": "What exactly is an event?",
     "section": "Protect one person",
     "sources": [
       "L pp. 4–5",
@@ -83,14 +83,14 @@
       "a-distribution-of-answers"
     ],
     "boxes": [],
-    "words": 131,
+    "words": 150,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 5,
     "id": "read-the-definition",
-    "title": "The definition limits that change in evidence.",
+    "title": "The definition of differential privacy",
     "section": "Protect one person",
     "sources": [
       "L p. 4",
@@ -107,14 +107,14 @@
     "boxes": [
       "def-dp"
     ],
-    "words": 133,
+    "words": 130,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 6,
     "id": "epsilon-is-a-factor",
-    "title": "Epsilon controls how much more likely.",
+    "title": "How should we interpret epsilon?",
     "section": "Protect one person",
     "sources": [
       "L p. 4",
@@ -130,14 +130,14 @@
       "read-the-definition"
     ],
     "boxes": [],
-    "words": 121,
+    "words": 114,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 7,
     "id": "rare-is-not-impossible",
-    "title": "A rare answer can still reveal too much.",
+    "title": "Why do rare events matter?",
     "section": "Protect one person",
     "sources": [
       "L pp. 3–4",
@@ -153,14 +153,14 @@
       "epsilon-is-a-factor"
     ],
     "boxes": [],
-    "words": 143,
+    "words": 144,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 8,
     "id": "use-the-saved-answer",
-    "title": "You can keep working with the saved answer.",
+    "title": "What may we do with a private release?",
     "section": "Use a private answer",
     "sources": [
       "L p. 5",
@@ -178,14 +178,14 @@
     "boxes": [
       "thm-postprocessing"
     ],
-    "words": 117,
+    "words": 140,
     "interactive": false,
     "figures": 1
   },
   {
     "number": 9,
     "id": "translate-the-event",
-    "title": "The proof gives the same event a new name.",
+    "title": "Why does post-processing preserve privacy?",
     "section": "Use a private answer",
     "sources": [
       "L p. 5",
@@ -199,14 +199,14 @@
       "use-the-saved-answer"
     ],
     "boxes": [],
-    "words": 90,
+    "words": 123,
     "interactive": false,
     "figures": 1
   },
   {
     "number": 10,
     "id": "fresh-answers-compose",
-    "title": "Asking again produces new evidence.",
+    "title": "Why do fresh releases add privacy loss?",
     "section": "Use a private answer",
     "sources": [
       "L pp. 5–6",
@@ -223,14 +223,14 @@
     "boxes": [
       "thm-composition"
     ],
-    "words": 130,
+    "words": 118,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 11,
     "id": "more-people-change",
-    "title": "Protecting one person still permits population findings.",
+    "title": "Why can DP still reveal population trends?",
     "section": "Use a private answer",
     "sources": [
       "L p. 6",
@@ -247,14 +247,14 @@
     "boxes": [
       "thm-group"
     ],
-    "words": 112,
+    "words": 123,
     "interactive": false,
-    "figures": 1
+    "figures": 0
   },
   {
     "number": 12,
     "id": "one-persons-influence",
-    "title": "How far can one person move the answer?",
+    "title": "How much can one person change the answer?",
     "section": "Build a private answer",
     "sources": [
       "L p. 7",
@@ -272,12 +272,12 @@
     "boxes": [],
     "words": 126,
     "interactive": false,
-    "figures": 1
+    "figures": 0
   },
   {
     "number": 13,
     "id": "histogram-sensitivity",
-    "title": "A move between bins changes two answers.",
+    "title": "Measuring the change in several answers",
     "section": "Build a private answer",
     "sources": [
       "L p. 7",
@@ -294,14 +294,14 @@
     "boxes": [
       "def-sensitivity"
     ],
-    "words": 111,
+    "words": 119,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 14,
     "id": "meet-laplace-noise",
-    "title": "A noise curve with a center and a spread.",
+    "title": "What does Laplace noise look like?",
     "section": "Build a private answer",
     "sources": [
       "L pp. 7–8",
@@ -319,14 +319,14 @@
     "boxes": [
       "def-laplace"
     ],
-    "words": 109,
+    "words": 127,
     "interactive": true,
     "figures": 1
   },
   {
     "number": 15,
     "id": "calibrate-the-noise",
-    "title": "More influence—or stronger privacy—needs more noise.",
+    "title": "Choosing the right amount of noise",
     "section": "Build a private answer",
     "sources": [
       "L pp. 8–9"
@@ -343,14 +343,14 @@
       "def-mechanism",
       "thm-laplace"
     ],
-    "words": 122,
+    "words": 105,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 16,
     "id": "which-noise-produced-it",
-    "title": "Fix the released answer. Work backwards to the noise.",
+    "title": "How likely is the same answer in both worlds?",
     "section": "Build a private answer",
     "sources": [
       "L pp. 8–9",
@@ -365,14 +365,14 @@
       "calibrate-the-noise"
     ],
     "boxes": [],
-    "words": 100,
+    "words": 118,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 17,
     "id": "why-the-bound-holds",
-    "title": "The difference in distances cannot exceed the shift.",
+    "title": "Deriving the Laplace privacy bound",
     "section": "Build a private answer",
     "sources": [
       "L p. 9",
@@ -390,14 +390,14 @@
     "boxes": [
       "thm-laplace"
     ],
-    "words": 115,
+    "words": 98,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 18,
     "id": "an-unsafe-repair",
-    "title": "Changing the noise can break the guarantee.",
+    "title": "Why not simply make the noise positive?",
     "section": "Build a private answer",
     "sources": [
       "E Q1(d)",
@@ -414,14 +414,14 @@
       "use-the-saved-answer"
     ],
     "boxes": [],
-    "words": 122,
+    "words": 118,
     "interactive": false,
-    "figures": 1
+    "figures": 0
   },
   {
     "number": 19,
     "id": "how-wrong-can-it-be",
-    "title": "Privacy is proved. How accurate is the answer?",
+    "title": "How accurate is the private answer?",
     "section": "Build a private answer",
     "sources": [
       "L p. 10",
@@ -445,7 +445,7 @@
   {
     "number": 20,
     "id": "more-questions-more-influence",
-    "title": "One record can affect every new question.",
+    "title": "What if we want several statistics?",
     "section": "Build a private answer",
     "sources": [
       "L pp. 9–10"
@@ -460,14 +460,14 @@
       "fresh-answers-compose"
     ],
     "boxes": [],
-    "words": 117,
+    "words": 116,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 21,
     "id": "all-errors-at-once",
-    "title": "Many chances for one answer to go wrong.",
+    "title": "Bounding the error of all the answers",
     "section": "Build a private answer",
     "sources": [
       "L p. 10",
@@ -482,14 +482,14 @@
       "more-questions-more-influence"
     ],
     "boxes": [],
-    "words": 124,
+    "words": 119,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 22,
     "id": "reuse-one-histogram",
-    "title": "A better plan: publish once, calculate many times.",
+    "title": "How can one histogram answer many queries?",
     "section": "Build a private answer",
     "sources": [
       "E Q2(a,c)",
@@ -506,14 +506,14 @@
       "all-errors-at-once"
     ],
     "boxes": [],
-    "words": 132,
+    "words": 134,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 23,
     "id": "protect-before-collecting",
-    "title": "What if you do not trust the collector?",
+    "title": "What if the university itself is untrusted?",
     "section": "Privatize before collecting",
     "sources": [
       "L pp. 1,6–7",
@@ -528,14 +528,14 @@
       "reuse-one-histogram"
     ],
     "boxes": [],
-    "words": 134,
+    "words": 146,
     "interactive": true,
-    "figures": 1
+    "figures": 0
   },
   {
     "number": 24,
     "id": "randomized-response-guarantee",
-    "title": "A small probability table proves privacy.",
+    "title": "Proving privacy for randomized response",
     "section": "Privatize before collecting",
     "sources": [
       "L pp. 6–7",
@@ -551,14 +551,14 @@
       "fresh-answers-compose"
     ],
     "boxes": [],
-    "words": 129,
+    "words": 111,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 25,
     "id": "recover-the-population-fraction",
-    "title": "The reports are biased in a predictable way.",
+    "title": "Recovering an estimate from randomized reports",
     "section": "Privatize before collecting",
     "sources": [
       "L pp. 1–2",
@@ -574,14 +574,14 @@
       "randomized-response-guarantee"
     ],
     "boxes": [],
-    "words": 123,
+    "words": 100,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 26,
     "id": "the-cost-of-local-noise",
-    "title": "Correcting the bias also amplifies the noise.",
+    "title": "Why does stronger local privacy reduce accuracy?",
     "section": "Privatize before collecting",
     "sources": [
       "L pp. 2,10",
@@ -598,14 +598,14 @@
       "how-wrong-can-it-be"
     ],
     "boxes": [],
-    "words": 104,
+    "words": 89,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 27,
     "id": "compare-the-trust-models",
-    "title": "The place where noise enters matters.",
+    "title": "Why is central privacy more accurate?",
     "section": "Privatize before collecting",
     "sources": [
       "L pp. 6–7,9",
@@ -621,14 +621,14 @@
       "how-wrong-can-it-be"
     ],
     "boxes": [],
-    "words": 134,
+    "words": 111,
     "interactive": false,
-    "figures": 1
+    "figures": 0
   },
   {
     "number": 28,
     "id": "design-the-release",
-    "title": "Put the pieces together: design the survey release.",
+    "title": "A worked exam-style application",
     "section": "Apply the ideas",
     "sources": [
       "E Q1,Q2(a,c)",
@@ -645,7 +645,7 @@
       "reuse-one-histogram"
     ],
     "boxes": [],
-    "words": 142,
+    "words": 139,
     "interactive": false,
     "figures": 0
   }

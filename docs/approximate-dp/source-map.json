@@ -1,0 +1,603 @@
+[
+  {
+    "number": 1,
+    "id": "why-relax",
+    "title": "Why do we need another definition of privacy?",
+    "section": "Relaxing the guarantee",
+    "sources": [
+      "L p. 1"
+    ],
+    "concepts": [
+      "Why do we need another definition of privacy?"
+    ],
+    "requires": [],
+    "boxes": [],
+    "words": 106,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 2,
+    "id": "approx-definition",
+    "title": "What does the additional parameter mean?",
+    "section": "Relaxing the guarantee",
+    "sources": [
+      "L p. 2"
+    ],
+    "concepts": [
+      "What does the additional parameter mean?"
+    ],
+    "requires": [
+      "why-relax"
+    ],
+    "boxes": [
+      "def-approx"
+    ],
+    "words": 136,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 3,
+    "id": "small-delta",
+    "title": "Why must delta be very small?",
+    "section": "Relaxing the guarantee",
+    "sources": [
+      "L p. 2",
+      "W8 Q2"
+    ],
+    "concepts": [
+      "Why must delta be very small?"
+    ],
+    "requires": [
+      "approx-definition"
+    ],
+    "boxes": [],
+    "words": 99,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 4,
+    "id": "all-events",
+    "title": "Why must we still examine sets of outputs?",
+    "section": "Relaxing the guarantee",
+    "sources": [
+      "L pp. 2–3"
+    ],
+    "concepts": [
+      "Why must we still examine sets of outputs?"
+    ],
+    "requires": [
+      "small-delta"
+    ],
+    "boxes": [],
+    "words": 104,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 5,
+    "id": "basic-properties",
+    "title": "Which familiar properties survive?",
+    "section": "Relaxing the guarantee",
+    "sources": [
+      "L p. 2"
+    ],
+    "concepts": [
+      "Which familiar properties survive?"
+    ],
+    "requires": [
+      "all-events"
+    ],
+    "boxes": [
+      "thm-basic"
+    ],
+    "words": 126,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 6,
+    "id": "privacy-loss",
+    "title": "What does one observed output reveal?",
+    "section": "Measuring privacy loss",
+    "sources": [
+      "L p. 3"
+    ],
+    "concepts": [
+      "What does one observed output reveal?"
+    ],
+    "requires": [
+      "basic-properties"
+    ],
+    "boxes": [
+      "def-loss"
+    ],
+    "words": 112,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 7,
+    "id": "loss-distribution",
+    "title": "Why is privacy loss a random variable?",
+    "section": "Measuring privacy loss",
+    "sources": [
+      "L p. 3"
+    ],
+    "concepts": [
+      "Why is privacy loss a random variable?"
+    ],
+    "requires": [
+      "privacy-loss"
+    ],
+    "boxes": [],
+    "words": 108,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 8,
+    "id": "loss-tail-proof",
+    "title": "How can a privacy-loss tail prove approximate DP?",
+    "section": "Measuring privacy loss",
+    "sources": [
+      "L p. 3, Eq. (2)"
+    ],
+    "concepts": [
+      "How can a privacy-loss tail prove approximate DP?"
+    ],
+    "requires": [
+      "loss-distribution"
+    ],
+    "boxes": [
+      "loss-tail"
+    ],
+    "words": 93,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 9,
+    "id": "gaussian-tails",
+    "title": "Why Gaussian noise cannot satisfy pure DP",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L pp. 3–5",
+      "E Q1(c)"
+    ],
+    "concepts": [
+      "Why Gaussian noise cannot satisfy pure DP"
+    ],
+    "requires": [
+      "loss-tail-proof"
+    ],
+    "boxes": [],
+    "words": 116,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 10,
+    "id": "two-norms",
+    "title": "A different way to measure sensitivity",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L pp. 3–4"
+    ],
+    "concepts": [
+      "A different way to measure sensitivity"
+    ],
+    "requires": [
+      "gaussian-tails"
+    ],
+    "boxes": [
+      "def-l2"
+    ],
+    "words": 93,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 11,
+    "id": "many-counts",
+    "title": "Where does the square-root improvement come from?",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L pp. 4–6"
+    ],
+    "concepts": [
+      "Where does the square-root improvement come from?"
+    ],
+    "requires": [
+      "two-norms"
+    ],
+    "boxes": [],
+    "words": 103,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 12,
+    "id": "gaussian-density",
+    "title": "How should we read a Gaussian distribution?",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L p. 4"
+    ],
+    "concepts": [
+      "How should we read a Gaussian distribution?"
+    ],
+    "requires": [
+      "many-counts"
+    ],
+    "boxes": [
+      "def-gaussian"
+    ],
+    "words": 109,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 13,
+    "id": "gaussian-mechanism",
+    "title": "How much Gaussian noise is sufficient?",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L p. 4"
+    ],
+    "concepts": [
+      "How much Gaussian noise is sufficient?"
+    ],
+    "requires": [
+      "gaussian-density"
+    ],
+    "boxes": [
+      "def-gmechanism",
+      "thm-gaussian"
+    ],
+    "words": 90,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 14,
+    "id": "gaussian-loss-algebra",
+    "title": "Deriving the privacy loss for Gaussian noise",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L pp. 4–5"
+    ],
+    "concepts": [
+      "Deriving the privacy loss for Gaussian noise"
+    ],
+    "requires": [
+      "gaussian-mechanism"
+    ],
+    "boxes": [],
+    "words": 88,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 15,
+    "id": "gaussian-loss-distribution",
+    "title": "What is the distribution of privacy loss?",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L p. 5"
+    ],
+    "concepts": [
+      "What is the distribution of privacy loss?"
+    ],
+    "requires": [
+      "gaussian-loss-algebra"
+    ],
+    "boxes": [],
+    "words": 113,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 16,
+    "id": "gaussian-tail",
+    "title": "How can we make large privacy losses unlikely?",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L p. 5"
+    ],
+    "concepts": [
+      "How can we make large privacy losses unlikely?"
+    ],
+    "requires": [
+      "gaussian-loss-distribution"
+    ],
+    "boxes": [
+      "gaussian-tail"
+    ],
+    "words": 98,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 17,
+    "id": "rigorous-mean",
+    "title": "What happens to the mean in the proof?",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L pp. 4–5",
+      "Supplementary derivation"
+    ],
+    "concepts": [
+      "What happens to the mean in the proof?"
+    ],
+    "requires": [
+      "gaussian-tail"
+    ],
+    "boxes": [],
+    "words": 87,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 18,
+    "id": "gaussian-accuracy",
+    "title": "How much accuracy do we gain?",
+    "section": "Gaussian mechanisms",
+    "sources": [
+      "L pp. 5–7"
+    ],
+    "concepts": [
+      "How much accuracy do we gain?"
+    ],
+    "requires": [
+      "rigorous-mean"
+    ],
+    "boxes": [],
+    "words": 91,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 19,
+    "id": "advanced-theorem",
+    "title": "Can we compose many private algorithms more efficiently?",
+    "section": "Advanced composition",
+    "sources": [
+      "L p. 6"
+    ],
+    "concepts": [
+      "Can we compose many private algorithms more efficiently?"
+    ],
+    "requires": [
+      "gaussian-accuracy"
+    ],
+    "boxes": [
+      "thm-advanced"
+    ],
+    "words": 116,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 20,
+    "id": "composition-intuition",
+    "title": "Why does a square root appear in composition?",
+    "section": "Advanced composition",
+    "sources": [
+      "L p. 6",
+      "explanatory intuition"
+    ],
+    "concepts": [
+      "Why does a square root appear in composition?"
+    ],
+    "requires": [
+      "advanced-theorem"
+    ],
+    "boxes": [],
+    "words": 135,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 21,
+    "id": "composition-budget",
+    "title": "When does advanced composition help?",
+    "section": "Advanced composition",
+    "sources": [
+      "L p. 6"
+    ],
+    "concepts": [
+      "When does advanced composition help?"
+    ],
+    "requires": [
+      "composition-intuition"
+    ],
+    "boxes": [],
+    "words": 145,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "sparse-histogram",
+    "title": "Why is a huge histogram a special problem?",
+    "section": "Stable histograms · Exam",
+    "sources": [
+      "E Q2(b.1)"
+    ],
+    "concepts": [
+      "Why is a huge histogram a special problem?"
+    ],
+    "requires": [
+      "composition-budget"
+    ],
+    "boxes": [],
+    "words": 112,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 23,
+    "id": "stable-algorithm",
+    "title": "How does the stable histogram avoid revealing rare categories?",
+    "section": "Stable histograms · Exam",
+    "sources": [
+      "E Q2(b)"
+    ],
+    "concepts": [
+      "How does the stable histogram avoid revealing rare categories?"
+    ],
+    "requires": [
+      "sparse-histogram"
+    ],
+    "boxes": [
+      "stable-hist"
+    ],
+    "words": 129,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 24,
+    "id": "stable-cases",
+    "title": "Why is the threshold chosen in this way?",
+    "section": "Stable histograms · Exam",
+    "sources": [
+      "E Q2(b.2–b.3)"
+    ],
+    "concepts": [
+      "Why is the threshold chosen in this way?"
+    ],
+    "requires": [
+      "stable-algorithm"
+    ],
+    "boxes": [],
+    "words": 126,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 25,
+    "id": "stable-proof",
+    "title": "Why is the entire stable histogram private?",
+    "section": "Stable histograms · Exam",
+    "sources": [
+      "E Q2(b.4)"
+    ],
+    "concepts": [
+      "Why is the entire stable histogram private?"
+    ],
+    "requires": [
+      "stable-cases"
+    ],
+    "boxes": [],
+    "words": 110,
+    "interactive": false,
+    "figures": 1
+  },
+  {
+    "number": 26,
+    "id": "stable-accuracy",
+    "title": "How accurate is a stable histogram?",
+    "section": "Stable histograms · Exam",
+    "sources": [
+      "E Q2(b.5)"
+    ],
+    "concepts": [
+      "How accurate is a stable histogram?"
+    ],
+    "requires": [
+      "stable-proof"
+    ],
+    "boxes": [],
+    "words": 98,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 27,
+    "id": "selection-problem",
+    "title": "What if the answer is not a number?",
+    "section": "The exponential mechanism",
+    "sources": [
+      "L pp. 7–8"
+    ],
+    "concepts": [
+      "What if the answer is not a number?"
+    ],
+    "requires": [
+      "stable-accuracy"
+    ],
+    "boxes": [
+      "def-selection"
+    ],
+    "words": 126,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 28,
+    "id": "exponential-mechanism",
+    "title": "How can we randomly choose a good answer?",
+    "section": "The exponential mechanism",
+    "sources": [
+      "L p. 8"
+    ],
+    "concepts": [
+      "How can we randomly choose a good answer?"
+    ],
+    "requires": [
+      "selection-problem"
+    ],
+    "boxes": [
+      "def-exp"
+    ],
+    "words": 141,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 29,
+    "id": "exponential-proof",
+    "title": "Why does the exponential mechanism satisfy pure DP?",
+    "section": "The exponential mechanism",
+    "sources": [
+      "L pp. 8–9"
+    ],
+    "concepts": [
+      "Why does the exponential mechanism satisfy pure DP?"
+    ],
+    "requires": [
+      "exponential-mechanism"
+    ],
+    "boxes": [
+      "thm-exp"
+    ],
+    "words": 90,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 30,
+    "id": "exponential-utility",
+    "title": "How close will the selected score be to the optimum?",
+    "section": "The exponential mechanism",
+    "sources": [
+      "L p. 9"
+    ],
+    "concepts": [
+      "How close will the selected score be to the optimum?"
+    ],
+    "requires": [
+      "exponential-proof"
+    ],
+    "boxes": [
+      "thm-utility"
+    ],
+    "words": 129,
+    "interactive": false,
+    "figures": 0
+  }
+]
