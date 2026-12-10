@@ -1,0 +1,624 @@
+[
+  {
+    "number": 1,
+    "id": "learn-a-rule-from-records",
+    "title": "The goal is a useful rule for new examples",
+    "section": "Learning before privacy",
+    "sources": [
+      "L p. 1"
+    ],
+    "concepts": [
+      "Model, parameter vector and training record",
+      "A constant-regression running example"
+    ],
+    "requires": [],
+    "boxes": [],
+    "words": 139,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 2,
+    "id": "measure-loss-in-the-population",
+    "title": "A loss measures one prediction; risk averages over new examples",
+    "section": "Learning before privacy",
+    "sources": [
+      "L p. 1, Eq. (1)"
+    ],
+    "concepts": [
+      "Loss and expectation",
+      "Population risk"
+    ],
+    "requires": [
+      "learn-a-rule-from-records"
+    ],
+    "boxes": [
+      "population-risk"
+    ],
+    "words": 136,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 3,
+    "id": "fit-the-observed-sample",
+    "title": "Empirical risk replaces unknown population probabilities with data",
+    "section": "Learning before privacy",
+    "sources": [
+      "L p. 2, Eqs. (2)–(3)"
+    ],
+    "concepts": [
+      "Empirical risk and independent sampling",
+      "ERM and the meaning of argmin"
+    ],
+    "requires": [
+      "measure-loss-in-the-population"
+    ],
+    "boxes": [
+      "empirical-risk",
+      "erm"
+    ],
+    "words": 123,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 4,
+    "id": "solve-the-small-erm-problem",
+    "title": "The best constant prediction is the sample mean",
+    "section": "Learning before privacy",
+    "sources": [
+      "L p. 2, original squared-loss derivation"
+    ],
+    "concepts": [
+      "Completing the square",
+      "Exact constant-regression ERM"
+    ],
+    "requires": [
+      "fit-the-observed-sample"
+    ],
+    "boxes": [],
+    "words": 104,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 5,
+    "id": "check-generalization-separately",
+    "title": "Compare training and population loss",
+    "section": "Learning before privacy",
+    "sources": [
+      "L p. 2, Eq. (4)"
+    ],
+    "concepts": [
+      "Generalization versus training fit",
+      "Concrete gap calculation"
+    ],
+    "requires": [
+      "solve-the-small-erm-problem"
+    ],
+    "boxes": [
+      "generalization-gap"
+    ],
+    "words": 91,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 6,
+    "id": "regularize-without-assuming-uniqueness",
+    "title": "A regularizer changes the optimization objective",
+    "section": "From fitting to private fitting",
+    "sources": [
+      "L pp. 2–3"
+    ],
+    "concepts": [
+      "Regularized objective",
+      "Convexity does not imply uniqueness"
+    ],
+    "requires": [
+      "check-generalization-separately"
+    ],
+    "boxes": [],
+    "words": 125,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 7,
+    "id": "state-the-private-training-target",
+    "title": "Protect the published model",
+    "section": "From fitting to private fitting",
+    "sources": [
+      "L pp. 2–3",
+      "A p. 2"
+    ],
+    "concepts": [
+      "Record-level central privacy",
+      "Output, objective and gradient perturbation roles"
+    ],
+    "requires": [
+      "regularize-without-assuming-uniqueness"
+    ],
+    "boxes": [],
+    "words": 145,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 8,
+    "id": "calibrate-output-perturbation",
+    "title": "A sensitivity calculation turns output noise into a guarantee",
+    "section": "From fitting to private fitting",
+    "sources": [
+      "L p. 3",
+      "A p. 4, Gaussian theorem"
+    ],
+    "concepts": [
+      "Output sensitivity for regularized mean ERM",
+      "Gaussian calibration assumptions"
+    ],
+    "requires": [
+      "state-the-private-training-target"
+    ],
+    "boxes": [],
+    "words": 103,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 9,
+    "id": "derive-a-derivative-from-a-change",
+    "title": "The derivative measures how the loss responds to a small move",
+    "section": "Understanding optimization steps",
+    "sources": [
+      "L pp. 3–4, calculus prerequisite for Algorithm 1"
+    ],
+    "concepts": [
+      "Derivative as local change",
+      "Derivative of the toy empirical risk"
+    ],
+    "requires": [
+      "calibrate-output-perturbation"
+    ],
+    "boxes": [],
+    "words": 117,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 10,
+    "id": "choose-a-descent-step",
+    "title": "Subtracting the gradient can improve the fit; the step size matters",
+    "section": "Understanding optimization steps",
+    "sources": [
+      "L pp. 3–4, exact toy gradient-descent calculation"
+    ],
+    "concepts": [
+      "Gradient-descent direction",
+      "Learning rate and overshoot"
+    ],
+    "requires": [
+      "derive-a-derivative-from-a-change"
+    ],
+    "boxes": [],
+    "words": 132,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 11,
+    "id": "read-a-vector-gradient",
+    "title": "A gradient collects one local rate for each parameter",
+    "section": "Understanding optimization steps",
+    "sources": [
+      "L pp. 3–4"
+    ],
+    "concepts": [
+      "Partial derivatives and vector gradients",
+      "Gradient of an average"
+    ],
+    "requires": [
+      "choose-a-descent-step"
+    ],
+    "boxes": [],
+    "words": 110,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 12,
+    "id": "perturb-the-objective-in-a-checkable-toy",
+    "title": "Perturb a quadratic objective",
+    "section": "Three locations for noise",
+    "sources": [
+      "L p. 3; explicit quadratic specialization",
+      "CMS, scope correction"
+    ],
+    "concepts": [
+      "Objective perturbation by a linear term",
+      "Exact equivalence to output noise in a quadratic"
+    ],
+    "requires": [
+      "read-a-vector-gradient"
+    ],
+    "boxes": [],
+    "words": 97,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 13,
+    "id": "project-a-noisy-gradient-step",
+    "title": "Project a noisy gradient step",
+    "section": "Three locations for noise",
+    "sources": [
+      "L p. 4, Algorithm 1"
+    ],
+    "concepts": [
+      "Private projected gradient descent",
+      "Projection as nearest allowed point"
+    ],
+    "requires": [
+      "perturb-the-objective-in-a-checkable-toy"
+    ],
+    "boxes": [
+      "projected-gd"
+    ],
+    "words": 140,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 14,
+    "id": "bound-record-influence-not-just-curvature",
+    "title": "Smoothness does not bound record influence",
+    "section": "Bounding one update",
+    "sources": [
+      "L pp. 4–5"
+    ],
+    "concepts": [
+      "Smoothness versus bounded gradient",
+      "Privacy without an optimization convergence claim"
+    ],
+    "requires": [
+      "project-a-noisy-gradient-step"
+    ],
+    "boxes": [],
+    "words": 143,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 15,
+    "id": "clip-each-gradient-before-averaging",
+    "title": "Clipping bounds each example’s contribution",
+    "section": "Bounding one update",
+    "sources": [
+      "L p. 5, gradient-clipping figure"
+    ],
+    "concepts": [
+      "Per-example norm clipping",
+      "Clipping bias and noise tradeoff"
+    ],
+    "requires": [
+      "bound-record-influence-not-just-curvature"
+    ],
+    "boxes": [],
+    "words": 117,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 16,
+    "id": "prove-the-clipped-mean-sensitivity",
+    "title": "Only one bounded summand changes at a fixed parameter",
+    "section": "Bounding one update",
+    "sources": [
+      "L p. 6, sensitivity calculation"
+    ],
+    "concepts": [
+      "Replacement sensitivity of a clipped average",
+      "Why clipping order matters"
+    ],
+    "requires": [
+      "clip-each-gradient-before-averaging"
+    ],
+    "boxes": [],
+    "words": 120,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 17,
+    "id": "calibrate-noise-on-the-average",
+    "title": "Specify whether the noise scale belongs to the sum or the mean",
+    "section": "Bounding one update",
+    "sources": [
+      "L p. 6",
+      "A p. 4, Gaussian theorem"
+    ],
+    "concepts": [
+      "Gaussian noise calibrated to replacement sensitivity",
+      "Sum/mean and variance/standard-deviation conventions"
+    ],
+    "requires": [
+      "prove-the-clipped-mean-sensitivity"
+    ],
+    "boxes": [],
+    "words": 100,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 18,
+    "id": "condition-on-the-training-history",
+    "title": "Fix the history before comparing gradients",
+    "section": "Bounding one update",
+    "sources": [
+      "L pp. 4, 6",
+      "A pp. 2, 6"
+    ],
+    "concepts": [
+      "Fixed-history sensitivity",
+      "Post-processing each gradient update"
+    ],
+    "requires": [
+      "calibrate-noise-on-the-average"
+    ],
+    "boxes": [],
+    "words": 163,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 19,
+    "id": "estimate-a-gradient-with-a-random-batch",
+    "title": "A uniform minibatch estimates the full average",
+    "section": "From gradient descent to DP-SGD",
+    "sources": [
+      "L pp. 5–6"
+    ],
+    "concepts": [
+      "Uniform fixed-size minibatches",
+      "Expectation of a sampled average"
+    ],
+    "requires": [
+      "condition-on-the-training-history"
+    ],
+    "boxes": [],
+    "words": 128,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 20,
+    "id": "put-the-dpsgd-steps-together",
+    "title": "DP-SGD clips, averages, adds noise, then updates",
+    "section": "From gradient descent to DP-SGD",
+    "sources": [
+      "L p. 6, Algorithm 2"
+    ],
+    "concepts": [
+      "Complete DP-SGD procedure",
+      "Internal information and released output"
+    ],
+    "requires": [
+      "estimate-a-gradient-with-a-random-batch"
+    ],
+    "boxes": [
+      "dpsgd"
+    ],
+    "words": 126,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 21,
+    "id": "work-through-one-noisy-update",
+    "title": "Calculate one noisy update",
+    "section": "From gradient descent to DP-SGD",
+    "sources": [
+      "L p. 6, worked Algorithm 2 instance"
+    ],
+    "concepts": [
+      "Numerical DP-SGD update",
+      "Distinct clipping, averaging, noise and learning-rate operations"
+    ],
+    "requires": [
+      "put-the-dpsgd-steps-together"
+    ],
+    "boxes": [],
+    "words": 87,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "compose-the-conditional-releases",
+    "title": "Compose the training steps",
+    "section": "Accounting for the full run",
+    "sources": [
+      "L p. 6",
+      "A p. 2, basic composition"
+    ],
+    "concepts": [
+      "Fixed-history sequential composition",
+      "Private transcript implies private final model"
+    ],
+    "requires": [
+      "work-through-one-noisy-update"
+    ],
+    "boxes": [],
+    "words": 132,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 23,
+    "id": "retain-both-advanced-composition-terms",
+    "title": "Use both terms of advanced composition",
+    "section": "Accounting for the full run",
+    "sources": [
+      "L p. 6, corrected composition shorthand",
+      "A p. 6, Theorem 3"
+    ],
+    "concepts": [
+      "Exact adaptive advanced composition",
+      "Comparing basic and advanced guarantees"
+    ],
+    "requires": [
+      "compose-the-conditional-releases"
+    ],
+    "boxes": [],
+    "words": 122,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 24,
+    "id": "pair-uniform-batches-for-amplification",
+    "title": "Uniform sampling connects the included and excluded cases",
+    "section": "Why hidden sampling helps",
+    "sources": [
+      "L p. 6, Lemma 1",
+      "S Theorem 9"
+    ],
+    "concepts": [
+      "Exact fixed-size amplification statement",
+      "Coupling included and excluded batches"
+    ],
+    "requires": [
+      "retain-both-advanced-composition-terms"
+    ],
+    "boxes": [
+      "subsampling"
+    ],
+    "words": 130,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 25,
+    "id": "derive-the-amplified-event-bound",
+    "title": "Derive the amplified event bound",
+    "section": "Why hidden sampling helps",
+    "sources": [
+      "L p. 6, expanded amplification proof",
+      "S Theorem 9"
+    ],
+    "concepts": [
+      "All-event amplification proof",
+      "Why sampling alone and revealed indices are different"
+    ],
+    "requires": [
+      "pair-uniform-batches-for-amplification"
+    ],
+    "boxes": [],
+    "words": 118,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 26,
+    "id": "calculate-an-amplified-training-budget",
+    "title": "Calculate the training budget",
+    "section": "Accounting for the full run",
+    "sources": [
+      "L p. 6; exact numerical substitution",
+      "A p. 6"
+    ],
+    "concepts": [
+      "Combining amplification with adaptive composition",
+      "Tracking the quantities held fixed"
+    ],
+    "requires": [
+      "derive-the-amplified-event-bound"
+    ],
+    "boxes": [],
+    "words": 86,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 27,
+    "id": "separate-sampling-error-from-privacy-noise",
+    "title": "Separate sampling error from privacy noise",
+    "section": "Utility and implementation",
+    "sources": [
+      "L pp. 1, 4, quantitative toy specialization"
+    ],
+    "concepts": [
+      "Population sampling error versus privacy noise",
+      "Explicit sample-size dependence of utility"
+    ],
+    "requires": [
+      "calculate-an-amplified-training-budget"
+    ],
+    "boxes": [],
+    "words": 124,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 28,
+    "id": "understand-what-an-accountant-certifies",
+    "title": "An accountant matches a mechanism to a privacy bound",
+    "section": "Utility and implementation",
+    "sources": [
+      "L p. 7",
+      "A pp. 3, 6"
+    ],
+    "concepts": [
+      "Privacy accounting as a theorem application",
+      "Scope of moment-based accounting"
+    ],
+    "requires": [
+      "separate-sampling-error-from-privacy-noise"
+    ],
+    "boxes": [],
+    "words": 147,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 29,
+    "id": "state-what-pretraining-is-protected",
+    "title": "Public pretraining changes the starting point",
+    "section": "Utility and implementation",
+    "sources": [
+      "L p. 7, central learning and pretraining"
+    ],
+    "concepts": [
+      "Data-independent initialization and pretraining scope",
+      "Central versus local protection"
+    ],
+    "requires": [
+      "understand-what-an-accountant-certifies"
+    ],
+    "boxes": [],
+    "words": 136,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 30,
+    "id": "connect-the-proof-to-implementation",
+    "title": "Implement the mechanism the proof analyzes",
+    "section": "Utility and implementation",
+    "sources": [
+      "L p. 7, implementation and utility discussion"
+    ],
+    "concepts": [
+      "Per-example computational overhead",
+      "Tuning and stopping within the analyzed interface"
+    ],
+    "requires": [
+      "state-what-pretraining-is-protected"
+    ],
+    "boxes": [],
+    "words": 122,
+    "interactive": false,
+    "figures": 0
+  }
+]

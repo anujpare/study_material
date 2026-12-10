@@ -1,4 +1,4 @@
-"""Shared build entry point for the three connected PETS courses."""
+"""Shared build entry point for the compact PETS teaching courses."""
 import importlib
 import json
 from pathlib import Path
@@ -10,6 +10,8 @@ COURSES = {
     'mpc': ('mpc_rewrite', 'mpc-workbench', 'Secure MPC', 'MPCRewriteLabs'),
     'dp': ('dp_rewrite', 'differential-privacy', 'Differential Privacy', 'DPRewriteLabs'),
     'approx': ('approx_dp_rewrite', 'approximate-dp', 'Approximate DP', 'ApproxDPRewriteLabs'),
+    'anon': ('anonymization', 'data-anonymization', 'Data Anonymization', 'AnonymizationLabs'),
+    'learn': ('private_learning', 'private-learning', 'Private Learning', 'PrivateLearningLabs'),
 }
 
 
@@ -36,12 +38,14 @@ def build_redirect():
 def build_course(key):
     module, slug, title, lab_module = COURSES[key]
     content = importlib.import_module(module)
+    lab_stem = 'labs' if key in {'anon', 'learn'} else 'rewrite-labs'
+    applications = 'worked calculations' if key in {'anon', 'learn'} else 'worked exam applications'
     build_deck(content, DeckConfig(
         slug=slug, title=title, lab_module=lab_module,
-        description=f'Learn {title} through connected explanations, explicit mathematical reasoning, interactive figures and worked exam applications.',
+        description=f'Learn {title} through connected explanations, explicit mathematical reasoning, interactive figures and {applications}.',
         style_path='../teaching-decks.css',
-        lab_style_path='./rewrite-labs.css',
-        lab_script_path='./rewrite-labs.js',
+        lab_style_path=f'./{lab_stem}.css',
+        lab_script_path=f'./{lab_stem}.js',
     ))
     if key == 'approx':
         build_redirect()

@@ -178,6 +178,8 @@ module.exports=async({course,page,assert,initialLabValues})=>{
       }
       await geometry(root,'Shamir candidate '+secret);
     }
+  } else if(course==='anon' || course==='learn') {
+    await require('./final_courses_lab_cases.cjs')({course,page,assert,initialLabValues,lab,set,eq,geometry});
   } else {
     throw new Error('Unknown course '+course);
   }

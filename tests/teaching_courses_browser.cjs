@@ -6,7 +6,7 @@ const http = require('node:http');
 const {chromium} = require('playwright');
 
 const course=process.env.PETS_COURSE || process.argv[2] || 'dp';
-const slugs={mpc:'mpc-workbench',dp:'differential-privacy',approx:'approximate-dp'};
+const slugs={mpc:'mpc-workbench',dp:'differential-privacy',approx:'approximate-dp',anon:'data-anonymization',learn:'private-learning'};
 assert(slugs[course], 'Unknown course '+course);
 const slug=slugs[course];
 const output = path.join(process.env.PETS_SCREENSHOT_DIR || '/tmp/pets-teaching-courses',slug);
@@ -232,7 +232,8 @@ fs.mkdirSync(output, {recursive:true});
   assert.equal(await page.locator('.lesson-card:visible').getAttribute('id'),cards[3].id);
 
   // A lab's native arrow keys must not navigate the deck.
-  const labCard = await page.locator('.lesson-card:has([data-course-lab] input[type="range"])').first().getAttribute('id');
+  const rangeCards = page.locator('.lesson-card:has([data-course-lab] input[type="range"])');
+  const labCard = await rangeCards.count() ? await rangeCards.first().getAttribute('id') : null;
   if (labCard) {
     await page.evaluate(id=>window.CompactReader.go(id),labCard);
     await page.locator('#'+labCard+' [data-course-lab] input[type="range"]').first().focus();

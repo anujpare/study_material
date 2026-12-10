@@ -41,7 +41,9 @@ for key in selected:
     content = importlib.import_module(module)
     cards = content.CARDS
     assert 1 <= len(cards) <= 30, (title, '30-card maximum')
-    expected_boxes = {'dp': 11, 'approx': 13, 'mpc': 9}[key]
+    if key in {'anon', 'learn'}:
+        assert len(cards) == 30, (title, 'Requested 30-card course')
+    expected_boxes = {'dp': 11, 'approx': 13, 'mpc': 9, 'anon': 4, 'learn': 7}[key]
     assert len(content.BOX_LABELS) >= expected_boxes, (title, 'Missing formal source statements')
     assert set(content.BOX_LABELS) == {box for card in cards for box in card.get('boxes', [])}
     seen = set()
@@ -75,7 +77,7 @@ for key in selected:
     for url in parsed.assets:
         assert not url.startswith(('https:', 'http:', '//')), 'No external runtime dependency'
         assert (directory/url.split('?')[0]).is_file(), ('Missing asset', url)
-    previous = old_bookmarks[slug]
+    previous = list(old_bookmarks.get(slug, []))
     if key == 'approx':
         previous += old_bookmarks['approximate-dp-math']
     assert set(previous) <= set(parsed.ids), (title, 'Lost old bookmarks', set(previous)-set(parsed.ids))

@@ -1,0 +1,24 @@
+/* Local controls and exact plots; shared teaching typography is inherited. */
+.pl-lab { border:1px solid var(--border,#d6e0d9); border-radius:9px; background:var(--tint,#f3f7f3); padding:12px 14px; margin:18px 0; }
+.pl-lab > :first-child { margin-top:0; }
+.pl-lab > :last-child { margin-bottom:0; }
+.pl-lab p,.pl-lab label { display:block; margin:10px 0; }
+.pl-lab input[type="range"] { display:block; width:100%; min-height:34px; margin-top:2px; accent-color:var(--green,#286447); }
+.pl-lab output { color:var(--green,#286447); font-weight:650; font-variant-numeric:tabular-nums; }
+.pl-lab table { width:100%; margin:12px 0; }
+.pl-lab th,.pl-lab td { text-align:center; padding:5px 7px; }
+.pl-plot,.pl-vector-plot { display:block; width:100%; height:auto; max-height:140px; }
+.pl-axis { stroke:#a4b4aa; stroke-width:1; fill:none; }
+.pl-curve { stroke:var(--green,#286447); stroke-width:2.5; fill:none; }
+.pl-second { stroke:var(--blue,#426b85); stroke-dasharray:6 3; }
+.pl-marker { stroke:#977445; stroke-width:1.2; stroke-dasharray:3 3; fill:none; }
+.pl-ticks { display:flex; justify-content:space-between; gap:5px; margin:0 3px 0 16px; }
+.pl-plot-label { color:var(--muted,#52665a); margin-bottom:3px !important; }
+.pl-lab .pl-legend { display:flex; flex-wrap:wrap; gap:4px 15px; }
+.pl-legend > span:first-child { color:var(--green,#286447); }
+.pl-legend > span:last-child { color:var(--blue,#426b85); }
+.pl-original { stroke:#a1a8a3; stroke-width:2; fill:none; stroke-dasharray:4 3; }
+.pl-average { stroke:#7d8580; stroke-width:1.5; fill:none; stroke-dasharray:2 4; }
+.pl-mean { stroke:var(--blue,#426b85); stroke-width:3; fill:none; }
+.pl-vector-plot .pl-curve,.pl-vector-plot .pl-mean { marker-end:url(#pl-vector-tip); }
+@media(max-width:340px) { .pl-lab { padding:10px 11px; } .pl-lab td,.pl-lab th { padding-left:4px; padding-right:4px; } }

@@ -2,7 +2,7 @@
   "name": "pets-study-material",
   "private": true,
   "scripts": {
-    "build": "python3 scripts/revise-beginner.py && python3 scripts/build-snarks.py && python3 scripts/build-pir.py && python3 scripts/audit-teaching.py && python3 scripts/build-mpc.py && python3 scripts/build-cs279.py && python3 scripts/build-dp.py && python3 scripts/build-dp.py --approx",
+    "build": "python3 scripts/revise-beginner.py && python3 scripts/build-snarks.py && python3 scripts/build-pir.py && python3 scripts/audit-teaching.py && python3 scripts/build-mpc.py && python3 scripts/build-cs279.py && python3 scripts/build-dp.py && python3 scripts/build-dp.py --approx && python3 scripts/course_build.py anon learn",
     "test:content": "python3 tests/beginner_content.py && python3 tests/snarks_content.py && python3 tests/pir_content.py && node tests/zk_lab_content.cjs && node tests/mpc_content.cjs && python3 tests/cs279_content.py && python3 tests/teaching_courses_content.py",
     "test:browser": "node tests/reader.cjs && node tests/learning.cjs && node tests/homework.cjs && node tests/typography.cjs && node tests/concepts.cjs && node tests/snarks.cjs && node tests/pir.cjs && node tests/teaching.cjs && node tests/zk_lab_browser.cjs && node tests/mpc_browser.cjs",
     "test:mpc": "python3 tests/teaching_courses_content.py mpc && node tests/mpc_content.cjs && node tests/mpc_browser.cjs",
@@ -14,8 +14,12 @@
     "build:approx-dp-math": "python3 scripts/build-approx-dp-math.py",
     "test:approx-dp-math": "python3 tests/approx_dp_math_content.py && node tests/approx_dp_math_browser.cjs",
     "build:teaching": "python3 scripts/build-hw6.py && python3 scripts/course_build.py",
-    "test:teaching": "python3 tests/teaching_courses_content.py && node tests/mpc_content.cjs && node tests/teaching_courses_browser.cjs mpc && node tests/teaching_courses_browser.cjs dp && node tests/teaching_courses_browser.cjs approx",
-    "test:approx-dp": "python3 tests/teaching_courses_content.py approx && node tests/approx_dp_browser.cjs"
+    "test:teaching": "python3 tests/teaching_courses_content.py && node tests/mpc_content.cjs && node tests/teaching_courses_browser.cjs mpc && node tests/teaching_courses_browser.cjs dp && node tests/teaching_courses_browser.cjs approx && node tests/teaching_courses_browser.cjs anon && node tests/teaching_courses_browser.cjs learn",
+    "test:approx-dp": "python3 tests/teaching_courses_content.py approx && node tests/approx_dp_browser.cjs",
+    "build:anonymization": "python3 scripts/course_build.py anon",
+    "build:private-learning": "python3 scripts/course_build.py learn",
+    "test:anonymization": "python3 tests/teaching_courses_content.py anon && node tests/teaching_courses_browser.cjs anon",
+    "test:private-learning": "python3 tests/teaching_courses_content.py learn && node tests/teaching_courses_browser.cjs learn"
   },
   "devDependencies": {
     "mathjax-full": "3.2.2",

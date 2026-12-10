@@ -1,0 +1,44 @@
+/* Geometry only: teaching type sizes are inherited from the common reader. */
+.anon-lab { min-width: 0; }
+.anon-lab label select { display: block; width: 100%; margin-top: 7px; }
+.anon-lab .lab-controls:first-child { margin-top: 0; }
+.anon-lab output { font-variant-numeric: tabular-nums; }
+.anon-lab .lab-controls output,
+.anon-lab .lab-readout > output { color: var(--green); font-weight: 650; }
+.anon-lab .lab-readout:last-child { margin-bottom: 0; }
+.anon-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.anon-controls > label { min-width: 0; }
+.anon-table { width: 100%; border-collapse: collapse; line-height: 1.4; }
+.anon-table th, .anon-table td { padding: 6px 5px; font-variant-numeric: tabular-nums; }
+.anon-table thead th { text-align: left; border-bottom: 1px solid var(--line); }
+.anon-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.anon-table tr[data-group="0"] { background: color-mix(in srgb, var(--green) 8%, transparent); }
+.anon-table tr[data-group="1"] { background: color-mix(in srgb, var(--blue) 8%, transparent); }
+.anon-profile th, .anon-profile td { text-align: center; padding: 6px 3px; }
+.anon-profile .anon-known { background: color-mix(in srgb, var(--green) 12%, transparent); }
+.anon-profile tr.anon-rejected > th { text-decoration: line-through; text-decoration-thickness: 2px; }
+.anon-profile tr.anon-rejected { color: var(--muted); }
+.anon-profile tr.anon-rejected td { background: transparent; }
+.anon-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.anon-values > div { border: 1px solid var(--line); border-radius: 6px; padding: 8px 4px; text-align: center; }
+.anon-values > div > span, .anon-values > div > output { display: block; }
+.anon-values > div > output { color: var(--green); font-weight: 650; margin-top: 3px; }
+.anon-gap-track { height: 18px; border-radius: 4px; background: color-mix(in srgb, var(--green) 12%, transparent); position: relative; margin-top: 8px; }
+.anon-gap-track > div { height: 100%; background: var(--green); border-radius: 4px; }
+.anon-gap-track > .anon-gap-limit { position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 2px dashed var(--ink); }
+.anon-scale { display: flex; justify-content: space-between; gap: 5px; margin-top: 6px; }
+.anon-exchange { margin: 18px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); }
+.anon-exchange-parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.anon-exchange-parties > div:last-child { text-align: right; }
+.anon-exchange-parties > div > strong, .anon-exchange-parties > div > span { display: block; }
+.anon-exchange-parties > div > span { margin-top: 3px; }
+.anon-message { margin-top: 12px; text-align: center; }
+.anon-message > span { display: block; }
+.anon-message > svg { display: block; width: 100%; height: 18px; margin-top: 3px; }
+.anon-message > svg > path { stroke: var(--green); stroke-width: 2; fill: none; }
+@media (max-width: 340px) {
+  .anon-controls { gap: 8px; }
+  .anon-table th, .anon-table td { padding-left: 3px; padding-right: 3px; }
+  .anon-profile th, .anon-profile td { padding-left: 2px; padding-right: 2px; }
+  .anon-exchange { padding: 10px; }
+}

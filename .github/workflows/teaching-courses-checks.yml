@@ -1,4 +1,4 @@
-name: MPC and DP teaching courses
+name: PETS teaching courses
 on:
   push:
     paths:
@@ -7,6 +7,8 @@ on:
       - 'docs/differential-privacy/**'
       - 'docs/approximate-dp/**'
       - 'docs/approximate-dp-math/**'
+      - 'docs/data-anonymization/**'
+      - 'docs/private-learning/**'
       - 'docs/compact-reader.*'
       - 'docs/teaching-decks.css'
       - 'docs/index.html'
@@ -17,9 +19,12 @@ on:
       - 'scripts/build-dp.py'
       - 'scripts/build-approx-dp-math.py'
       - 'scripts/course_build.py'
+      - 'scripts/anonymization.py'
+      - 'scripts/private_learning.py'
       - 'scripts/compact_deck.py'
       - 'scripts/render-*.cjs'
       - 'tests/teaching_*'
+      - 'tests/final_courses_lab_cases.cjs'
       - 'tests/hw6_*'
       - 'tests/mpc_*'
       - 'tests/fixtures/teaching-bookmarks.json'
@@ -42,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: [mpc, dp, approx]
+        course: [mpc, dp, approx, anon, learn]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
