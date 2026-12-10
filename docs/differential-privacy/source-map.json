@@ -1,463 +1,198 @@
 [
   {
     "number": 1,
-    "id": "a-useful-survey",
-    "title": "What should a private survey reveal?",
-    "section": "Protect one person",
+    "id": "survey-and-disclosure",
+    "title": "An accurate total can disclose one student’s answer.",
+    "section": "What the definition protects",
     "sources": [
-      "L pp. 1–3",
-      "E Q1(b)"
+      "L pp. 2–4"
     ],
     "concepts": [
-      "population utility",
-      "central trust model",
-      "one-person influence"
+      "survey statistic",
+      "exact-count disclosure",
+      "privacy versus accuracy"
     ],
     "requires": [],
-    "boxes": [],
+    "boxes": [
+      "promise"
+    ],
     "words": 126,
     "interactive": false,
-    "figures": 1
+    "figures": 0
   },
   {
     "number": 2,
-    "id": "two-neighboring-worlds",
-    "title": "Why do we compare neighboring databases?",
-    "section": "Protect one person",
+    "id": "neighbors-and-events",
+    "title": "Randomness gives each fixed database a distribution of answers.",
+    "section": "What the definition protects",
     "sources": [
-      "L p. 3",
-      "C p. 1"
+      "L pp. 3–5"
     ],
     "concepts": [
-      "replace-one adjacency",
-      "differencing attack"
+      "replacement adjacency",
+      "output distribution",
+      "event probabilities"
     ],
     "requires": [
-      "a-useful-survey"
+      "survey-and-disclosure"
     ],
     "boxes": [
       "def-neighbors"
     ],
-    "words": 170,
-    "interactive": false,
-    "figures": 1
-  },
-  {
-    "number": 3,
-    "id": "a-distribution-of-answers",
-    "title": "Why does a private algorithm use randomness?",
-    "section": "Protect one person",
-    "sources": [
-      "L pp. 3–4",
-      "C pp. 1–2"
-    ],
-    "concepts": [
-      "mechanism randomness",
-      "output distribution",
-      "informal promise"
-    ],
-    "requires": [
-      "two-neighboring-worlds"
-    ],
-    "boxes": [
-      "promise"
-    ],
     "words": 151,
-    "interactive": false,
-    "figures": 1
-  },
-  {
-    "number": 4,
-    "id": "what-an-event-means",
-    "title": "What exactly is an event?",
-    "section": "Protect one person",
-    "sources": [
-      "L pp. 4–5",
-      "C p. 2"
-    ],
-    "concepts": [
-      "output event",
-      "probability over randomness"
-    ],
-    "requires": [
-      "a-distribution-of-answers"
-    ],
-    "boxes": [],
-    "words": 150,
     "interactive": true,
     "figures": 0
   },
   {
-    "number": 5,
-    "id": "read-the-definition",
-    "title": "The definition of differential privacy",
-    "section": "Protect one person",
+    "number": 3,
+    "id": "the-universal-bound",
+    "title": "Differential privacy bounds every neighboring comparison.",
+    "section": "What the definition protects",
     "sources": [
-      "L p. 4",
-      "C pp. 1–2"
+      "L pp. 4–5"
     ],
     "concepts": [
       "full DP definition",
-      "universal quantifiers",
-      "type notation"
+      "ordered pairs",
+      "privacy parameter"
     ],
     "requires": [
-      "what-an-event-means"
+      "neighbors-and-events"
     ],
     "boxes": [
       "def-dp"
     ],
+    "words": 142,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 4,
+    "id": "uncertain-other-records",
+    "title": "Uncertain other answers do not remove the need for a privacy proof.",
+    "section": "What the definition protects",
+    "sources": [
+      "L pp. 3–4 · explicit illustrative prior"
+    ],
+    "concepts": [
+      "conditional probability",
+      "observer uncertainty",
+      "mechanism randomness"
+    ],
+    "requires": [
+      "the-universal-bound"
+    ],
+    "boxes": [],
+    "words": 93,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 5,
+    "id": "determinism-and-support",
+    "title": "Deterministic pure-DP mechanisms are constant.",
+    "section": "What the definition protects",
+    "sources": [
+      "L p. 4",
+      "E Q1(a,b)"
+    ],
+    "concepts": [
+      "deterministic impossibility",
+      "common support",
+      "limits of the promise"
+    ],
+    "requires": [
+      "the-universal-bound",
+      "uncertain-other-records"
+    ],
+    "boxes": [],
     "words": 130,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 6,
-    "id": "epsilon-is-a-factor",
-    "title": "How should we interpret epsilon?",
-    "section": "Protect one person",
+    "id": "from-points-to-events",
+    "title": "A bound at each output gives a bound for every event.",
+    "section": "What the definition protects",
     "sources": [
-      "L p. 4",
-      "C p. 2",
-      "E Q1(e)"
+      "L p. 5"
     ],
     "concepts": [
-      "epsilon",
-      "symmetry",
-      "likelihood-ratio lower bound"
+      "pointwise probability proof",
+      "density and area",
+      "integration of inequalities"
     ],
     "requires": [
-      "read-the-definition"
+      "the-universal-bound"
     ],
     "boxes": [],
-    "words": 114,
-    "interactive": true,
+    "words": 111,
+    "interactive": false,
     "figures": 0
   },
   {
     "number": 7,
-    "id": "rare-is-not-impossible",
-    "title": "Why do rare events matter?",
-    "section": "Protect one person",
+    "id": "postprocessing-proof",
+    "title": "A saved private answer can be transformed without rereading the data.",
+    "section": "Use a private answer",
     "sources": [
-      "L pp. 3–4",
-      "C p. 2",
-      "E Q1(a,b)"
+      "L p. 5"
     ],
     "concepts": [
-      "zero-probability events",
-      "deterministic exception",
-      "population inference"
+      "post-processing",
+      "preimage event",
+      "randomized transformation"
     ],
     "requires": [
-      "epsilon-is-a-factor"
+      "from-points-to-events"
     ],
-    "boxes": [],
-    "words": 144,
+    "boxes": [
+      "thm-postprocessing"
+    ],
+    "words": 117,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 8,
-    "id": "use-the-saved-answer",
-    "title": "What may we do with a private release?",
+    "id": "composition-proof",
+    "title": "A new private release spends an additional privacy budget.",
     "section": "Use a private answer",
     "sources": [
-      "L p. 5",
-      "C pp. 2–3",
-      "E Q2(c.1,c.4)",
-      "W8 Q1(a.iii)"
-    ],
-    "concepts": [
-      "post-processing",
-      "saved release versus raw access"
-    ],
-    "requires": [
-      "rare-is-not-impossible"
-    ],
-    "boxes": [
-      "thm-postprocessing"
-    ],
-    "words": 140,
-    "interactive": false,
-    "figures": 1
-  },
-  {
-    "number": 9,
-    "id": "translate-the-event",
-    "title": "Why does post-processing preserve privacy?",
-    "section": "Use a private answer",
-    "sources": [
-      "L p. 5",
-      "C pp. 2–3"
-    ],
-    "concepts": [
-      "post-processing proof",
-      "preimage event"
-    ],
-    "requires": [
-      "use-the-saved-answer"
-    ],
-    "boxes": [],
-    "words": 123,
-    "interactive": false,
-    "figures": 1
-  },
-  {
-    "number": 10,
-    "id": "fresh-answers-compose",
-    "title": "Why do fresh releases add privacy loss?",
-    "section": "Use a private answer",
-    "sources": [
-      "L pp. 5–6",
-      "C p. 3"
+      "L pp. 5–6"
     ],
     "concepts": [
       "basic composition",
-      "adaptive composition",
-      "privacy budget"
+      "chain rule",
+      "adaptive histories"
     ],
     "requires": [
-      "use-the-saved-answer"
+      "postprocessing-proof",
+      "determinism-and-support"
     ],
     "boxes": [
       "thm-composition"
     ],
-    "words": 118,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 11,
-    "id": "more-people-change",
-    "title": "Why can DP still reveal population trends?",
-    "section": "Use a private answer",
-    "sources": [
-      "L p. 6",
-      "C p. 4"
-    ],
-    "concepts": [
-      "group privacy",
-      "one-row chain",
-      "population differences"
-    ],
-    "requires": [
-      "fresh-answers-compose"
-    ],
-    "boxes": [
-      "thm-group"
-    ],
     "words": 123,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 12,
-    "id": "one-persons-influence",
-    "title": "How much can one person change the answer?",
-    "section": "Build a private answer",
+    "number": 9,
+    "id": "why-conditional-guarantees-matter",
+    "title": "Private marginals are not enough when releases share a hidden mask.",
+    "section": "Use a private answer",
     "sources": [
-      "L p. 7",
-      "L p. 9",
-      "W7 Q4"
+      "L pp. 5–6 · theorem assumptions"
     ],
     "concepts": [
-      "scalar sensitivity",
-      "count and mean",
-      "sensitivity versus range"
+      "shared-randomness counterexample",
+      "marginal versus conditional privacy",
+      "reuse"
     ],
     "requires": [
-      "more-people-change"
-    ],
-    "boxes": [],
-    "words": 126,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 13,
-    "id": "histogram-sensitivity",
-    "title": "Measuring the change in several answers",
-    "section": "Build a private answer",
-    "sources": [
-      "L p. 7",
-      "E Q2(a)"
-    ],
-    "concepts": [
-      "vector sensitivity",
-      "absolute coordinate changes",
-      "histogram sensitivity 2"
-    ],
-    "requires": [
-      "one-persons-influence"
-    ],
-    "boxes": [
-      "def-sensitivity"
-    ],
-    "words": 119,
-    "interactive": true,
-    "figures": 0
-  },
-  {
-    "number": 14,
-    "id": "meet-laplace-noise",
-    "title": "What does Laplace noise look like?",
-    "section": "Build a private answer",
-    "sources": [
-      "L pp. 7–8",
-      "H pp. 11–14"
-    ],
-    "concepts": [
-      "Laplace density",
-      "center and scale",
-      "density versus probability",
-      "variance"
-    ],
-    "requires": [
-      "histogram-sensitivity"
-    ],
-    "boxes": [
-      "def-laplace"
-    ],
-    "words": 127,
-    "interactive": true,
-    "figures": 1
-  },
-  {
-    "number": 15,
-    "id": "calibrate-the-noise",
-    "title": "Choosing the right amount of noise",
-    "section": "Build a private answer",
-    "sources": [
-      "L pp. 8–9"
-    ],
-    "concepts": [
-      "Laplace mechanism",
-      "independent coordinate noise",
-      "noise calibration"
-    ],
-    "requires": [
-      "meet-laplace-noise"
-    ],
-    "boxes": [
-      "def-mechanism",
-      "thm-laplace"
-    ],
-    "words": 105,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 16,
-    "id": "which-noise-produced-it",
-    "title": "How likely is the same answer in both worlds?",
-    "section": "Build a private answer",
-    "sources": [
-      "L pp. 8–9",
-      "H pp. 14–15"
-    ],
-    "concepts": [
-      "shifted density",
-      "same candidate output",
-      "likelihood ratio"
-    ],
-    "requires": [
-      "calibrate-the-noise"
-    ],
-    "boxes": [],
-    "words": 118,
-    "interactive": true,
-    "figures": 0
-  },
-  {
-    "number": 17,
-    "id": "why-the-bound-holds",
-    "title": "Deriving the Laplace privacy bound",
-    "section": "Build a private answer",
-    "sources": [
-      "L p. 9",
-      "H p. 15"
-    ],
-    "concepts": [
-      "Laplace proof",
-      "triangle inequality",
-      "density to event",
-      "vector proof"
-    ],
-    "requires": [
-      "which-noise-produced-it"
-    ],
-    "boxes": [
-      "thm-laplace"
-    ],
-    "words": 98,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 18,
-    "id": "an-unsafe-repair",
-    "title": "Why not simply make the noise positive?",
-    "section": "Build a private answer",
-    "sources": [
-      "E Q1(d)",
-      "L pp. 4,8",
-      "W8 Q1(a.vi)"
-    ],
-    "concepts": [
-      "support mismatch",
-      "absolute noise versus clipping",
-      "pure DP tails"
-    ],
-    "requires": [
-      "why-the-bound-holds",
-      "use-the-saved-answer"
-    ],
-    "boxes": [],
-    "words": 118,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 19,
-    "id": "how-wrong-can-it-be",
-    "title": "How accurate is the private answer?",
-    "section": "Build a private answer",
-    "sources": [
-      "L p. 10",
-      "H p. 17"
-    ],
-    "concepts": [
-      "Laplace tail bound",
-      "accuracy confidence",
-      "beta versus epsilon"
-    ],
-    "requires": [
-      "an-unsafe-repair"
-    ],
-    "boxes": [
-      "laplace-tail"
-    ],
-    "words": 97,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 20,
-    "id": "more-questions-more-influence",
-    "title": "What if we want several statistics?",
-    "section": "Build a private answer",
-    "sources": [
-      "L pp. 9–10"
-    ],
-    "concepts": [
-      "multiple normalized counts",
-      "joint sensitivity",
-      "budget allocation"
-    ],
-    "requires": [
-      "how-wrong-can-it-be",
-      "fresh-answers-compose"
+      "composition-proof"
     ],
     "boxes": [],
     "words": 116,
@@ -465,187 +200,479 @@
     "figures": 0
   },
   {
-    "number": 21,
-    "id": "all-errors-at-once",
-    "title": "Bounding the error of all the answers",
-    "section": "Build a private answer",
+    "number": 10,
+    "id": "group-privacy-proof",
+    "title": "Several changed rows form a chain of neighboring comparisons.",
+    "section": "Use a private answer",
     "sources": [
-      "L p. 10",
-      "E Q2(c.4)"
+      "L p. 6"
     ],
     "concepts": [
-      "union bound",
-      "simultaneous accuracy",
-      "two sources of k"
+      "group privacy",
+      "neighbor chain",
+      "zero privacy parameter"
     ],
     "requires": [
-      "more-questions-more-influence"
+      "composition-proof"
     ],
-    "boxes": [],
-    "words": 119,
+    "boxes": [
+      "thm-group"
+    ],
+    "words": 126,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 22,
-    "id": "reuse-one-histogram",
-    "title": "How can one histogram answer many queries?",
-    "section": "Build a private answer",
+    "number": 11,
+    "id": "privacy-and-accuracy-cannot-be-arbitrary",
+    "title": "An extremely small privacy parameter limits uniform accuracy.",
+    "section": "Use a private answer",
     "sources": [
-      "E Q2(a,c)",
-      "L pp. 5,7–10"
+      "L p. 4 · interpreting epsilon",
+      "L p. 6 · group privacy"
     ],
     "concepts": [
-      "histogram reuse",
-      "fixed-query unbiasedness",
-      "sum of independent noise"
+      "privacy–accuracy lower bound",
+      "disjoint success events"
     ],
     "requires": [
-      "histogram-sensitivity",
-      "use-the-saved-answer",
-      "all-errors-at-once"
+      "group-privacy-proof"
     ],
     "boxes": [],
+    "words": 116,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 12,
+    "id": "sensitivity-as-a-worst-case-change",
+    "title": "Noise must cover the largest change caused by one row.",
+    "section": "Construct a private release",
+    "sources": [
+      "L p. 7"
+    ],
+    "concepts": [
+      "global sensitivity",
+      "absolute coordinate changes",
+      "count and fraction"
+    ],
+    "requires": [
+      "privacy-and-accuracy-cannot-be-arbitrary"
+    ],
+    "boxes": [
+      "def-sensitivity"
+    ],
     "words": 134,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 23,
-    "id": "protect-before-collecting",
-    "title": "What if the university itself is untrusted?",
-    "section": "Privatize before collecting",
+    "number": 13,
+    "id": "query-and-domain-both-matter",
+    "title": "The data domain and the query both determine sensitivity.",
+    "section": "Construct a private release",
     "sources": [
-      "L pp. 1,6–7",
-      "H pp. 2,9–10"
+      "W7 Q4(a,b)"
     ],
     "concepts": [
-      "local versus central DP",
-      "randomized response",
-      "truth probability"
+      "bounded vector mean",
+      "sensitivity witnesses",
+      "median sensitivity"
     ],
     "requires": [
-      "reuse-one-histogram"
+      "sensitivity-as-a-worst-case-change"
     ],
     "boxes": [],
-    "words": 146,
+    "words": 102,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 14,
+    "id": "histogram-change",
+    "title": "A replacement changes two histogram bins.",
+    "section": "Construct a private release",
+    "sources": [
+      "L p. 7",
+      "E Q2(a)"
+    ],
+    "concepts": [
+      "histogram sensitivity",
+      "pairwise versus worst-case change"
+    ],
+    "requires": [
+      "sensitivity-as-a-worst-case-change"
+    ],
+    "boxes": [],
+    "words": 144,
     "interactive": true,
     "figures": 0
   },
   {
-    "number": 24,
-    "id": "randomized-response-guarantee",
-    "title": "Proving privacy for randomized response",
-    "section": "Privatize before collecting",
+    "number": 15,
+    "id": "laplace-distribution",
+    "title": "Laplace noise has a center and a scale.",
+    "section": "Construct a private release",
     "sources": [
-      "L pp. 6–7",
-      "H pp. 8–9"
+      "L pp. 7–8"
     ],
     "concepts": [
-      "randomized response privacy proof",
-      "gamma notation",
-      "parallel records versus repeated releases"
+      "Laplace density",
+      "scale and center",
+      "supplied moment identities"
     ],
     "requires": [
-      "protect-before-collecting",
-      "fresh-answers-compose"
+      "from-points-to-events",
+      "histogram-change"
+    ],
+    "boxes": [
+      "def-laplace"
+    ],
+    "words": 118,
+    "interactive": true,
+    "figures": 1
+  },
+  {
+    "number": 16,
+    "id": "laplace-mechanism",
+    "title": "Calibrate the noise to sensitivity and the privacy budget.",
+    "section": "Construct a private release",
+    "sources": [
+      "L pp. 7–9",
+      "E Q2(a)"
+    ],
+    "concepts": [
+      "Laplace mechanism",
+      "common public scale",
+      "independent coordinate noise"
+    ],
+    "requires": [
+      "laplace-distribution",
+      "histogram-change"
+    ],
+    "boxes": [
+      "def-mechanism"
+    ],
+    "words": 121,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 17,
+    "id": "scalar-laplace-proof",
+    "title": "Shifted Laplace densities have a bounded ratio.",
+    "section": "Construct a private release",
+    "sources": [
+      "L pp. 8–9"
+    ],
+    "concepts": [
+      "density-ratio cancellation",
+      "triangle inequality",
+      "scalar Laplace proof"
+    ],
+    "requires": [
+      "laplace-mechanism",
+      "from-points-to-events"
     ],
     "boxes": [],
-    "words": 111,
+    "words": 99,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 18,
+    "id": "vector-laplace-proof",
+    "title": "The vector proof uses the sum of changes.",
+    "section": "Construct a private release",
+    "sources": [
+      "L pp. 8–9"
+    ],
+    "concepts": [
+      "joint density product",
+      "vector sensitivity",
+      "Laplace privacy theorem"
+    ],
+    "requires": [
+      "scalar-laplace-proof"
+    ],
+    "boxes": [
+      "thm-laplace"
+    ],
+    "words": 101,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 19,
+    "id": "clipping-is-not-positive-noise",
+    "title": "Changing the released answer differs from changing the noise.",
+    "section": "Use and assess the mechanism",
+    "sources": [
+      "E Q1(d)",
+      "L p. 5"
+    ],
+    "concepts": [
+      "support counterexample",
+      "clipping",
+      "post-processing boundary"
+    ],
+    "requires": [
+      "vector-laplace-proof",
+      "postprocessing-proof"
+    ],
+    "boxes": [],
+    "words": 135,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 20,
+    "id": "laplace-accuracy",
+    "title": "A tail bound gives a precise error guarantee.",
+    "section": "Use and assess the mechanism",
+    "sources": [
+      "L pp. 9–10"
+    ],
+    "concepts": [
+      "Laplace tail",
+      "confidence radius",
+      "why privacy can retain utility"
+    ],
+    "requires": [
+      "vector-laplace-proof"
+    ],
+    "boxes": [
+      "laplace-tail"
+    ],
+    "words": 135,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 21,
+    "id": "many-queries-one-budget",
+    "title": "Several queries share one privacy budget.",
+    "section": "Use and assess the mechanism",
+    "sources": [
+      "L pp. 9–10",
+      "E Q2(c.5)"
+    ],
+    "concepts": [
+      "query-vector sensitivity",
+      "union bound",
+      "total budget"
+    ],
+    "requires": [
+      "laplace-accuracy",
+      "composition-proof"
+    ],
+    "boxes": [],
+    "words": 133,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "saved-histogram-answers",
+    "title": "One private histogram can answer many predicates.",
+    "section": "Use and assess the mechanism",
+    "sources": [
+      "E Q2(a,c.1–2)",
+      "L pp. 7–9"
+    ],
+    "concepts": [
+      "histogram post-processing",
+      "predicate query",
+      "unbiasedness"
+    ],
+    "requires": [
+      "histogram-change",
+      "many-queries-one-budget",
+      "postprocessing-proof"
+    ],
+    "boxes": [],
+    "words": 118,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 23,
+    "id": "sums-of-laplace-noise",
+    "title": "A probability theorem controls the sum of histogram noise.",
+    "section": "Use and assess the mechanism",
+    "sources": [
+      "E Q2(c.3)",
+      "CV Lemma 3, PDF p. 16"
+    ],
+    "concepts": [
+      "independent Laplace sum theorem",
+      "scaling and symmetry",
+      "histogram query error"
+    ],
+    "requires": [
+      "saved-histogram-answers",
+      "laplace-accuracy"
+    ],
+    "boxes": [],
+    "words": 98,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 24,
+    "id": "many-histogram-queries",
+    "title": "Many predicates can share one histogram.",
+    "section": "Use and assess the mechanism",
+    "sources": [
+      "E Q2(c.4–5)",
+      "L p. 10"
+    ],
+    "concepts": [
+      "shared-histogram accuracy",
+      "correlated queries",
+      "method comparison"
+    ],
+    "requires": [
+      "sums-of-laplace-noise",
+      "many-queries-one-budget"
+    ],
+    "boxes": [],
+    "words": 120,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 25,
-    "id": "recover-the-population-fraction",
-    "title": "Recovering an estimate from randomized reports",
+    "id": "local-randomized-response",
+    "title": "Privatize the report before sending it.",
     "section": "Privatize before collecting",
     "sources": [
-      "L pp. 1–2",
-      "H pp. 3–4"
+      "L pp. 1–2,6–7",
+      "W8 Q3 setup"
     ],
     "concepts": [
-      "reported fraction",
-      "expectation",
-      "unbiased estimator",
-      "debiasing randomized response"
+      "local trust model",
+      "randomized-response channel",
+      "truth probability"
     ],
     "requires": [
-      "randomized-response-guarantee"
+      "many-histogram-queries",
+      "determinism-and-support"
     ],
     "boxes": [],
-    "words": 100,
-    "interactive": false,
+    "words": 117,
+    "interactive": true,
     "figures": 0
   },
   {
     "number": 26,
-    "id": "the-cost-of-local-noise",
-    "title": "Why does stronger local privacy reduce accuracy?",
+    "id": "randomized-response-privacy",
+    "title": "One changed row determines the transcript ratio.",
     "section": "Privatize before collecting",
     "sources": [
-      "L pp. 2,10",
-      "H p. 4"
+      "L p. 6"
     ],
     "concepts": [
-      "randomized response accuracy",
-      "Hoeffding bound",
-      "noise amplification",
-      "unbiased versus accurate"
+      "local transcript privacy",
+      "cancelling identical factors",
+      "exact privacy parameter"
     ],
     "requires": [
-      "recover-the-population-fraction",
-      "how-wrong-can-it-be"
+      "local-randomized-response",
+      "from-points-to-events",
+      "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 89,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 27,
-    "id": "compare-the-trust-models",
-    "title": "Why is central privacy more accurate?",
+    "id": "debias-randomized-response",
+    "title": "Subtract the known bias before estimating the population.",
     "section": "Privatize before collecting",
     "sources": [
-      "L pp. 6–7,9",
-      "H pp. 9–10,16"
+      "L pp. 1–2"
     ],
     "concepts": [
-      "central-local comparison",
-      "trust boundary",
-      "sample-size scaling"
+      "randomized-response expectation",
+      "debiasing",
+      "unbiased estimator"
     ],
     "requires": [
-      "the-cost-of-local-noise",
-      "how-wrong-can-it-be"
+      "randomized-response-privacy"
     ],
     "boxes": [],
-    "words": 111,
+    "words": 109,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 28,
-    "id": "design-the-release",
-    "title": "A worked exam-style application",
-    "section": "Apply the ideas",
+    "id": "randomized-response-accuracy",
+    "title": "A concentration theorem turns the debiased estimate into a guarantee.",
+    "section": "Privatize before collecting",
     "sources": [
-      "E Q1,Q2(a,c)",
-      "L pp. 3–11"
+      "L pp. 2,10"
     ],
     "concepts": [
-      "exam decision process",
-      "mechanism design",
-      "histogram post-processing",
-      "local trust choice"
+      "Hoeffding assumptions",
+      "accuracy after debiasing",
+      "fixed-data probability"
     ],
     "requires": [
-      "compare-the-trust-models",
-      "reuse-one-histogram"
+      "debias-randomized-response",
+      "laplace-accuracy"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 94,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 29,
+    "id": "compare-equal-privacy",
+    "title": "Compare central and local accuracy at the same privacy parameter.",
+    "section": "Privatize before collecting",
+    "sources": [
+      "L pp. 1–2,7,9–10"
+    ],
+    "concepts": [
+      "matched-privacy comparison",
+      "central versus local trust",
+      "bounds versus lower bounds"
+    ],
+    "requires": [
+      "randomized-response-accuracy",
+      "laplace-accuracy"
+    ],
+    "boxes": [],
+    "words": 120,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 30,
+    "id": "what-an-attack-ratio-proves",
+    "title": "An attack can refute a claimed privacy parameter.",
+    "section": "Privatize before collecting",
+    "sources": [
+      "E Q1(e)",
+      "L p. 4"
+    ],
+    "concepts": [
+      "attack event",
+      "necessary epsilon lower bound",
+      "universal quantifier"
+    ],
+    "requires": [
+      "compare-equal-privacy",
+      "the-universal-bound",
+      "postprocessing-proof"
+    ],
+    "boxes": [],
+    "words": 146,
     "interactive": false,
     "figures": 0
   }

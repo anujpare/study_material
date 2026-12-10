@@ -1,0 +1,252 @@
+[
+  {
+    "position": 1,
+    "id": "hw6-1ai",
+    "title": "Does sharing rely on a hard problem?",
+    "kind": "homework",
+    "section": "II · Computing on shares",
+    "source": "HW6, p. 1, Problem 1(a.i)",
+    "source_ref": "hw6",
+    "requires": [
+      "additive-privacy"
+    ],
+    "exercise": "HW6 1(a.i)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 2,
+    "id": "hw6-1aii",
+    "title": "A two-party sum can reveal the other input",
+    "kind": "homework",
+    "section": "II · Computing on shares",
+    "source": "HW6, p. 1, Problem 1(a.ii)",
+    "source_ref": "hw6",
+    "requires": [
+      "local-addition",
+      "simulation-definition"
+    ],
+    "exercise": "HW6 1(a.ii)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 3,
+    "id": "hw6-1b",
+    "title": "Can equality disclose an extra input?",
+    "kind": "homework",
+    "section": "I · What MPC protects",
+    "source": "HW6, p. 1, Problem 1(b)",
+    "source_ref": "hw6",
+    "requires": [
+      "simulation-test"
+    ],
+    "exercise": "HW6 1(b)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 4,
+    "id": "hw6-1c",
+    "title": "HW6 1(c) · Find the missing interpolation conditions",
+    "kind": "homework",
+    "section": "V · Threshold secret sharing",
+    "source": "HW6, p. 1, Problem 1(c)",
+    "source_ref": "hw6",
+    "requires": [
+      "interpolation-lemma"
+    ],
+    "exercise": "HW6 1(c)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 5,
+    "id": "hw6-2a",
+    "title": "Force a chosen reconstructed output",
+    "kind": "homework",
+    "section": "IV · Malicious parties and authentication",
+    "source": "HW6, pp. 1–2, Problem 2(a)",
+    "source_ref": "hw6",
+    "requires": [
+      "malicious-guarantees"
+    ],
+    "exercise": "HW6 2(a)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 6,
+    "id": "hw6-2b",
+    "title": "Implement Push and Pull",
+    "kind": "homework",
+    "section": "IV · Malicious parties and authentication",
+    "source": "HW6, p. 2, Problem 2(b)",
+    "source_ref": "hw6",
+    "requires": [
+      "commitments-channel"
+    ],
+    "exercise": "HW6 2(b)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 7,
+    "id": "hw6-2c",
+    "title": "Cheat even when all shares are fixed",
+    "kind": "homework",
+    "section": "IV · Malicious parties and authentication",
+    "source": "HW6, p. 2, Problem 2(c)",
+    "source_ref": "hw6",
+    "requires": [
+      "hw6-2b"
+    ],
+    "exercise": "HW6 2(c)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 8,
+    "id": "hw6-2d",
+    "title": "Carry the tag through arithmetic",
+    "kind": "homework",
+    "section": "IV · Malicious parties and authentication",
+    "source": "HW6, pp. 2–3, Problem 2(d)",
+    "source_ref": "hw6",
+    "requires": [
+      "authenticated-shares"
+    ],
+    "exercise": "HW6 2(d)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 9,
+    "id": "hw6-2e",
+    "title": "Prove the authentication check works",
+    "kind": "homework",
+    "section": "IV · Malicious parties and authentication",
+    "source": "HW6, p. 3, Problem 2(e)",
+    "source_ref": "hw6",
+    "requires": [
+      "mac-security"
+    ],
+    "exercise": "HW6 2(e)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 10,
+    "id": "hw6-3a",
+    "title": "Use an ordinary triple to square a secret",
+    "kind": "homework",
+    "section": "III · Private multiplication",
+    "source": "HW6, p. 3, Problem 3(a)",
+    "source_ref": "hw6",
+    "requires": [
+      "beaver-combine",
+      "mask-privacy",
+      "mpc-cost"
+    ],
+    "exercise": "HW6 3(a)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 11,
+    "id": "hw6-3b",
+    "title": "A correlated square saves one opening",
+    "kind": "homework",
+    "section": "III · Private multiplication",
+    "source": "HW6, pp. 3–4, Problem 3(b)",
+    "source_ref": "hw6",
+    "requires": [
+      "hw6-3a"
+    ],
+    "exercise": "HW6 3(b)",
+    "check_type": "written",
+    "labs": [
+      "square"
+    ]
+  },
+  {
+    "position": 12,
+    "id": "hw6-3c",
+    "title": "Evaluate a polynomial after one opening",
+    "kind": "homework",
+    "section": "III · Private multiplication",
+    "source": "HW6, p. 4, Problem 3(c)",
+    "source_ref": "hw6",
+    "requires": [
+      "hw6-3b",
+      "public-constants"
+    ],
+    "exercise": "HW6 3(c)",
+    "check_type": "written",
+    "labs": [
+      "polynomial"
+    ]
+  },
+  {
+    "position": 13,
+    "id": "hw6-4a",
+    "title": "HW6 4(a) · Build the interpolation formula",
+    "kind": "homework",
+    "section": "VI · Threshold signatures",
+    "source": "HW6, p. 4, Problem 4(a)",
+    "source_ref": "hw6",
+    "requires": [
+      "shamir-linearity"
+    ],
+    "exercise": "HW6 4(a)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 14,
+    "id": "hw6-4b",
+    "title": "HW6 4(b) · Interpolate without taking discrete logarithms",
+    "kind": "homework",
+    "section": "VI · Threshold signatures",
+    "source": "HW6, p. 5, Problem 4(b)",
+    "source_ref": "hw6",
+    "requires": [
+      "exponent-interpolation"
+    ],
+    "exercise": "HW6 4(b)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 15,
+    "id": "hw6-4c",
+    "title": "HW6 4(c) · Construct a threshold BLS signature",
+    "kind": "homework",
+    "section": "VI · Threshold signatures",
+    "source": "HW6, pp. 5–6, Problem 4(c)",
+    "source_ref": "hw6",
+    "requires": [
+      "bls-interface"
+    ],
+    "exercise": "HW6 4(c)",
+    "check_type": "written",
+    "labs": []
+  },
+  {
+    "position": 16,
+    "id": "hw6-4d",
+    "title": "HW6 4(d) · Reject a bad signature share before combining",
+    "kind": "homework",
+    "section": "VI · Threshold signatures",
+    "source": "HW6, p. 6, Problem 4(d)",
+    "source_ref": "hw6",
+    "requires": [
+      "hw6-4c"
+    ],
+    "exercise": "HW6 4(d)",
+    "check_type": "written",
+    "labs": [
+      "signature"
+    ]
+  }
+]

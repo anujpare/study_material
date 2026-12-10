@@ -1,0 +1,48 @@
+/* Labels inherit the course's box type size; geometry is scoped to DP diagrams. */
+.dp-lab { min-width: 0; }
+.dp-lab .dp-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.dp-lab label select { display: block; width: 100%; margin-top: 7px; }
+.dp-lab .lab-controls:first-child { margin-top: 0; }
+.dp-lab output { font-variant-numeric: tabular-nums; }
+.dp-lab .lab-controls output { color: var(--green); font-weight: 650; }
+.dp-prob-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 10px;
+  margin: 13px 0;
+  align-items: baseline;
+}
+.dp-prob-row > span { min-width: 0; }
+.dp-prob-row > output { color: var(--green); font-weight: 650; }
+.dp-track {
+  grid-column: 1 / -1;
+  height: 13px;
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.dp-track > div { height: 100%; background: var(--green); border-radius: 3px; }
+.dp-second > output { color: var(--blue); }
+.dp-second .dp-track { background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.dp-second .dp-track > div { background: var(--blue); }
+.dp-lab .lab-readout { margin-bottom: 0; }
+.dp-lab .dp-caption { color: var(--muted); }
+.dp-table { width: 100%; border-collapse: collapse; line-height: 1.4; }
+.dp-table th, .dp-table td { padding: 5px; font-variant-numeric: tabular-nums; }
+.dp-table tr.dp-selected { background: var(--tint); }
+.dp-table tr.dp-selected td:first-child { border-left: 3px solid var(--green); }
+.dp-lab .dp-plot-label { color: var(--muted); margin: 7px 0 0; }
+.dp-lab > svg.dp-plot { display: block; width: 100%; height: auto; max-height: 170px; }
+.dp-axis { stroke: var(--muted); fill: none; stroke-width: 1; }
+.dp-curve { fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linejoin: round; }
+.dp-ticks { display: flex; justify-content: space-between; gap: 8px; margin: -4px 4px 0 14px; color: var(--muted); }
+@media (max-width: 340px) {
+  .dp-lab .dp-controls { gap: 8px; }
+  .dp-prob-row { gap: 4px 7px; }
+  .dp-table th, .dp-table td { padding-left: 4px; padding-right: 4px; }
+}

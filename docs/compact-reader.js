@@ -6,13 +6,15 @@
   const cards = [...reader.querySelectorAll('.lesson-card')];
   if (!cards.length) return;
   const byId = new Map(cards.map(card => [card.id, card]));
+  const aliases = new Map([...reader.querySelectorAll('[data-card-alias]')].map(anchor => [anchor.id, anchor.dataset.cardAlias]));
+  const resolve = id => byId.has(id) ? id : aliases.get(id);
   const $ = selector => document.querySelector(selector);
   const menu = $('#chapter-menu');
   const footer = $('.bottom-bar');
   const key = 'pets-compact-reader:' + reader.dataset.deckId + ':v1';
   const deckLabel = reader.dataset.deckLabel || document.title;
   let savedLast = cards[0].id;
-  try { const saved = JSON.parse(localStorage.getItem(key) || 'null'); if (byId.has(saved?.last)) savedLast = saved.last; } catch (_) {}
+  try { const saved = JSON.parse(localStorage.getItem(key) || 'null'); if (resolve(saved?.last)) savedLast = resolve(saved.last); } catch (_) {}
   let current = null;
   const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (_) { return ''; } };
   const save = () => { try { localStorage.setItem(key, JSON.stringify({last:current.id})); } catch (_) {} };
@@ -68,7 +70,8 @@
     if (focus) current.querySelector('h1').focus({preventScroll:true});
   }
   function go(id, {replace = false, focus = false} = {}) {
-    if (!byId.has(id)) return;
+    id = resolve(id);
+    if (!id) return;
     const hash = '#' + id;
     if (location.hash !== hash) history[replace ? 'replaceState' : 'pushState'](null, '', hash);
     show(id, {focus});
@@ -88,7 +91,7 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     let id;
     try { id = decodeURIComponent(link.hash.slice(1)); } catch (_) { return; }
-    if (byId.has(id)) { event.preventDefault(); go(id, {focus:true}); }
+    if (resolve(id)) { event.preventDefault(); go(id, {focus:true}); }
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !menu.hidden) { event.preventDefault(); closeMenu(true); return; }
@@ -106,7 +109,7 @@
   for (const card of cards) card.querySelectorAll('details.answer').forEach(answer => answer.addEventListener('toggle', () => { if (answer.open) initLabs(card); }));
   function historyChange() {
     const id = hashId();
-    if (byId.has(id)) show(id);
+    if (resolve(id)) go(id, {replace:true});
     else if (location.hash) go(cards[0].id, {replace:true});
   }
   window.addEventListener('popstate', historyChange);
@@ -120,7 +123,7 @@
   document.documentElement.classList.add('reader-ready');
   reader.classList.add('enhanced');
   const explicit = hashId();
-  show(byId.has(explicit) ? explicit : savedLast, {scroll:!!explicit});
+  show(resolve(explicit) || savedLast, {scroll:!!explicit});
   if (location.hash !== '#' + current.id) history.replaceState(null, '', '#' + current.id);
   window.CompactReader = Object.freeze({go, next, previous, get currentId() { return current.id; }});
 })();

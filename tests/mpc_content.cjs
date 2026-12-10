@@ -1,12 +1,12 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {math:m,labNames,renderLab}=require('../docs/mpc-workbench/labs.js');
-const map=JSON.parse(fs.readFileSync('docs/mpc-workbench/source-map.json','utf8'));
+const map=JSON.parse(fs.readFileSync('docs/hw6/source-map.json','utf8'));
 const wanted=['HW6 1(a.i)','HW6 1(a.ii)','HW6 1(b)','HW6 1(c)','HW6 2(a)','HW6 2(b)','HW6 2(c)','HW6 2(d)','HW6 2(e)','HW6 3(a)','HW6 3(b)','HW6 3(c)','HW6 4(a)','HW6 4(b)','HW6 4(c)','HW6 4(d)'];
-assert.equal(map.length,48);assert.equal(new Set(map.map(c=>c.id)).size,48);
+assert.equal(map.length,16);assert.equal(new Set(map.map(c=>c.id)).size,16);
 assert.deepEqual(map.filter(c=>c.kind==='homework').map(c=>c.exercise).sort(),wanted.sort());
-for(let i=0;i<map.length;i++){assert(map[i].requires.every(id=>map.slice(0,i).some(c=>c.id===id)),map[i].id+' has an unintroduced prerequisite');assert(map[i].source);assert(map[i].check_type);}
-for(const [path,count] of [['docs/mpc-workbench/index.html',48],['docs/hw6/index.html',16]]){
+for(let i=0;i<map.length;i++){assert(map[i].requires.every(id=>fs.readFileSync('docs/mpc-workbench/index.html','utf8').includes('id="'+id+'"')),map[i].id+' has a broken preparation link');assert(map[i].source);assert(map[i].check_type);}
+for(const [path,count] of [['docs/hw6/index.html',16]]){
  const html=fs.readFileSync(path,'utf8');assert.equal((html.match(/<article class="lesson"/g)||[]).length,count);assert.equal((html.match(/<section class="checkpoint"/g)||[]).length,count);assert.equal((html.match(/<details class="solution">/g)||[]).length,count);
  assert(!/data-mjx-error|<merror|fill="red"|\{\{lab:|src="https?:/.test(html));
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'duplicate IDs in '+path);
@@ -25,5 +25,5 @@ const indices=[1,2,3,4,5];let subsets=0;
 for(let a=0;a<3;a++)for(let b=a+1;b<4;b++)for(let c=b+1;c<5;c++){const I=[indices[a],indices[b],indices[c]],w=m.lagrange(I),values=I.map(i=>m.poly(6,4,2,i));assert.equal(m.sum(w.map((v,i)=>v*values[i])),6);subsets++;}assert.equal(subsets,10);
 for(let alpha=0;alpha<17;alpha++){const c=m.compatible(alpha);assert.equal(c.points[1][1],12);assert.equal(c.points[2][1],5);assert.equal(c.points[0][1],alpha);assert.equal(c.points[3][1]===2,alpha===6);}
 for(const name of labNames){const html=renderLab(name);assert(!/undefined|NaN/.test(html),name);assert(html.includes('class="lab-view"'));}
-console.log('PASS MPC content: 48 source-mapped cards, all 16 HW6 subquestions, closed solutions, prerequisites, static math and no runtime CDN.');
+console.log('PASS HW6 content: all 16 source-mapped subquestions, closed solutions, preparation bookmarks, static math and no runtime CDN.');
 console.log('PASS MPC arithmetic: exhaustive F17 input pairs for Beaver/squares/polynomials/MAC, all Shamir triples and candidate secrets.');

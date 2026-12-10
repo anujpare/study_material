@@ -28,6 +28,9 @@ class DeckConfig:
     lab_module: str
     description: str
     subject: str = 'PETS'
+    style_path: str = './style.css'
+    lab_style_path: str = './labs.css'
+    lab_script_path: str = './labs.js'
 
     @property
     def label(self):
@@ -93,9 +96,16 @@ def build_deck(content, config):
         parser = MathContextValidator(card['id'])
         parser.feed(card['body'])
         for requirement in card.get('requires', []):
-            if requirement in ids:
-                assert requirement in seen, (card['id'], 'Prerequisite occurs later:', requirement)
+            assert requirement in seen, (card['id'], 'Missing or later prerequisite:', requirement)
         seen.add(card['id'])
+
+    aliases = getattr(content, 'ALIASES', {})
+    for old, target in aliases.items():
+        assert re.fullmatch(r'[a-z][a-z0-9-]+', old), old
+        assert target in ids, ('Unknown bookmark target', old, target)
+        assert old not in ids or old == target, ('Alias would shadow a card', old)
+    aliases = {old: target for old, target in aliases.items() if old != target}
+    aliases_by_target = {target: [old for old, new in aliases.items() if new == target] for target in ids}
 
     sources = content.SOURCES
     box_labels = content.BOX_LABELS
@@ -133,17 +143,20 @@ def build_deck(content, config):
 
     out = ROOT/'docs'/config.slug
     out.mkdir(exist_ok=True)
-    assets = [ROOT/'docs/compact-reader.css', ROOT/'docs/compact-reader.js', out/'style.css', out/'labs.css', out/'labs.js']
+    assets = [ROOT/'docs/compact-reader.css', ROOT/'docs/compact-reader.js',
+              out/config.style_path, out/config.lab_style_path, out/config.lab_script_path]
     for asset in assets:
         assert asset.exists(), 'Missing reader asset: ' + str(asset)
     version = hashlib.sha256(b''.join(asset.read_bytes() for asset in assets)).hexdigest()[:12]
 
     def article(card, index):
         ident = card['id']
+        anchors = ''.join(f'<span id="{old}" class="bookmark-alias" data-card-alias="{ident}" aria-hidden="true"></span>' for old in aliases_by_target[ident])
         previous = f'<a href="#{cards[index-1]["id"]}">← Previous slide</a>' if index else '<a href="../">All study decks</a>'
         following = f'<a href="#{cards[index+1]["id"]}">Next slide →</a>' if index+1<count else f'<a href="#{cards[0]["id"]}">Back to the beginning →</a>'
         refs = math(escape(' · '.join(card['sources'])))
         return f'''<article class="lesson-card" id="{ident}" data-title="{escape(card['title'])}" data-number="{index+1}" data-section="{escape(card['section'])}" aria-labelledby="title-{ident}">
+{anchors}
 <p class="lesson-label">{escape(config.subject)} · {escape(card['section'])}</p>
 <h1 id="title-{ident}" tabindex="-1">{escape(card['title'])}</h1>
 <div class="lesson-body">{math(card['body'])}</div>
@@ -162,8 +175,8 @@ def build_deck(content, config):
     head = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f3f2">
 <title>{escape(config.label)}</title><meta name="description" content="{escape(config.description)}">
-<link rel="stylesheet" href="../compact-reader.css?v={version}"><link rel="stylesheet" href="./style.css?v={version}"><link rel="stylesheet" href="./labs.css?v={version}">
-<script defer src="./labs.js?v={version}"></script><script defer src="../compact-reader.js?v={version}"></script>
+<link rel="stylesheet" href="../compact-reader.css?v={version}"><link rel="stylesheet" href="{escape(config.style_path)}?v={version}"><link rel="stylesheet" href="{escape(config.lab_style_path)}?v={version}">
+<script defer src="{escape(config.lab_script_path)}?v={version}"></script><script defer src="../compact-reader.js?v={version}"></script>
 </head><body>'''
     menu = f'''<div class="menu-backdrop" id="menu-backdrop" hidden aria-hidden="true"></div>
 <section class="chapter-menu" id="chapter-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
@@ -195,6 +208,7 @@ def build_deck(content, config):
             'figures':len(re.findall(r'<figure\b', card['body'])) + len(re.findall(r'<svg\b', re.sub(r'<figure\b.*?</figure>', '', card['body'], flags=re.S))),
         })
     (out/'source-map.json').write_text(json.dumps(source_map, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
+    (out/'bookmark-aliases.json').write_text(json.dumps(aliases, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
 
     def source_description(value):
         if isinstance(value, dict):
@@ -209,7 +223,8 @@ def build_deck(content, config):
         for _, card in group:
             refs = math(escape(' · '.join(card['sources'])))
             concepts = math(escape('; '.join(card['concepts'])))
-            sections_html += f'<li id="{card["id"]}"><a href="./#{card["id"]}">{escape(card["title"])}</a><small>{refs}.</small><small>Concepts: {concepts}.</small></li>'
+            anchors = ''.join(f'<span id="{old}" class="bookmark-alias" aria-hidden="true"></span>' for old in aliases_by_target[card['id']])
+            sections_html += f'<li id="{card["id"]}">{anchors}<a href="./#{card["id"]}">{escape(card["title"])}</a><small>{refs}.</small><small>Concepts: {concepts}.</small></li>'
         sections_html += '</ol>'
     box_rows = ''
     for box, label in box_labels.items():
@@ -217,7 +232,7 @@ def build_deck(content, config):
         box_rows += f'<tr><th scope="row">{math(escape(label))}</th><td>{links}</td></tr>'
     issues_html = ''.join(f'<li>{math(escape(issue))}</li>' for issue in issues)
     clarifications = f'<h2>Source clarifications</h2><ul>{issues_html}</ul>' if issues else ''
-    sources_page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(config.label)} sources</title><link rel="stylesheet" href="../compact-reader.css?v={version}"><link rel="stylesheet" href="./style.css?v={version}"></head><body><main class="reader sources-page">
+    sources_page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(config.label)} sources</title><link rel="stylesheet" href="../compact-reader.css?v={version}"><link rel="stylesheet" href="{escape(config.style_path)}?v={version}"></head><body><main class="reader sources-page">
 <p><a href="./">← Return to {escape(config.title)}</a></p><h1>{escape(config.title)} · Sources and coverage</h1>
 {math(source_intro)}{math(source_context)}
 <h2>Supplied sources</h2><ul>{sources_html}</ul>

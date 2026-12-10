@@ -34,10 +34,9 @@ Connected explanations, worked exercises and visual experiments for undergraduat
 - [SNARGs → PLONK · rigorous learning lab](https://anujpare.github.io/study_material/snarg-workbench/) — 36 connected lessons, all HW3 and relevant HW1/HW2, interactive proofs and PLONK trace
 - [Chapter 3 — SNARKs](https://anujpare.github.io/study_material/snarks/)
 - [Chapter 4 — PIR and midterm review](https://anujpare.github.io/study_material/pir/)
-- [Secure MPC · Interactive Learning Lab](https://anujpare.github.io/study_material/mpc-workbench/) — 48 cards, 21 experiments and a question on every card
-- [Differential Privacy · a connected learning route](https://anujpare.github.io/study_material/differential-privacy/) — 28 cards and 6 interactive experiments for lectures 23–25
-- [Approximate Differential Privacy](https://anujpare.github.io/study_material/approximate-dp/) — the connected textbook route for lectures 26–28
-- [Approximate DP · Math and exam route](https://anujpare.github.io/study_material/approximate-dp-math/) — 30 cards, all 13 boxed lecture items and 6 interactive labs, ending with stable-histogram and private-learning exam applications
+- [Secure MPC](https://anujpare.github.io/study_material/mpc-workbench/) — 30 connected cards, from joint-view privacy to threshold signatures
+- [Differential Privacy](https://anujpare.github.io/study_material/differential-privacy/) — 30 connected cards, with explicit event, inference and mechanism proofs
+- [Approximate DP](https://anujpare.github.io/study_material/approximate-dp/) — 30 connected cards, Gaussian and selection proofs, stable histograms and private learning
 - [HW6 — secure MPC exercises](https://anujpare.github.io/study_material/hw6/) — all 16 assigned subquestions in assignment order
 - [HW1 — exercises and solutions](https://anujpare.github.io/study_material/hw1/)
 - [HW2 — exercises and solutions](https://anujpare.github.io/study_material/hw2/)
@@ -54,9 +53,9 @@ Start at the beginning of a chapter. The three-line popup switches decks and off
 | Zero Knowledge | 46 | Integrated chapter practice and HW2 |
 | SNARKs | 48 | 36 teaching cards and all 12 HW3 subquestions |
 | PIR | 44 | 27 teaching cards, all 15 HW4 questions and 2 HW3 review questions |
-| Differential Privacy | 28 | A running survey, all 11 boxed source items, 6 experiments and exam checks |
-| Approximate DP | 30 | The connected textbook route, including the conservative Gaussian calibration and norm experiment |
-| Approximate DP · Math and exam route | 30 | All 13 boxed source items, 6 labs and actual endterm Q1(c), Q2(b) and Q2(d) applications |
+| Secure MPC | 30 | Joint-view and simulation arguments, Beaver multiplication, Shamir sharing and HW6 connections |
+| Differential Privacy | 30 | All 11 boxed source items, quantitative inference, mechanisms and exam applications |
+| Approximate DP | 30 | All 13 boxed source items, privacy-loss derivations and endterm Q1(c), Q2(b,d) |
 | HW1 | 15 | All exercises, with preparation explained in their worked solutions |
 | HW2 | 13 | All exercises, with preparation explained in their worked solutions |
 | HW3 | 12 | All 12 subquestions, with self-contained worked solutions |
@@ -119,48 +118,39 @@ npm run test:browser
 
 Set `CHROMIUM_PATH` to an installed Chromium executable or `PETS_TEST_URL` to another local server. Checks cover all eight decks, stable links, sliders and history, popup menus, no-JavaScript navigation, expanded math, two text sizes, mobile layouts and numerical behavior of the visualizations. Browser automation uses Chromium; physical Safari/iOS device testing is not included.
 
-## Differential Privacy: lectures 23–25
+## Revised Secure MPC, DP and Approximate DP courses
 
-The [Differential Privacy deck](https://anujpare.github.io/study_material/differential-privacy/) contains **28 cards and 6 interactive experiments**. One student survey connects neighboring databases, events, the formal definition, post-processing, composition, group privacy, sensitivity, the Laplace mechanism, accuracy and randomized response. It uses the actual 2025 PETS endterm for relevant exam examples. Approximate DP and later lecture blocks remain outside this deck.
+All three courses use normal page scrolling, no top header and the shared compact bottom bar. Each has at most **30 cards**, with **three phone viewport heights per expanded card**. The first card introduces mathematical objects with their meaning. Later cards state the question being resolved, show the consequential calculation or probability argument, and explain what that result establishes. Only optional practice answers may start closed.
 
-Edit `scripts/dp_content.py`; `scripts/build-dp.py` generates the reader, source page and `docs/differential-privacy/source-map.json`. The map covers all 11 boxed lecture items. Mathematics is rendered at build time, and the full teaching remains visible without JavaScript. Source PDFs are not republished.
+The revision replaces the teaching sequence, rather than adding explanatory footnotes to the old sequence. For example, the DP course calculates how an uncertain count changes the odds about one participant. MPC considers the observer's whole joint view, and gives a constructive simulation argument for an explicitly described protocol. Approximate DP distinguishes the formal event inequality, a sufficient privacy-loss tail condition, the exact supplied Gaussian calibration theorem, and the conservative calibration derived in the deck.
+
+| Course | Authoring module | Build | Check |
+| --- | --- | --- | --- |
+| Secure MPC | `scripts/mpc_rewrite.py` | `python3 scripts/build-mpc.py` | `npm run test:mpc` |
+| Differential Privacy | `scripts/dp_rewrite.py` | `npm run build:dp` | `npm run test:dp` |
+| Approximate DP | `scripts/approx_dp_rewrite.py` | `npm run build:approx-dp` | `npm run test:approx-dp` |
+
+`npm run build:teaching` builds all three and the separate HW6 practice reader. `scripts/course_build.py` configures the shared `scripts/compact_deck.py` builder. Each module records source citations, prerequisite order, boxed-statement coverage, old bookmark aliases and a concrete claim-to-justification review. The published `sources.html` pages explain source corrections and omissions. This structural record supports editorial review; it cannot establish that the prose teaches successfully.
+
+`docs/compact-reader.css`, `docs/compact-reader.js` and `docs/teaching-decks.css` implement the common reader. Each course has independent `rewrite-labs.css` and `rewrite-labs.js` assets. MathJax compiles all notation during the build, including inline prose and visual labels; the published site has no runtime math dependency. Without JavaScript, the complete sequence, formulas and static visual defaults remain readable.
+
+Approximate DP has one canonical route at `/approximate-dp/`. Old `/approximate-dp-math/` links redirect there while preserving the hash, and old card IDs from both courses remain tested aliases. MPC and pure-DP bookmarks are also preserved. The compatibility commands `build:approx-dp-math` and `test:approx-dp-math` now address the canonical course.
+
+### Scope and source distinctions
+
+MPC follows all eleven pages of the typed lectures 17–19 and the relevant HW6 solutions. The new reader treats additive sharing, arithmetic circuits, Beaver multiplication, malicious deviations, authenticated shares, Shamir sharing and threshold BLS. The complete HW6 assignment remains at `/hw6/`, with all sixteen original identifiers and worked solutions generated by `scripts/build-hw6.py` from the legacy exercise modules. Its existing arithmetic and reader assets remain available. No MPC question is attributed to the supplied DP endterm.
+
+Pure DP follows lectures 23–25 and maps all eleven boxed items. The available handwritten notes guide emphasis; the actual HS2025 endterm and HW7–HW8 guide applications. Approximate DP follows lectures 26–28 and maps all thirteen boxed items, with Gaussian privacy loss, stable histograms and stable learning connected to the supplied endterm. Later DP-SGD and full advanced-composition proofs remain outside these courses. Source PDFs are not republished.
+
+### Verification
 
 ```sh
 npm ci
-npm run build:dp
+npm run build:teaching
 npx playwright install chromium
-npm run test:dp
+npm run test:teaching
 ```
 
-The DP browser check starts its own local server; no separate server command is needed. It checks all cards with optional answers open, six experiments, navigation, bookmarks, menus, math and no-JavaScript reading. The hard limit is **30 cards and three phone viewport heights per expanded card**, checked at 320×568, 320×650, 375×650 and 375×812. Teaching text is never reduced or hidden to meet that limit. These are Chromium viewport checks, not physical iPhone or Safari testing.
+The browser checks start a local server automatically unless `PETS_TEST_URL` is set. Set `CHROMIUM_PATH` to an installed Chromium executable when needed. Install both Noto Sans and DejaVu Sans for the additional font checks; CI installs them explicitly.
 
-An additional 320×568 check uses DejaVu Sans to catch differences in font width and line wrapping. That font must be installed for the test; it is available on the Ubuntu CI runner. The report records the actual fonts used.
-
-## Approximate DP — Math and exam route: lectures 26–28
-
-The [Approximate DP math and exam route](https://anujpare.github.io/study_material/approximate-dp-math/) contains **30 cards and 6 interactive labs**. It introduces the mathematical setup with the ideas from the first card, then develops privacy loss, Euclidean sensitivity, Gaussian noise and accuracy, advanced composition, and the exponential mechanism. All **13 boxed source items** are mapped: seven definitions, five theorems and the Gaussian tail bound. The actual 2025 PETS endterm supplies Q1(c) on Gaussian privacy loss, Q2(b) on stable histograms, and Q2(d) on private stable learning. Later DP-SGD is a separate lecture block.
-
-Edit `scripts/approx_dp_math_content.py` and `scripts/approx_dp_math_exam.py`. `scripts/build-approx-dp-math.py` uses the shared `scripts/compact_deck.py` builder to generate the reader, source page and `docs/approximate-dp-math/source-map.json`. The six labs explore output events, Gaussian spread, privacy loss, composition, exponential selection and sparse-histogram survival. Mathematical objects use consistent rendered TeX in prose, figures and controls. Source PDFs are not republished.
-
-```sh
-npm ci
-npm run build:approx-dp-math
-npx playwright install chromium
-npm run test:approx-dp-math
-```
-
-The browser check starts its own local server and checks all cards, expanded optional answers, six labs, navigation, mathematical rendering and no-JavaScript reading. It enforces the same **limit of three phone viewport heights** at 320×568, 320×650, 375×650 and 375×812, with additional Noto Sans and DejaVu Sans checks at 320×568. Both fonts must be installed. The reader uses normal page scrolling, no fixed top header and the shared 52px compact bottom bar; the checks use Chromium emulation.
-
-## Secure MPC interactive learning lab
-
-The [MPC lab](https://anujpare.github.io/study_material/mpc-workbench/) follows lectures 17–19 and the supplied handwritten notes. Its 48 cards develop the real/ideal definition, additive sharing, circuit evaluation, Beaver triples, malicious security, Shamir sharing and threshold BLS. All 16 HW6 subquestions appear after their prerequisites and also in a separate assignment-order HW6 deck, built from the same canonical sources.
-
-Every card asks a bounded application question. Numerical and choice answers receive feedback; written answers stay editable, with an initially concealed worked solution and explicit self-check criteria. The menu offers the complete route, HW6 only, and questions marked for another attempt. Answers, drafts and progress stay in local storage on the current browser. No answers are transmitted to a server.
-
-Twenty-one experiment types show consequences: inspect who holds each share, follow each Beaver broadcast, add a public constant incorrectly, reuse masks, rush an opening, forge a MAC, count communication, vary a Shamir secret while observations remain fixed, reconstruct from different subsets, and combine or reject symbolic signature shares. The experiments use toy values for instruction; they are not cryptographic implementations.
-
-The supplied HS2025 endterm concerns differential privacy. Its subquestion structure informs practice design; the MPC practice is not mislabelled as an actual question from that paper. See [the source map and corrections](docs/mpc-workbench/sources.html).
-
-Authoring sources are `scripts/mpc_core.py`, `scripts/mpc_exercises.py`, and `scripts/mpc_shamir.py`. `scripts/build-mpc.py` generates both readers, the source page and the coverage map. Mathematical notation is rendered during the build, so the new readers need no external math service and retain their full text and static examples without JavaScript. `docs/mpc-workbench/labs.js` supplies both static lab defaults and live behavior.
-
-Run `npm run build` and `npm run test:content`. To check the new browser flows, serve `docs` at port 8765 and run `npm run test:mpc` (set `CHROMIUM_PATH` only when using a system browser). The MPC-specific GitHub Actions workflow checks all cards and expanded solutions, functional experiments, navigation, local progress, small-screen layouts and no-JavaScript content. It retains mobile screenshots as a run artifact. Chromium emulation does not replace testing on a physical iPhone or Safari.
+The shared test measures every card with optional answers closed and open at **320×568, 320×650, 375×650, 375×812 and 1280×900**, plus both font families at 320×568. It checks full page height including bottom clearance, both teaching sizes, formula geometry, navigation, old bookmarks, exact numerical control cases and static reading. Screenshots and the measurement report are retained by the `MPC and DP teaching courses` workflow. These are Chromium viewport checks, not physical Safari/iPhone tests, and are separate from mathematical and editorial review.

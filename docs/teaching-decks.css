@@ -1,0 +1,25 @@
+/* One typography and document-flow contract for the three revised courses. */
+.lesson-body .steps { padding-left: 24px; }
+.lesson-body .steps > li { padding-left: 2px; margin: 12px 0; }
+.lesson-body .steps p:last-child { margin-bottom: 0; }
+.lesson-body .bridge { margin-top: 18px; }
+.bookmark-alias { display: block; height: 0; scroll-margin-top: 20px; }
+.statement { border-left: 3px solid #6b9476; background: #f0f5ef; padding: 12px 14px; margin: 16px 0; }
+.statement h2, .statement h3 { margin: 0 0 8px; }
+.statement p:last-child { margin-bottom: 0; }
+.sources-page .box-coverage th { width: 78%; }
+.sources-page .box-coverage td { overflow-wrap: anywhere; }
+.sources-page li { overflow-wrap: anywhere; }
+.lesson-body .math-word { white-space: nowrap; }
+.lesson-body .lab > svg { max-height: 220px; }
+@media (max-width: 400px) {
+  .lesson-body p { margin-bottom: 10px; }
+  .lesson-card h1 { margin-bottom: 13px; }
+  .lesson-body .math { margin: 8px 0; padding: 4px 1px; }
+  .lesson-body .statement { margin: 12px 0; padding: 10px; }
+  .lesson-body .statement h2 { margin: 0 0 6px; }
+  .lesson-body .lab, .lesson-body .figure { margin: 12px 0; }
+  .lesson-body .lab-controls { margin: 7px 0; }
+  .source-note { margin-top: 14px; padding-top: 9px; }
+  .reader { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

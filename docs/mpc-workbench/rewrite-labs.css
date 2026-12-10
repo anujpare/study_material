@@ -1,0 +1,44 @@
+/* MPC rewrite widgets. No legacy MPC/HW6 asset or shared typography changes. */
+.mpc-r-lab, .mpc-r-protocol { min-width: 0; }
+.mpc-r-lab table { table-layout: fixed; font-size: inherit; margin: 12px 0; }
+.mpc-r-lab th, .mpc-r-lab td { overflow-wrap: break-word; }
+.mpc-r-lab output, .mpc-r-lab [data-value] { font-variant-numeric: tabular-nums; }
+.mpc-r-control { display: block; min-width: 0; margin: 8px 0 12px; font-size: inherit; }
+.mpc-r-control input[type="range"] { display: block; width: 100%; height: 30px; margin: 8px 0 0; accent-color: #285b48; }
+.mpc-r-control select { display: block; width: 100%; min-height: 38px; margin-top: 7px; padding: 5px 8px; border: 1px solid #bdcfc2; border-radius: 6px; background: white; font: inherit; color: inherit; }
+.mpc-r-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.mpc-r-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 10px 0; }
+.mpc-r-readout { margin: 10px 0 0; line-height: 1.45; }
+.mpc-r-readout:last-child { margin-bottom: 0; }
+.mpc-r-parties { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; text-align: center; }
+.mpc-r-parties > div { min-width: 0; padding: 8px 3px; border: 1px solid #d5e0d5; border-radius: 7px; background: #fff; }
+.mpc-r-parties > div > strong, .mpc-r-parties > div > span { display: block; }
+.mpc-r-parties > div > strong { margin-bottom: 5px; }
+.mpc-r-parties > div > span + span { margin-top: 6px; }
+.mpc-r-parties > div > span > b { display: block; margin-top: 3px; font-weight: 650; }
+.mpc-r-parties output { display: inline-block; font-weight: 650; }
+.mpc-r-board { text-align: center; padding: 10px 6px; border: 1px solid #b9d1c2; background: #eaf3ed; border-radius: 6px; }
+svg.mpc-r-arrow { display: block; width: 100%; height: auto; overflow: visible; }
+svg.mpc-r-arrow > path { fill: none; stroke: #426d55; stroke-width: 1.8; }
+svg.mpc-r-arrow marker path { fill: #426d55; stroke: none; }
+svg.mpc-r-down { max-height: 38px; margin: 3px 0; }
+.mpc-r-message { position: relative; margin: 5px 0; }
+.mpc-r-message > span { position: absolute; top: 0; text-align: center; }
+.mpc-r-half-label { left: 16%; width: 36%; }
+.mpc-r-full-label { left: 16%; width: 70%; }
+.mpc-r-protocol figcaption { margin-top: 12px; }
+.mpc-r-fieldplot { display: grid; grid-template-columns: 24px minmax(0,1fr); align-items: stretch; }
+.mpc-r-y-ticks { display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0 12px; text-align: right; }
+svg.mpc-r-shamir-plot { display: block; width: 100%; height: auto; }
+.mpc-r-shamir-plot .mpc-r-axis { fill: none; stroke: #7d8c83; stroke-width: 1.2; }
+.mpc-r-shamir-plot circle { fill: #4a8062; }
+.mpc-r-shamir-plot circle[data-point="0"] { fill: #ab5a46; }
+.mpc-r-shamir-plot circle.known { fill: #fff; stroke: #285b48; stroke-width: 3; }
+.mpc-r-x-ticks { display: flex; justify-content: space-between; margin-left: 24px; padding: 0 12px; }
+.mpc-r-plot-label { margin: 6px 0; }
+.mpc-r-right { text-align: right; }
+@media (max-width:360px) {
+  .mpc-r-parties { gap: 4px; }
+  .mpc-r-controls { gap: 9px; }
+  .mpc-r-parties > div { padding-left: 1px; padding-right: 1px; }
+}
