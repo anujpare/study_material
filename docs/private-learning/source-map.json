@@ -2,7 +2,7 @@
   {
     "number": 1,
     "id": "learn-a-rule-from-records",
-    "title": "What does training a model actually choose?",
+    "title": "Choosing a prediction",
     "section": "Learning before privacy",
     "sources": [
       "L p. 1"
@@ -13,14 +13,14 @@
     ],
     "requires": [],
     "boxes": [],
-    "words": 148,
+    "words": 143,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 2,
     "id": "measure-loss-in-the-population",
-    "title": "Measure prediction error on a new example",
+    "title": "Measuring prediction error",
     "section": "Learning before privacy",
     "sources": [
       "L p. 1, Eq. (1)"
@@ -35,14 +35,14 @@
     "boxes": [
       "population-risk"
     ],
-    "words": 128,
+    "words": 132,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 3,
     "id": "fit-the-observed-sample",
-    "title": "Fit the observed sample",
+    "title": "Learning from the sample",
     "section": "Learning before privacy",
     "sources": [
       "L p. 2, Eqs. (2)–(3)"
@@ -58,14 +58,14 @@
       "empirical-risk",
       "erm"
     ],
-    "words": 129,
+    "words": 121,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 4,
     "id": "solve-the-small-erm-problem",
-    "title": "Derive the best constant prediction",
+    "title": "Why the average minimizes loss",
     "section": "Learning before privacy",
     "sources": [
       "L p. 2, original squared-loss derivation"
@@ -78,14 +78,14 @@
       "fit-the-observed-sample"
     ],
     "boxes": [],
-    "words": 94,
+    "words": 93,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 5,
     "id": "check-generalization-separately",
-    "title": "Compare training and population loss",
+    "title": "Testing the fitted prediction",
     "section": "Learning before privacy",
     "sources": [
       "L p. 2, Eq. (4)"
@@ -100,14 +100,14 @@
     "boxes": [
       "generalization-gap"
     ],
-    "words": 105,
+    "words": 89,
     "interactive": true,
     "figures": 1
   },
   {
     "number": 6,
     "id": "regularize-without-assuming-uniqueness",
-    "title": "Penalize large parameter values",
+    "title": "Penalizing large parameters",
     "section": "From fitting to private fitting",
     "sources": [
       "L pp. 2–3"
@@ -120,14 +120,14 @@
       "check-generalization-separately"
     ],
     "boxes": [],
-    "words": 129,
+    "words": 106,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 7,
     "id": "randomized-training-probabilities",
-    "title": "Read output probabilities",
+    "title": "What could a prediction reveal?",
     "section": "From fitting to private fitting",
     "sources": [
       "L pp. 2–3",
@@ -141,14 +141,14 @@
       "regularize-without-assuming-uniqueness"
     ],
     "boxes": [],
-    "words": 152,
+    "words": 145,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 8,
     "id": "state-the-private-training-target",
-    "title": "Protect the published model",
+    "title": "The private-training target",
     "section": "From fitting to private fitting",
     "sources": [
       "L pp. 2–3",
@@ -162,14 +162,14 @@
       "randomized-training-probabilities"
     ],
     "boxes": [],
-    "words": 146,
+    "words": 134,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 9,
     "id": "understand-gaussian-noise",
-    "title": "Describe the random number added to an answer",
+    "title": "Choosing random output noise",
     "section": "From fitting to private fitting",
     "sources": [
       "A p. 4, Definition 4",
@@ -183,14 +183,14 @@
       "state-the-private-training-target"
     ],
     "boxes": [],
-    "words": 149,
+    "words": 137,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 10,
     "id": "calibrate-output-perturbation",
-    "title": "Turn output noise into a privacy guarantee",
+    "title": "Calibrating output noise",
     "section": "From fitting to private fitting",
     "sources": [
       "L p. 3",
@@ -204,14 +204,14 @@
       "understand-gaussian-noise"
     ],
     "boxes": [],
-    "words": 112,
+    "words": 101,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 11,
     "id": "derive-a-derivative-from-a-change",
-    "title": "Derive the loss derivative",
+    "title": "Finding an improving direction",
     "section": "Understanding optimization steps",
     "sources": [
       "L pp. 3–4, calculus prerequisite"
@@ -224,14 +224,14 @@
       "calibrate-output-perturbation"
     ],
     "boxes": [],
-    "words": 128,
+    "words": 125,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 12,
     "id": "choose-a-descent-step",
-    "title": "Use the slope to improve a current prediction",
+    "title": "Choosing the update size",
     "section": "Understanding optimization steps",
     "sources": [
       "L pp. 3–4, original exact descent example"
@@ -244,14 +244,14 @@
       "derive-a-derivative-from-a-change"
     ],
     "boxes": [],
-    "words": 122,
+    "words": 113,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 13,
     "id": "read-a-vector-gradient",
-    "title": "Collect one slope for every parameter",
+    "title": "Updating several parameters",
     "section": "Understanding optimization steps",
     "sources": [
       "L pp. 3–4"
@@ -264,14 +264,14 @@
       "choose-a-descent-step"
     ],
     "boxes": [],
-    "words": 117,
+    "words": 109,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 14,
     "id": "perturb-the-objective-in-a-checkable-toy",
-    "title": "Perturb the objective",
+    "title": "Randomizing the fitting objective",
     "section": "Three locations for noise",
     "sources": [
       "L p. 3, explicit quadratic specialization",
@@ -285,14 +285,14 @@
       "read-a-vector-gradient"
     ],
     "boxes": [],
-    "words": 123,
+    "words": 114,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 15,
     "id": "project-onto-allowed-parameters",
-    "title": "Keep an update inside the allowed parameter set",
+    "title": "Keeping parameters in range",
     "section": "Three locations for noise",
     "sources": [
       "L p. 4, Algorithm 1 prerequisite"
@@ -305,14 +305,14 @@
       "perturb-the-objective-in-a-checkable-toy"
     ],
     "boxes": [],
-    "words": 150,
+    "words": 146,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 16,
     "id": "project-a-noisy-gradient-step",
-    "title": "Projected gradient descent",
+    "title": "Noisy projected gradient descent",
     "section": "Three locations for noise",
     "sources": [
       "L p. 4, Algorithm 1"
@@ -327,14 +327,14 @@
     "boxes": [
       "projected-gd"
     ],
-    "words": 117,
+    "words": 121,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 17,
     "id": "bound-record-influence-not-just-curvature",
-    "title": "Compare the two kinds of change",
+    "title": "Which change needs a bound?",
     "section": "Bounding one update",
     "sources": [
       "L pp. 4–5, source clarification"
@@ -354,7 +354,7 @@
   {
     "number": 18,
     "id": "clip-each-gradient-before-averaging",
-    "title": "Clip each record’s gradient",
+    "title": "Clipping each contribution",
     "section": "Bounding one update",
     "sources": [
       "L p. 5, gradient-clipping figure"
@@ -367,14 +367,14 @@
       "bound-record-influence-not-just-curvature"
     ],
     "boxes": [],
-    "words": 114,
+    "words": 117,
     "interactive": true,
     "figures": 1
   },
   {
     "number": 19,
     "id": "prove-the-clipped-mean-sensitivity",
-    "title": "Prove how much one replaced record can move the average",
+    "title": "Bounding a replacement’s influence",
     "section": "Bounding one update",
     "sources": [
       "L p. 6, sensitivity calculation"
@@ -387,14 +387,14 @@
       "clip-each-gradient-before-averaging"
     ],
     "boxes": [],
-    "words": 101,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 20,
     "id": "do-not-clip-only-the-average",
-    "title": "Why clipping after averaging gives a weaker bound",
+    "title": "Why clipping must come first",
     "section": "Bounding one update",
     "sources": [
       "L pp. 5–6, original clipping-order counterexample"
@@ -407,14 +407,14 @@
       "prove-the-clipped-mean-sensitivity"
     ],
     "boxes": [],
-    "words": 134,
+    "words": 117,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 21,
     "id": "calibrate-noise-on-the-average",
-    "title": "Choose noise for the average, with explicit units",
+    "title": "Noise for an averaged gradient",
     "section": "Bounding one update",
     "sources": [
       "L p. 6",
@@ -428,14 +428,14 @@
       "do-not-clip-only-the-average"
     ],
     "boxes": [],
-    "words": 123,
+    "words": 98,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 22,
     "id": "condition-on-the-training-history",
-    "title": "Fix the earlier outputs",
+    "title": "Using a common earlier history",
     "section": "Bounding one update",
     "sources": [
       "L pp. 4, 6",
@@ -449,14 +449,14 @@
       "calibrate-noise-on-the-average"
     ],
     "boxes": [],
-    "words": 149,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 23,
     "id": "preserve-privacy-through-an-update",
-    "title": "Post-process a private direction",
+    "title": "Privacy survives the update",
     "section": "Bounding one update",
     "sources": [
       "L p. 4",
@@ -470,14 +470,14 @@
       "condition-on-the-training-history"
     ],
     "boxes": [],
-    "words": 120,
+    "words": 106,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 24,
     "id": "choose-a-uniform-minibatch",
-    "title": "Select a small random set of records",
+    "title": "Choosing a random batch",
     "section": "From gradient descent to DP-SGD",
     "sources": [
       "L pp. 5–6, Algorithm 2 sampler"
@@ -490,14 +490,14 @@
       "preserve-privacy-through-an-update"
     ],
     "boxes": [],
-    "words": 134,
+    "words": 124,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 25,
     "id": "estimate-a-gradient-with-a-random-batch",
-    "title": "Find the expected batch average",
+    "title": "What does the batch estimate?",
     "section": "From gradient descent to DP-SGD",
     "sources": [
       "L pp. 5–6, minibatch prerequisite"
@@ -510,14 +510,14 @@
       "choose-a-uniform-minibatch"
     ],
     "boxes": [],
-    "words": 87,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 26,
     "id": "put-the-dpsgd-steps-together",
-    "title": "Put DP-SGD together",
+    "title": "The complete DP-SGD procedure",
     "section": "From gradient descent to DP-SGD",
     "sources": [
       "L p. 6, Algorithm 2"
@@ -532,14 +532,14 @@
     "boxes": [
       "dpsgd"
     ],
-    "words": 113,
+    "words": 107,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 27,
     "id": "work-through-one-noisy-update",
-    "title": "Calculate every part of one DP-SGD update",
+    "title": "Calculating one complete step",
     "section": "From gradient descent to DP-SGD",
     "sources": [
       "L p. 6, original worked Algorithm 2 instance"
@@ -552,14 +552,14 @@
       "put-the-dpsgd-steps-together"
     ],
     "boxes": [],
-    "words": 108,
+    "words": 84,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 28,
     "id": "compose-the-conditional-releases",
-    "title": "Compose the training steps",
+    "title": "Accounting for repeated updates",
     "section": "Accounting for the full run",
     "sources": [
       "L p. 6",
@@ -573,14 +573,14 @@
       "work-through-one-noisy-update"
     ],
     "boxes": [],
-    "words": 131,
+    "words": 134,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 29,
     "id": "retain-both-advanced-composition-terms",
-    "title": "Use advanced composition",
+    "title": "Using advanced composition",
     "section": "Accounting for the full run",
     "sources": [
       "L p. 6, corrected shorthand",
@@ -594,14 +594,14 @@
       "compose-the-conditional-releases"
     ],
     "boxes": [],
-    "words": 128,
+    "words": 129,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 30,
     "id": "separate-included-and-excluded-batches",
-    "title": "Separate the two ways a batch can be chosen",
+    "title": "Separating two sampling cases",
     "section": "Why hidden sampling helps",
     "sources": [
       "L p. 6, amplification prerequisite",
@@ -615,14 +615,14 @@
       "retain-both-advanced-composition-terms"
     ],
     "boxes": [],
-    "words": 150,
+    "words": 130,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 31,
     "id": "pair-uniform-batches-for-amplification",
-    "title": "First compare batches that include the changed row",
+    "title": "Comparing included batches",
     "section": "Why hidden sampling helps",
     "sources": [
       "L p. 6, Lemma 1",
@@ -638,14 +638,14 @@
     "boxes": [
       "subsampling"
     ],
-    "words": 127,
+    "words": 115,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 32,
     "id": "connect-included-and-excluded-batches",
-    "title": "Pair included and excluded batches",
+    "title": "Comparing included and excluded batches",
     "section": "Why hidden sampling helps",
     "sources": [
       "L p. 6, expanded amplification proof",
@@ -659,14 +659,14 @@
       "pair-uniform-batches-for-amplification"
     ],
     "boxes": [],
-    "words": 138,
+    "words": 126,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 33,
     "id": "derive-the-amplified-event-bound",
-    "title": "Derive the smaller multiplier and additive allowance",
+    "title": "Completing the amplification proof",
     "section": "Why hidden sampling helps",
     "sources": [
       "L p. 6, expanded amplification proof",
@@ -680,14 +680,14 @@
       "connect-included-and-excluded-batches"
     ],
     "boxes": [],
-    "words": 116,
+    "words": 88,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 34,
     "id": "calculate-an-amplified-training-budget",
-    "title": "Calculate a training budget",
+    "title": "Calculating a training budget",
     "section": "Accounting for the full run",
     "sources": [
       "L p. 6, exact numerical substitution",
@@ -701,14 +701,14 @@
       "derive-the-amplified-event-bound"
     ],
     "boxes": [],
-    "words": 89,
+    "words": 84,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 35,
     "id": "understand-variance-and-independence",
-    "title": "Understand variance",
+    "title": "Measuring sampling variation",
     "section": "Utility and implementation",
     "sources": [
       "L p. 1, sampling-error prerequisite"
@@ -721,14 +721,14 @@
       "calculate-an-amplified-training-budget"
     ],
     "boxes": [],
-    "words": 87,
+    "words": 122,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 36,
     "id": "separate-sampling-error-from-privacy-noise",
-    "title": "Compare sampling error and privacy noise",
+    "title": "Comparing two sources of error",
     "section": "Utility and implementation",
     "sources": [
       "L pp. 1, 4, explicit bounded-mean calculation"
@@ -741,14 +741,14 @@
       "understand-variance-and-independence"
     ],
     "boxes": [],
-    "words": 112,
+    "words": 106,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 37,
     "id": "add-logarithmic-privacy-losses",
-    "title": "Add successive privacy losses",
+    "title": "Adding privacy losses",
     "section": "Utility and implementation",
     "sources": [
       "L p. 7",
@@ -762,14 +762,14 @@
       "separate-sampling-error-from-privacy-noise"
     ],
     "boxes": [],
-    "words": 123,
+    "words": 110,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 38,
     "id": "understand-what-an-accountant-certifies",
-    "title": "Use a privacy accountant",
+    "title": "What an accountant can certify",
     "section": "Utility and implementation",
     "sources": [
       "L p. 7",
@@ -783,14 +783,14 @@
       "add-logarithmic-privacy-losses"
     ],
     "boxes": [],
-    "words": 143,
+    "words": 138,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 39,
     "id": "state-what-pretraining-is-protected",
-    "title": "State which records are protected",
+    "title": "Which records are protected?",
     "section": "Utility and implementation",
     "sources": [
       "L p. 7, pretraining and central privacy"
@@ -803,14 +803,14 @@
       "understand-what-an-accountant-certifies"
     ],
     "boxes": [],
-    "words": 140,
+    "words": 149,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 40,
     "id": "connect-the-proof-to-implementation",
-    "title": "Implement the analyzed mechanism",
+    "title": "Matching code to the proof",
     "section": "Utility and implementation",
     "sources": [
       "L p. 7, implementation and utility"
@@ -823,7 +823,7 @@
       "state-what-pretraining-is-protected"
     ],
     "boxes": [],
-    "words": 124,
+    "words": 138,
     "interactive": false,
     "figures": 0
   }

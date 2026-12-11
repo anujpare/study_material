@@ -1,0 +1,41 @@
+{
+  "baseline": "f429b2f0b414b687a184c6d8a3b1217d7d108bce",
+  "courses": [
+    {
+      "module": "mpc_rewrite",
+      "cards": 40,
+      "changed_bodies": 40,
+      "same_ids": true,
+      "order_changed": true
+    },
+    {
+      "module": "dp_rewrite",
+      "cards": 40,
+      "changed_bodies": 40,
+      "same_ids": true,
+      "order_changed": false
+    },
+    {
+      "module": "approx_dp_rewrite",
+      "cards": 40,
+      "changed_bodies": 40,
+      "same_ids": true,
+      "order_changed": false
+    },
+    {
+      "module": "anonymization",
+      "cards": 40,
+      "changed_bodies": 40,
+      "same_ids": true,
+      "order_changed": true
+    },
+    {
+      "module": "private_learning",
+      "cards": 40,
+      "changed_bodies": 40,
+      "same_ids": true,
+      "order_changed": false
+    }
+  ],
+  "changed_bodies": 200
+}

@@ -12,9 +12,9 @@ BOX_LABELS = {
     'thm-all-subsets': r'Theorem 1 · All \(2^n\) subsets and the \(4En\) bound · L pp. 9–10',
     'thm-linear': 'Theorem 2 · Linear-query reconstruction, with query-count and proof-scope clarification · L pp. 10–11',
 }
-SOURCE_INTRO = r'''<p>This chapter develops the data-anonymization lectures through two questions: can a released row be linked to a person, and can accurate aggregate answers reconstruct private rows? All four formal lecture boxes are retained. The relevant HW7 applications concern auxiliary-information matching, the meaning of blatant non-privacy, and noisy linear reconstruction.</p>
-<p>The original Dinur–Nissim paper is checked separately from the lecture's compressed sketch. The chapter gives a simultaneous binary-candidate proof, teaches the general SVD and pseudoinverse method from HW7, and derives an explicit Hadamard construction for efficient reconstruction. The latter uses exactly \(n\) subset queries for power-of-two sizes, and fewer than \(2n\) after padding. It is not presented as a proof of an arbitrary-size, exactly-\(n\)-query linear-program claim.</p>'''
-SOURCE_CONTEXT = r'''<p>Queries return fractions normalized by the original number of private records \(n\); an error bound \(E\) therefore corresponds to count error \(nE\). Errors may be correlated, biased or chosen adversarially within their bound. The original source PDFs are not republished. No membership-inference material is included.</p>'''
+SOURCE_INTRO = r'''<p>A released record can expose its owner through outside information; a collection of statistics can expose the records that generated it. This chapter develops both attacks from the lecture's hospital and aggregate-query settings. It includes all four formal lecture statements and the assigned anonymization material in HW7 Problems 1–3.</p>
+<p>The random-query argument distinguishes a binary existence proof from the original Dinur–Nissim fractional reconstruction algorithm. The matrix section supplies the prerequisites for the homework's SVD method and corrects its missing query normalization. An added Hadamard construction then provides a complete efficient reconstruction proof with legal subset queries.</p>'''
+SOURCE_CONTEXT = r'''<p>Throughout the reconstruction arguments, the curator divides selected counts by the original number of private records \(n\). Bounded errors may depend on one another and need not be random. The Hadamard teaching construction uses \(n\) queries at power-of-two sizes, or fewer than \(2n\) after padding. The source documents remain separate from this reader.</p>'''
 SOURCE_ISSUES = [
     r'\(k\)-anonymity is a property of a released table relative to specified quasi-identifiers. It does not imply an unconditional \(1/k\) identity probability, equal posterior weights, or uncertainty about sensitive attributes.',
     r'Vaccination does not logically exclude influenza. The background-knowledge example explicitly assumes independently established knowledge that the target does not have flu.',
@@ -28,7 +28,7 @@ SOURCE_ISSUES = [
     r'The lecture’s Theorem 2 states \(n\) queries, while the original Dinur–Nissim Theorem 3 algorithm uses \(n(\log n)^2\) random queries and a fractional linear program followed by rounding. The lecture’s informal \(n\)-query sketch does not supply that efficient proof.',
     r'A random sum with standard deviation proportional to \(\sqrt n\) is not beyond a fixed multiple of \(\sqrt n\) with probability tending to one. The needed anti-concentration statement bounds a shrinking window. The route states the binomial point-mass tool and applies a union bound to every far binary candidate simultaneously.',
     r'Binary candidate search can take exponential time. An LP permits real coordinates in \([0,1]\), so a union bound over binary candidates is not by itself a proof for every fractional feasible solution.',
-    r'HW7 Q3(a) defines the normalized matrix \(\mathbf A=\mathbf Q/n\). Consequently a hypothesized smallest singular value of order \(n^{-1/2}\) for \(\mathbf Q\) becomes order \(n^{-3/2}\) for \(\mathbf A\); the solution to Q3(d) omits this scaling. Its square-random-matrix high-probability premise also must not be reused as an unqualified fact.',
+    r'HW7 Q3(a) defines each row of \(\mathbf A\) as a predicate vector divided by \(n\). Writing \(\mathbf B\) for the raw binary selections therefore gives \(\mathbf A=\mathbf B/n\). A hypothesized smallest singular value of order \(n^{-1/2}\) for \(\mathbf B\) becomes order \(n^{-3/2}\) for \(\mathbf A\); the solution to Q3(d) omits this scaling. Its square-random-matrix high-probability premise also must not be reused as an unqualified fact.',
     r'The Hadamard repair uses legal subset queries, including the total. Converting a subset answer to a signed answer produces error at most \(3E\), not \(E\). General-size padding keeps normalization by the original \(n\).',
     r'Rounding at \(1/2\), including ties, makes each wrong bit contribute at least \(1/4\) to squared error. The bound is \(4\lVert\widehat{\boldsymbol s}-\boldsymbol s\rVert_2^2\), rather than a bound on the unsquared norm.',
     r'The deck illustrates HW7 Q1(a)’s noise idea using explicitly unnormalized singleton counts; the exercise writes Ans(S) without fixing that convention locally. The two possible output sets remain disjoint despite the large noise, and the normalization must be stated when listing their values.',
@@ -52,7 +52,7 @@ def groups_lab():
 
 def profile_lab():
     return r'''<div class="lab anon-lab" data-course-lab="profile">
-<label class="lab-controls">Known leading positions \(k\): <output data-value="known">2</output>
+<label class="lab-controls">Positions revealed \(k\): <output data-value="known">2</output>
 <input type="range" min="0" max="4" step="1" value="2" data-param="known" aria-label="Number of leading positions observed"></label>
 <table class="anon-table anon-profile"><thead><tr><th>Row</th><th>\(1\)</th><th>\(2\)</th><th>\(3\)</th><th>\(4\)</th></tr></thead><tbody>
 <tr data-row="0"><th>\(\boldsymbol r_1\)</th><td>\(1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(1\)</td></tr>
@@ -73,8 +73,8 @@ def ages_lab():
 
 def witness_lab():
     return r'''<div class="lab anon-lab" data-course-lab="witness">
-<div class="anon-controls"><label class="lab-controls">Upward errors \(u\): <output data-value="upward">2</output><input type="range" min="0" max="4" step="1" value="2" data-param="upward" aria-label="Zero bits guessed as one"></label>
-<label class="lab-controls">Downward errors \(d\): <output data-value="downward">2</output><input type="range" min="0" max="4" step="1" value="2" data-param="downward" aria-label="One bits guessed as zero"></label></div>
+<div class="anon-controls"><label class="lab-controls">Extra ones \(u\): <output data-value="upward">2</output><input type="range" min="0" max="4" step="1" value="2" data-param="upward" aria-label="Zero bits guessed as one"></label>
+<label class="lab-controls">Missing ones \(d\): <output data-value="downward">2</output><input type="range" min="0" max="4" step="1" value="2" data-param="downward" aria-label="One bits guessed as zero"></label></div>
 <p>Wrong bits: <output data-value="mistakes">4</output>. Largest subset-answer gap: <output data-value="gap">0.250</output>.</p>
 <div class="anon-gap-track" role="img" aria-label="Largest answer gap on a scale from zero to one half; the marker is the compatibility limit of one quarter"><div data-bar="gap" style="width:50%"></div><span class="anon-gap-limit"></span></div>
 <div class="anon-scale"><span>\(0\)</span><span>\(2E=1/4\)</span><span>\(1/2\)</span></div>
@@ -109,485 +109,458 @@ def card(ident, title, body, sources, concepts, justification, boxes=()):
                       requires=requires, boxes=list(boxes)))
     REASONING_AUDIT[ident] = [dict(claim=concepts[0], justification=justification)]
 
-section('From released rows to identified people')
+section('Released records')
 
-card('released-answer', 'First ask what the released answer reveals', r'''
-<p>A hospital stores one record per patient. The organization holding the original records is the <strong>curator</strong>; someone receiving statistics is an <strong>analyst</strong>. We trust the curator with the records. The question is what its published answers reveal to the analyst.</p>
-<p>Let \(n\) be the number of patients. Write \(s_i=1\) if patient \(i\) has a diagnosis and \(s_i=0\) otherwise. This zero-or-one value is a <strong>bit</strong>. Adding all \(n\) bits gives the diagnosed count:</p>
-\[c=\sum_{i=1}^{n}s_i.\]
-<p>Suppose the analyst knows that everyone except Alice contributes a total of \(r=6\). A released count \(c=7\) determines Alice's bit: \(c-r=1\). Hiding the computation cannot remove information contained in its answer.</p>
-<p><strong>HW7 Q1(b)</strong> asks whether secure computation can hide who has the lowest salary when that identity is the requested output. It cannot: even an ideal protocol reveals the agreed answer. This is the same limitation, although the salary question concerns a minimum, not a total.</p>
-<p>We therefore need to examine the released information itself, together with what the observer already knows.</p>
-''', ['L pp. 1–2; W7 Q1(b)'], ['An allowed answer can reveal a private record'], 'Separate the trusted-curator model from output inference; work the diagnosis subtraction and state the actual minimum-salary homework scenario without relabeling the teaching example.')
+card('released-answer', 'What the answer reveals', r'''
+<p>A hospital wants researchers to study its patients without exposing each diagnosis. The hospital is the <strong>curator</strong>, trusted to hold the original records; the researchers receiving its statistics are <strong>analysts</strong>. The difficulty is deciding what the hospital can safely tell them.</p>
+<p>Suppose the hospital publishes that seven patients have a particular diagnosis. The researcher knows that exactly six of the patients other than Alice have it. Subtracting those six from the published seven reveals that Alice has the diagnosis. If \(c\) is the published count and \(r\) is the known contribution from everyone except Alice, then Alice's contribution is</p>
+\[c-r=7-6=1.\]
+<p>The value \(1\) means that Alice is counted among the diagnosed patients. Nothing about the hidden computation needs to be exposed for this deduction to work.</p>
+<p>The salary question in HW7 Q1(b) has the same difficulty. Friends agree to compute who earns the least, so that person's identity is the intended answer. Even a perfectly secure calculation must reveal it. We therefore need to ask what each answer reveals together with facts the recipient already knows.</p>
+''', ['L pp. 1–2; W7 Q1(b)'], ['An intended answer can disclose an individual fact'], 'The hospital count and the known other-patient contribution determine Alice by subtraction. The actual homework minimum-salary identity is itself the specified output, so protecting the computation cannot remove it.')
 
-card('pseudonyms-and-linking', 'Removing a name does not remove every identifier', r'''
-<p>A released table contains age, postcode and diagnosis but no names. An observer knows Alice is included and knows her age and postcode. If only one row matches those accurate facts, its diagnosis is Alice's.</p>
-<p>This is a <strong>linking attack</strong>: additional information connects a person to a released record. The lecture's taxi and movie-rating examples use known locations, times or ratings.</p>
-<p>A <strong>pseudonym</strong> is a replacement label, such as a randomly assigned patient number. Reusing it connects that patient's records. The recorded attributes may still identify her.</p>
-<p>A <strong>hash function</strong> converts an input into a fixed-length output. It is deterministic: the same input always gives the same output. If a public hash labels a small set of possible identifiers, an attacker can hash each candidate and compare with the released label. A unique match reveals the identifier without reversing the calculation.</p>
-<p>The attacker can therefore recover an identifier or match the remaining attributes. A replacement label alone prevents neither route.</p>
-''', ['L pp. 2–4'], ['Pseudonyms leave auxiliary-information linking possible'], 'Develop the two distinct linking routes through the same released-record setting; define deterministic behavior at first use rather than assume the word explains the attack.')
+card('pseudonyms-and-linking', 'Linking a nameless record', r'''
+<p>The hospital might replace each name with a randomly assigned label, called a <strong>pseudonym</strong>. A researcher can connect records with the same label without knowing whose label it is. The remaining attributes may reveal the name.</p>
+<p>Suppose the researcher knows Alice's age and postcode and knows she appears in the table. If only one row has both values, its diagnosis must be hers. This is a <strong>linking attack</strong>: outside information connects a person to released records. The lecture's examples similarly use an observed taxi journey or public movie ratings to identify further records.</p>
+<p>Calculating labels from the identifiers can expose them another way. A <strong>hash function</strong> produces a fixed-length output, always returning the same result for the same input. If the identifier belongs to a short known list, the attacker can hash each candidate and compare it with the released label. A unique match within that list identifies the original. Randomly assigned labels prevent this guessing procedure, but do not prevent linking through age and postcode.</p>
+''', ['L pp. 2–4'], ['Outside knowledge can link a replacement label to its owner'], 'Follow the released patient record through a unique attribute match, then explain the distinct dictionary-hashing route by calculating and comparing candidate labels.')
 
 card('k-anonymity', 'Make identifying patterns repeat', r'''
-<p>Choose the <strong>quasi-identifiers</strong>: columns an observer may use to match a person, such as age and postcode. Rows equal on all these released columns form an <strong>anonymity group</strong>. Choose an integer \(k\ge1\) as the minimum group size.</p>
-''' + statement(r'Definition 1 · \(k\)-anonymity', r'''<p>A released table is \(k\)-anonymous if every row has at least \(k-1\) other rows matching it on all specified quasi-identifiers.</p>''') + r'''
-<p>Here age is the only quasi-identifier, with exact values \(21,23,41,43\). <strong>Generalization</strong> replaces an exact value by a range; <strong>suppression</strong> removes it.</p>
+<p>The linking attack succeeds because only one row fits Alice. The hospital can prevent that inference by making several rows share their released identifying information. These matching columns, such as age and postcode, are called <strong>quasi-identifiers</strong>.</p>
+''' + statement(r'Definition 1 · \(k\)-anonymity', r'''<p>For an integer \(k\ge1\), a table is \(k\)-anonymous when every row has at least \(k-1\) other rows with the same values on all specified quasi-identifiers.</p>''') + r'''
+<p>With age as the only quasi-identifier, replacing ages \(21,23,41,43\) by decades creates two pairs. Replacing exact values by ranges is <strong>generalization</strong>; hiding the values is <strong>suppression</strong>.</p>
 ''' + groups_lab() + r'''
-<p>With decades, each age group contains two rows, so \(k=2\). Exact ages give \(k=1\); hiding age gives \(k=4\). The smallest group determines the guarantee for every row. Matching rows need not be equally likely identities.</p>
-''', ['L Definition 1, pp. 4–5; W7 Q1(c)'], ['k-anonymity constrains group sizes for specified columns'], 'Count the matching rows under each release and distinguish those counts from probabilities of identity.', ['def-k-anonymity'])
+<p>Exact ages give \(k=1\), decades give \(k=2\), and hidden ages give \(k=4\). The smallest group determines the guarantee for every row, without saying those rows are equally likely to belong to Alice.</p>
+''', ['L pp. 4–5; W7 Q1(c)'], ['The released quasi-identifiers must match in groups of at least k'], 'Motivate the row-count condition through the preceding unique-match attack; the four ages show how generalization and suppression change its minimum group size without implying equal identity probabilities.', ['def-k-anonymity'])
 
-card('attribute-disclosure', 'A hidden row identity can still reveal the diagnosis', r'''
-<p>In the previous table, both patients in their forties have cancer. If Alice is known to belong to that group, her diagnosis is known even though the observer cannot tell which of the two rows is hers.</p>
-<p>This is a <strong>homogeneity attack</strong>. “Homogeneous” means that the sensitive values within the group are all the same. The \(k\)-anonymity requirement only constrains the identifying columns, so it allows this disclosure.</p>
-<p>Now examine the group with flu and a heart condition. Suppose the observer has independently established that Alice does not have flu. Only the heart-condition row remains possible. This is a <strong>background-knowledge attack</strong>: a fact outside the released table rules out one of its candidate rows.</p>
-<p>The exclusion needs evidence: vaccination alone does not rule out flu. Background information can also change plausibility without establishing certainty.</p>
-<p>Group size therefore does not describe what an observer can infer about sensitive attributes. Another released table can supply information too.</p>
-''', ['L attacks, p. 5'], ['Attribute disclosure does not require unique row identification'], 'Evaluate every remaining candidate diagnosis, then show how a separately justified exclusion changes that candidate set.')
+card('attribute-disclosure', 'Discovering a diagnosis without a name', r'''
+<p>Return to the two patients whose released ages are in their forties. Both rows say cancer. If the observer knows that Alice belongs to this pair, uncertainty about her exact row makes no difference: either choice gives the same diagnosis. This is called a <strong>homogeneity attack</strong>, because the sensitive value is identical throughout the matching group. The identifying columns repeat, as \(k\)-anonymity requires, but every possible row gives the same sensitive answer.</p>
+<p>Suppose instead that Alice belongs to the other pair, containing flu and a heart condition. Either diagnosis initially fits her released information. If the observer independently learns that Alice does not have flu, the heart condition becomes the only remaining possibility. This is a <strong>background-knowledge attack</strong>: information acquired elsewhere eliminates a row that the released columns alone could not eliminate.</p>
+<p>That exclusion needs reliable evidence. Knowing that Alice was vaccinated against flu would not establish that flu is impossible. The inference depends on the actual information available to the observer, including other tables the hospital may have released.</p>
+''', ['L p. 5'], ['Several possible identities may still imply one sensitive value'], 'Develop the diagnosis inference for a homogeneous pair, then vary only the outside knowledge in the heterogeneous pair; require genuine exclusion rather than the lecture vaccination shortcut.')
 
-card('release-intersection', 'Combine the possibilities from two releases', r'''
-<p>Alice appears in two tables about the same unchanged diagnosis. Each table puts her in a group of two matching rows. The first group contains flu and a heart condition; the second contains flu and a virus.</p>
-<p>A <strong>set</strong> collects possible values without counting repetitions. Let \(A\) and \(B\) be the possible diagnoses from the two tables:</p>
+card('release-intersection', 'Combine two releases', r'''
+<p>Suppose the hospital publishes two differently generalized tables containing Alice's same, unchanged diagnosis. Her known attributes place her in a pair in each table. The first pair contains flu and a heart condition; the second contains flu and a virus. Looking at either pair alone leaves a choice, but Alice's diagnosis must satisfy both pieces of information.</p>
+<p>We can record the possibilities as <strong>sets</strong>, collections in which each possible value appears once. Calling the first collection \(A\) and the second \(B\), we have</p>
 \[\begin{gathered}
 A=\{\text{flu},\text{heart}\},\\
 B=\{\text{flu},\text{virus}\}.
 \end{gathered}\]
-<p>Alice's diagnosis must occur in both sets. Their <strong>intersection</strong>, written \(A\cap B\), consists of values belonging to both:</p>
+<p>The values that occur in both collections form their <strong>intersection</strong>, written \(A\cap B\). Here only flu remains:</p>
 \[A\cap B=\{\text{flu}\}.\]
-<p>Thus two individually \(2\)-anonymous releases can jointly reveal her diagnosis. This is a <strong>composition attack</strong>. It does not require matching the exact row positions across the tables.</p>
-<p>The argument depends on Alice being present in both tables, correct identification of her two groups, and the diagnosis referring to the same fact. If her diagnosis changed between releases, intersecting the values would not be justified.</p>
-''', ['L composition attack, p. 5'], ['Two releases can eliminate each other’s uncertainty'], 'Define intersection and compute the single common diagnosis under explicitly shared-record assumptions.')
+<p>This <strong>composition attack</strong> combines two releases that each satisfy \(2\)-anonymity. It does not need to discover which row in one table corresponds to which row in the other. It does need Alice to be present in both tables, her matching groups to be correctly identified, and both tables to describe the same diagnosis. If her diagnosis changed, the two lists would no longer constrain one common fact.</p>
+''', ['L p. 5'], ['The same private fact must satisfy the constraints from both releases'], 'Use one unchanged diagnosis to justify intersecting the two explicitly displayed candidate sets; explain both the resulting singleton and the assumptions that make the intersection legitimate.')
 
-card('algorithm-aware-release', 'An algorithm can expose exact ages', r'''
-<p>An observer may know how the anonymization algorithm chose its ranges. A <strong>downcoding attack</strong> uses that knowledge to infer more precise original values.</p>
-<p>Consider this specific rule for a two-person group: publish the smallest closed age interval containing both exact ages. “Closed” means its endpoints are included. If the ages are \(a\le b\), the released interval is \([a,b]\), and both rows receive that same interval.</p>
-<p>If the release is \([21,23]\), the two exact ages must be \(21\) and \(23\). Why? The smallest covering interval starts at the youngest age and ends at the oldest age. With only two people, these are exactly their two ages. If the observer also knows one person's age is \(21\), the other's must be \(23\).</p>
-<p>Both released rows match on age, satisfying \(2\)-anonymity for that column. The algorithm nevertheless exposes exact endpoint information.</p>
-<p>This conclusion is specific to the stated minimal-interval rule. An algorithm that always rounds ages to fixed decades can output \([20,29]\) even when neither endpoint is an actual age. We must analyze the algorithm's real rule before making the deduction.</p>
-''', ['L downcoding, pp. 5–6; T specified two-person example'], ['An algorithm’s range-selection rule can reveal original values'], 'Use minimality to identify the minimum and maximum of a two-person group and contrast with a fixed-range rule to delimit the claim.')
+card('algorithm-aware-release', 'Why range endpoints matter', r'''
+<p>The observer can also learn from why an anonymization algorithm chose a particular range. Suppose the hospital groups exactly two patients and replaces both ages by the <em>smallest</em> interval containing them. For ages \(a\le b\), this is \([a,b]\), meaning all ages from \(a\) through \(b\), including the endpoints.</p>
+<p>If both released rows display \([21,23]\), the youngest original age must be \(21\). Otherwise the algorithm could have raised the lower endpoint and used a smaller interval. The same reasoning forces the oldest age to be \(23\). Because the group contains only two people, these are their two exact ages; knowing that one person is \(21\) reveals that the other is \(23\).</p>
+<p>The rows still match on their released ages, as \(2\)-anonymity requires. The extra deduction comes from the algorithm's promise to choose the smallest possible range. Using that promise to recover more precise original values is an example of a <strong>downcoding attack</strong>.</p>
+<p>With fixed decades, the interval \([20,29]\) could describe patients aged \(21\) and \(23\), without either endpoint occurring in the data. The exact-age deduction therefore depends on the promise to select the smallest range.</p>
+''', ['L pp. 5–6; T'], ['A minimal interval exposes endpoints that fixed ranges need not expose'], 'Prove each endpoint using the contradiction with a smaller covering interval, then use the two-person group size to identify both exact ages; delimit the conclusion by changing the algorithm to fixed decades.')
 
-section('Matching partial profiles')
+section('Matching profiles')
 
-card('partial-profiles', 'A few known attributes can identify a long profile', r"""
-<p>A <strong>vector</strong> is an ordered list of values; a <strong>coordinate</strong> is one position in it. A binary profile \(\boldsymbol r=(r_1,\ldots,r_m)\) records \(m\) zero-or-one attributes. HW7 Q2 uses transaction profiles, whose entries may be more general values. The matching rule is the same.</p>
-<p>A candidate survives only if it matches the target at every known position. Here the target is \(\boldsymbol r_1\). Following HW7, let \(k\) count revealed positions; its meaning here differs from group size in \(k\)-anonymity.</p>
-""" + profile_lab() + r"""
-<p>Two known positions leave rows \(1\) and \(2\). Position \(3\) distinguishes them. The control reveals a fixed prefix; the homework instead chooses distinct positions uniformly at random, so every permitted choice is equally likely.</p>
-<p>We first calculate how often a wrong row survives, then distinguish finding a similar row from recovering the exact target.</p>
-""", ['W7 Q2; T fixed-prefix interactive example'], ['A profile is filtered by agreement at all observed coordinates'], 'Use the visible binary profile to teach matching, then explicitly transition to the homework general-valued profiles, random coordinate selection and original sample-count symbol k.')
+card('partial-profiles', 'Match the known transactions', r'''
+<p>HW7 Q2 releases transaction histories with names removed. To identify a customer, the attacker compares known transactions with each released row. A row remains possible only if every observed position agrees.</p>
+<p>Writing a history as \(\boldsymbol r=(r_1,\ldots,r_m)\) keeps its \(m\) positions in order. Such an ordered list is a <strong>vector</strong>, and an individual position is a <strong>coordinate</strong>. The example below uses zero-or-one entries. Its target is \(\boldsymbol r_1\), and \(k\) counts known positions rather than an anonymity-group size.</p>
+''' + profile_lab() + r'''
+<p>The first two entries leave rows \(1\) and \(2\) possible; the third entry separates them. Here the control reveals positions from left to right. The homework instead selects \(k\) distinct positions uniformly at random, so all sets of that size have equal chances. We will calculate how likely those observations are to eliminate a competing row.</p>
+''', ['W7 Q2; T'], ['A released profile remains possible exactly when all observed entries agree'], 'Introduce vector positions through the transaction comparison, show the competing rows in the prefix lab, and explicitly distinguish the lab selection from the uniform distinct-position sampling analyzed next.')
 
-card('sampling-without-replacement', 'Count false matches when positions cannot repeat', r'''
-<p>In <strong>HW7 Q2(a)</strong>, suppose the target and a competing row agree on \(a\) of their \(m\) positions. Reveal \(k\) distinct uniformly selected positions, where \(1\le k\le m\). The false row survives only if all selected positions agree.</p>
-<p>The first choice agrees with probability \(a/m\). <strong>Conditional probability</strong> means probability after restricting to an already specified outcome. Given that this first choice agreed, only \(a-1\) agreements remain among \(m-1\) positions. The next agreement probability is therefore \((a-1)/(m-1)\).</p>
-<p>To agree at every choice, we multiply these successive conditional probabilities:</p>
+card('sampling-without-replacement', 'A competing profile survives', r'''
+<p>The competing row agrees in \(a\) of \(m\) positions. A uniformly chosen position agrees with probability \(a/m\), because \(a\) of the \(m\) equally likely choices work. After an agreement, only \(a-1\) agreeing positions remain among \(m-1\). This next probability, \((a-1)/(m-1)\), is <strong>conditional</strong> on the first observation agreeing.</p>
+<p>For \(1\le k\le m\) distinct observations, each agreement keeps a fraction of the sequences still possible. Surviving every choice therefore requires multiplying these successive fractions:</p>
 \[\Pr[\text{all agree}]
 =\prod_{j=0}^{k-1}\frac{a-j}{m-j}.\]
-<p>The product sign means multiply one factor for each \(j=0,\ldots,k-1\). If \(k>a\), survival is impossible. Otherwise each factor is at most \(a/m\), since \(m(a-j)\le a(m-j)\) follows from \(a\le m\). Hence</p>
+<p>Here \(\Pr\) denotes probability, and \(\prod\) multiplies the factors indexed by \(j\). Equivalently, the chance is \(\binom ak/\binom mk\), counting agreeing sets of \(k\) positions among all possible sets. It is zero if \(k>a\).</p>
+<p>Otherwise each factor satisfies \((a-j)/(m-j)\le a/m\): cross-multiplication reduces to \(aj\le mj\), which holds because \(a\le m\). Therefore</p>
 \[\Pr[\text{all agree}]\le(a/m)^k.\]
-<p>In the homework, a fraction \(\alpha\) of positions differ, so \(a/m=1-\alpha\) and the bound is \((1-\alpha)^k\). For \(m=5,a=3,k=2\), the exact value is \((3/5)(2/4)=0.3\), below \((3/5)^2=0.36\).</p>
-''', ['L linking attacks, pp. 2–5; W7 Q2(a)'], ['Sampling distinct positions requires conditional multiplication'], 'Teach successive conditional probabilities for distinct draws, derive the product bound and connect it to the exact homework sampling symbol.')
+<p>HW7 Q2(a) uses disagreement fraction \(\alpha\), so \(a/m=1-\alpha\). For \(m=5,a=3,k=2\), the exact chance \((3/5)(2/4)=0.3\) is below the bound \((3/5)^2=0.36\).</p>
+''', ['W7 Q2(a)'], ['Distinct observations progressively remove agreeing positions'], 'Derive the exact without-replacement product and equivalent set-count ratio, justify the upper bound by cross-multiplication, and substitute the homework disagreement fraction with a strict finite example.')
 
-card('linking-probability', 'Find a sufficiently similar row before asking for exact identity', r'''
-<p><strong>HW7 Q2(b)</strong> asks for a row agreeing with the target on at least a fraction \(1-\alpha\) of positions, where \(0<\alpha<1\). Exact identification is not required. Call a row <strong>far</strong> if it differs on more than \(\alpha m\) positions.</p>
-<p>A far row agrees on fewer than \((1-\alpha)m\) positions. The preceding calculation bounds its survival probability by \((1-\alpha)^k\). The <strong>union bound</strong> adds event probabilities to bound the chance that any event happens; overlapping outcomes only make that sum larger. Among \(n\) rows,</p>
-\[\begin{gathered}
-\Pr[\text{some far row survives}]\\
-\le n(1-\alpha)^k.
-\end{gathered}\]
-<p>To make this less than \(\alpha\), divide by \(n\) and take natural logarithms. The natural logarithm \(\ln x\) is the exponent on \(e\approx2.718\) that gives \(x>0\). It increases with \(x\), and \(\ln(x^k)=k\ln x\). Thus</p>
+card('linking-probability', 'Finding a sufficiently similar row', r'''
+<p>HW7 Q2(b) asks for a row agreeing with the target on at least a fraction \(1-\alpha\), where \(0<\alpha<1\). To obtain this, we need to eliminate rows differing on more than \(\alpha m\) positions. Call these rows <strong>far</strong>. Each survives with probability at most \((1-\alpha)^k\), by the preceding calculation.</p>
+<p>Among \(n\) released rows, the chance that any far row survives is at most</p>
+\[\begin{gathered}\Pr[\text{some far row survives}]\\
+\le n(1-\alpha)^k.\end{gathered}\]
+<p>This uses the <strong>union bound</strong>: adding the individual failure probabilities may count overlapping failures twice, but can never miss one. To make the bound smaller than \(\alpha\), we need \((1-\alpha)^k<\alpha/n\).</p>
+<p>We can solve this using the natural logarithm \(\ln x\), the exponent on \(e\approx2.718\) giving \(x>0\). It increases with \(x\) and satisfies \(\ln(x^k)=k\ln x\), so</p>
 \[\begin{gathered}
 k\ln(1-\alpha)<\ln(\alpha/n),\\
 k>\frac{\ln(\alpha/n)}{\ln(1-\alpha)}.
 \end{gathered}\]
-<p>The inequality reverses when dividing by \(\ln(1-\alpha)<0\). Choose an integer \(k\le m\) above this threshold. Return any matching row: one exists because the target matches. Except with probability \(\alpha\), every matching row is sufficiently similar, even if several remain.</p>
-''', ['L linking attacks, pp. 2–5; W7 Q2(b)'], ['Approximate profile recovery does not require unique identification'], 'Define far candidates, union-bound only their survival, solve the logarithmic threshold and prove why choosing any matching row achieves the actual approximate-recovery homework goal.')
+<p>Dividing reverses the inequality because \(\ln(1-\alpha)<0\). If an integer \(k\le m\) satisfies this threshold, return any matching row. The target ensures that a match exists. Except with probability \(\alpha\), every match is close enough, so uniqueness is unnecessary for this question.</p>
+''', ['W7 Q2(b)'], ['Eliminating all far candidates guarantees approximate recovery'], 'Use the exact homework approximate target, union-bound the far rows, explain the logarithmic transformation and negative division, and show why any surviving row works without uniqueness.')
 
-card('sparse-profile-linking', 'Separate unusual targets from failed random sampling', r'''
-<p><strong>HW7 Q2(c)</strong> calls a database <strong>\((\alpha,\beta)\)-sparse</strong> if at most a fraction \(\beta\) of its rows have another row agreeing on at least a fraction \(1-\alpha\) of positions. Here \(0\le\beta\le1\), and \(\alpha\) is the preceding similarity tolerance. “Sparse” concerns nearby alternatives, not the number of ones within a row.</p>
-<p>Choose the target uniformly from the dataset. With probability at least \(1-\beta\), it has no sufficiently similar alternative. Choose \(k\) observed positions as before. Except with probability \(\alpha\), no far row survives.</p>
-<p>When both conditions hold, the target is the only matching row: any surviving alternative would have to be similar, but none exists. The preceding algorithm therefore recovers the target exactly.</p>
-\[\begin{gathered}
-\Pr[\text{exact recovery}]\\
-\ge1-\beta-\alpha.
-\end{gathered}\]
-<p>We subtracted bounds on the two failures, using the union bound. They need not be independent. The separation condition upgrades the approximate-recovery guarantee to exact recovery.</p>
-''', ['L linking attacks, pp. 2–5; W7 Q2(c)'], ['A sparse profile table upgrades approximate recovery to exact recovery'], 'State the actual Q2(c) sparse-database condition, reuse the Q2(b) matching algorithm and combine approximate-match failure with exceptional-target failure without assuming independence.')
+card('sparse-profile-linking', 'From similarity to exact identity', r'''
+<p>The preceding procedure can return a close alternative. For exact identification, HW7 Q2(c) assumes that at most a fraction \(\beta\) of rows have another row agreeing on at least a fraction \(1-\alpha\) of positions. This is an <strong>\((\alpha,\beta)\)-sparse</strong> database, with \(0\le\beta\le1\). Sparsity here concerns close alternatives, not nonzero entries.</p>
+<p>A uniformly chosen target has a close alternative with probability at most \(\beta\). Otherwise every competing row is far, so eliminating all far rows identifies the target exactly. The preceding calculation guarantees this elimination except with probability \(\alpha\).</p>
+<p>Exact recovery can therefore fail because the target has a close competitor or because the observations let a far competitor survive. The union bound adds these failure probabilities, without requiring independence:</p>
+\[\begin{gathered}\Pr[\text{exact recovery}]\\
+\ge1-\beta-\alpha.\end{gathered}\]
+<p>Whenever neither failure occurs, any matching row returned by the procedure is the target itself.</p>
+''', ['W7 Q2(c)'], ['Separation between rows upgrades approximate matching to exact identity'], 'Describe both possible failures in the same matching procedure, justify the exceptional-target probability using uniform selection, and combine it with far-row failure without assuming independence.')
 
-section('Aggregate answers become constraints')
+section('Aggregate constraints')
 
-card('aggregate-constraints', 'An average and a median restrict the original records', r'''
-<p>Suppose the curator releases only statistics about three ages, ordered as \(A\le B\le C\). Their mean is \(44\), and their median is \(30\). The <strong>mean</strong> adds the values and divides by their number; the <strong>median</strong> is the middle value after sorting.</p>
-<p>Translate each release into an equation:</p>
+card('aggregate-constraints', 'Statistics constrain hidden ages', r'''
+<p>The hospital might avoid releasing rows and publish only group statistics. Yet several answers can still restrict which records are possible. In the lecture's example, three hidden ages have mean \(44\) and median \(30\).</p>
+<p>We order the hidden ages as \(A\le B\le C\). The mean adds all three and divides by three; the median selects the middle age in that order. The published statistics therefore require</p>
 \[\frac{A+B+C}{3}=44,\qquad B=30.\]
-<p>Multiplying the first equation by \(3\) gives a total of \(132\). Subtracting the known middle age gives \(A+C=102\), so \(C=102-A\).</p>
+<p>The first equation fixes the total at \(132\). Removing the known middle age leaves \(A+C=102\), so choosing \(A\) forces \(C=102-A\). The control varies that remaining choice.</p>
 ''' + ages_lab() + r'''
-<p>If ages are nonnegative integers, the ordering requires \(0\le A\le30\). Every such \(A\) gives a valid \(C\ge72\), leaving \(31\) possible sorted triples. These two statistics restrict the records but do not identify one exact triple. Additional overlapping statistics can impose further constraints.</p>
-''', ['L census example, pp. 6–7; T three-age calculation'], ['Aggregate releases translate into simultaneous constraints'], 'Define mean and median, derive the total and residual sum, and count the 31 integer triples rather than implying complete recovery.')
+<p>For integer ages between \(0\) and \(125\), the youngest can range from \(0\) through \(30\). Each choice gives a valid oldest age from \(72\) to \(102\), leaving \(31\) possible triples. The middle age is already known exactly; more overlapping statistics can narrow the remaining choices.</p>
+''', ['L pp. 6–7; T'], ['Each aggregate answer imposes an equation on the underlying records'], 'Translate mean and median into equations, derive the forced oldest age, and enumerate all 31 admissible youngest ages under the stated age domain; distinguish restriction from unique recovery.')
 
-card('differencing', 'Subtract overlapping totals to isolate one person', r'''
-<p>Let \(S\) be a set of patients and let \(i\) be one patient in that set. Write \(S\setminus\{i\}\) for the same set with patient \(i\) removed. An exact diagnosis count for \(S\), followed by an exact count for this smaller set, reveals \(s_i\).</p>
-\[\begin{gathered}
-\sum_{j\in S}s_j\\
+card('differencing', 'Isolate one person by subtraction', r'''
+<p>Overlaps can be especially revealing when two groups differ by one person. Suppose \(S\) is a set of patients and \(i\) is one of them. Write \(s_j=1\) when patient \(j\) has the diagnosis and \(s_j=0\) otherwise. This zero-or-one value is their private <strong>bit</strong>.</p>
+<p>The diagnosed count in \(S\) adds its members' bits. The notation \(\sum_{j\in S}\) means to add one term for every index \(j\) belonging to \(S\). Separating patient \(i\)'s contribution gives</p>
+\[\begin{gathered}\sum_{j\in S}s_j\\
 =s_i+\sum_{j\in S\setminus\{i\}}s_j.\end{gathered}\]
-<p>The notation \(j\in S\) means “indices belonging to \(S\)”. Subtract the smaller-set sum from both sides. Every other bit cancels; only \(s_i\) remains.</p>
-<p>For example, counts \(17\) and \(16\) reveal \(s_i=1\). This <strong>differencing attack</strong> works even if each answer describes a large group. Suppressing direct one-person queries does not prevent the analyst from constructing a one-person difference.</p>
-<p>If the two released counts have errors \(e_1\) and \(e_2\), their difference is \(s_i+e_1-e_2\). Thus the amount and structure of error matter. We now specify the query model and an explicit error bound before analyzing more powerful attacks.</p>
-''', ['L aggregate attacks and query model, pp. 6–9'], ['Overlapping totals can expose a single private bit'], 'Write the two index sets explicitly and cancel the common terms, retaining both errors in the noisy version.')
+<p>Here \(S\setminus\{i\}\) is the same group with patient \(i\) removed. If the hospital publishes both counts, subtracting the smaller group's count cancels everyone else's contribution. Counts of \(17\) and \(16\), for example, reveal \(s_i=1\). This <strong>differencing attack</strong> exposes one person even though neither question directly asks about a single person.</p>
+<p>If errors \(e_1\) and \(e_2\) are added to the counts, subtraction instead gives \(s_i+e_1-e_2\). Whether the bit remains recognizable depends on those errors. We will specify their permitted size before studying recovery from many answers.</p>
+''', ['L pp. 6–9; T'], ['The difference of two overlapping counts contains the unmatched contribution'], 'Introduce diagnosis bits through the count, explain the sum and set-difference notation at the subtraction step, and carry both signed errors into the noisy result.')
 
-card('query-model', 'Represent a counting query as a selection vector', r'''
-<p>We now study aggregate queries rather than released rows. In the lecture, record \(i\) contains public information \(z_i\) and one private bit \(s_i\). The public identifiers are distinct and known to the analyst.</p>
-<p>A <strong>predicate</strong> \(\phi\) is a yes-or-no test: \(\phi(z_i)=1\) selects person \(i\), and \(\phi(z_i)=0\) excludes them. The lecture's normalized query is</p>
-\[f_\phi(D)=\frac1n\sum_{i=1}^{n}\phi(z_i)s_i.\]
-<p>Each selected bit contributes once; each excluded bit is multiplied by zero. Write \(v_i=\phi(z_i)\), collecting the selections into \(\boldsymbol v\) and the private bits into \(\boldsymbol s\). The <strong>dot product</strong> multiplies corresponding entries and adds them. We can therefore write the same query more briefly as</p>
+card('query-model', 'Questions select private bits', r'''
+<p>To analyze these attacks, the lecture represents patient \(i\)'s record by public attributes \(\boldsymbol z_i\) and a private bit \(s_i\). The \(n\) public records are distinct and known to the attacker. A question chooses patients by applying a <strong>predicate</strong> \(\phi\), a test returning \(1\) for a selected patient and \(0\) for an excluded one.</p>
+<p>Multiplying by this test removes excluded patients from the sum. For database \(D\), the lecture's answer is</p>
+\[f_\phi(D)=\frac1n\sum_{i=1}^{n}\phi(\boldsymbol z_i)s_i.\]
+<p>The answer is <strong>normalized</strong>: division by \(n\) expresses the count as a fraction of the entire database. It does not divide by the number selected. If \(n=4\), selecting two patients with bits \(1\) and \(0\) therefore gives \(1/4\), not \(1/2\).</p>
+<p>Because the public records are already fixed, we can store the test results as \(v_i=\phi(\boldsymbol z_i)\). Collecting them into \(\boldsymbol v\), and the secrets into \(\boldsymbol s\), lets us write the same question as</p>
 \[f_{\boldsymbol v}(\boldsymbol s)
 =\frac{\boldsymbol v\cdot\boldsymbol s}{n}.\]
-<p>For \(\boldsymbol s=(1,0,1,1)\) and \(\boldsymbol v=(1,1,0,0)\), the numerator is \(1+0+0+0=1\), giving \(1/4\). The denominator is all \(n=4\) records, not the two selected records.</p>
-<p>The upcoming attacks assume arbitrary predicates on the known identifiers. They can therefore select any subset of people. A restricted query interface may not permit these attacks.</p>
-''', ['L normalized counting query, pp. 8–9; W7 Q3(a)'], ['A query is a normalized dot product with a public selection vector'], 'Begin with the lecture public/private record model and exact predicate notation, then derive the selection-vector shorthand and explain normalization on the same numeric example.')
+<p>The <strong>dot product</strong> \(\boldsymbol v\cdot\boldsymbol s\) means multiplying matching entries and adding, exactly as in the previous sum. The attacks assume that any predicate on the known records is permitted, so every subset is available. That access is an assumption about the interface.</p>
+''', ['L pp. 8–9; W7 Q3(a)'], ['Predicates produce zero-or-one coefficients in a normalized count'], 'Start with the exact source predicate query, interpret its coefficients and denominator on a concrete two-patient selection, then introduce vector shorthand without changing the model.')
 
-card('bounded-error', 'State exactly how inaccurate each answer may be', r'''
-<p>Write \(y_{\boldsymbol v}\) for the lecture's noisy reply \(\operatorname{Ans}(\phi)\). Then \(y_{\boldsymbol v}=f_{\boldsymbol v}(\boldsymbol s)+e_{\boldsymbol v}\), where \(e_{\boldsymbol v}\) is its signed error. We assume \(|e_{\boldsymbol v}|\le E\) for a fixed \(E\ge0\). Absolute value measures distance from zero: the reply lies within \(E\) of the true normalized answer.</p>
-<p>Multiplying an answer by \(n\) turns it into a count. Its error can then be as large as \(nE\). These are different units.</p>
-<p>Consider selecting one person. If their bit is \(0\), the possible replies lie in \([-E,E]\). If it is \(1\), they lie in \([1/n-E,1/n+E]\). The intervals do not overlap when</p>
+card('bounded-error', 'Uncertainty in an inaccurate reply', r'''
+<p>The curator may perturb a true answer before releasing it. For selection \(\boldsymbol v\), write the reply as \(y_{\boldsymbol v}=f_{\boldsymbol v}(\boldsymbol s)+e_{\boldsymbol v}\); this is the lecture's \(\operatorname{Ans}(\phi)\). We assume \(|e_{\boldsymbol v}|\le E\), where \(E\ge0\). Absolute value measures distance from zero, so the reply can fall up to \(E\) above or below the true answer.</p>
+<p>Consider a query selecting just one patient. A private bit of \(0\) permits replies in \([-E,E]\), whereas a bit of \(1\) permits replies in \([1/n-E,1/n+E]\). These intervals are separate if the highest possible reply for zero is below the lowest possible reply for one:</p>
 \[\begin{gathered}
 E<1/n-E,\\
 2E<1/n,\\ E<1/(2n).
 \end{gathered}\]
-<p>At such small error, even one query identifies the bit by checking which interval contains the reply.</p>
-<p>Later attacks allow larger errors. Only their magnitude is bounded: errors may consistently lean one way, depend on one another, or be fixed instead of random. We will not assume averaging makes them cancel.</p>
-''', ['L error model, p. 9; W7 Q3(a)'], ['A bounded normalized error has a definite count scale'], 'Convert units and solve the interval-separation inequality while keeping the noise assumptions explicit.')
+<p>At that error level, the attacker can identify the bit by seeing which interval contains the reply. Adding a sufficiently small perturbation therefore leaves exact recovery possible.</p>
+<p>Our later attacks tolerate larger errors, while assuming nothing about how they are produced. The errors can be fixed, favor one direction, or depend on one another. Only their magnitudes are bounded. Because answers are fractions, multiplying a reply by \(n\) gives count error at most \(nE\); that conversion will matter when we analyze reconstruction.</p>
+''', ['L p. 9; W7 Q3(a)'], ['Small bounded error leaves the two singleton-answer intervals disjoint'], 'Compare the interval endpoints, perform the inequality rearrangement, and distinguish normalized from count errors while preserving fully arbitrary error dependence.')
 
-card('blatant-nonprivacy', 'Define what it means to recover almost the whole database', r'''
-<p>An attacker outputs guessed bits \(\widetilde{\boldsymbol s}\). Count the positions where the guess differs from the true vector \(\boldsymbol s\). This count is their <strong>Hamming distance</strong>.</p>
-''' + statement('Definition 2 · Blatant non-privacy', r'''<p>A curator is blatantly non-private if an attacker can, for every database, reconstruct all but \(o(n)\) private bits with probability \(1-o(1)\).</p>''') + r'''
-<p>The notation \(b_n=o(n)\) means \(b_n/n\to0\) as the database size \(n\) grows. The arrow means this ratio approaches zero. For example, \(\sqrt n\) errors are allowed because \(\sqrt n/n=1/\sqrt n\to0\). A fixed \(1\%\) error rate is not \(o(n)\), because its ratio stays \(0.01\).</p>
-<p>Likewise, a failure probability is \(o(1)\) when it approaches zero. There are two separate requirements: the fraction of wrong bits shrinks, and the chance of failing that recovery guarantee shrinks. “For every database” prevents an attacker from claiming success merely because it always guesses a particularly common dataset.</p>
-<p>This is a severe privacy failure. Its absence is a weak promise: a mechanism might expose one person's bit exactly while making full reconstruction impossible.</p>
-''', ['L Definition 2, p. 9; W7 Q1'], ['Blatant non-privacy requires two vanishing error quantities'], 'Define the distance and both little-o limits, compare square-root and fixed-percentage errors, and retain the every-database quantifier.', ['def-blatant'])
+card('blatant-nonprivacy', 'Recovering almost everyone', r'''
+<p>An attacker may recover most bits without finding every one. To describe this failure precisely, we compare the true vector \(\boldsymbol s\) with its guessed vector \(\widetilde{\boldsymbol s}\). Both are <strong>binary vectors</strong>, containing only bits. Their <strong>Hamming distance</strong> counts positions where those bits disagree. The lecture calls a mechanism blatantly non-private when this count becomes negligible compared with the database size.</p>
+''' + statement('Definition 2 · Blatant non-privacy', r'''<p>For every database of size \(n\), an attacker can produce a binary guess with only \(o(n)\) wrong positions, with probability \(1-o(1)\).</p>''') + r'''
+<p>The expression \(b_n=o(n)\) means \(b_n/n\to0\): the wrong fraction approaches zero as \(n\) grows. For example, \(b_n=\sqrt n\) qualifies because its fraction is \(1/\sqrt n\). A fixed \(1\%\) error rate does not qualify, since its fraction stays \(0.01\).</p>
+<p>The second requirement concerns the probability that the reconstruction succeeds. Its failure probability must also approach zero; any randomness belongs to the curator or attacker. An algorithm that merely succeeds on a few favored databases does not meet the definition, because the guarantee must hold for every database.</p>
 
-card('all-subset-attack', 'Search for a database compatible with every answer', r'''
-<p>Each of the \(n\) positions is either selected or omitted, so there are \(2^n\) subsets. Imagine asking all of them and storing their replies \(y_{\boldsymbol v}\).</p>
-<section class="statement"><h2>Theorem 1 · All-subsets reconstruction</h2><p>If every normalized reply has error at most \(E\), an attacker with all \(2^n\) subset replies can find a binary guess with at most \(4En\) wrong bits.</p></section>
-<p>Write \(\widetilde{\boldsymbol s}\) for a guessed private vector, as in the lecture. The attacker tests each binary guess. It is <strong>feasible</strong>, meaning compatible with the replies, if</p>
-\[\left|f_{\boldsymbol v}(\widetilde{\boldsymbol s})-y_{\boldsymbol v}\right|\le E.\]
-<p>This must hold for every selection \(\boldsymbol v\). The true vector satisfies it by the error assumption, so the search can return the first feasible guess.</p>
-<p>Why must the guess be close? A subset containing its extra ones separates the guessed and true answers. A subset of missing ones does the same for the opposite mistakes. Both subsets were queried. We next use them to prove the \(4En\) bound.</p>
-<p>This attack uses exponentially many queries and candidate tests; later constructions reduce those costs.</p>
-''', ['L Theorem 1 and attack, pp. 9–10'], ['An exhaustive consistency search always has a feasible candidate'], 'Keep the lecture guessed-vector notation through feasibility, existence and the separating-subset explanation; motivate both directions of the subsequent error proof.', ['thm-all-subsets'])
+''', ['L p. 9; W7 Q1'], ['Near-total reconstruction requires both shrinking mistake fraction and shrinking failure probability'], 'Explain the two limits separately through the actual recovery task, supply contrasting error-rate examples, and retain every-database and randomness quantifiers.', ['def-blatant'])
 
-card('four-en-proof', 'Budget for both answers before counting the wrong bits', r'''
-<p>Both a feasible guess's predicted answer and the true answer are within \(E\) of the same reply \(y_{\boldsymbol v}\). The <strong>triangle inequality</strong> says their distance is at most the sum of those two distances. Hence</p>
+card('all-subset-attack', 'Find a compatible database', r'''
+<p>Imagine that the attacker asks about every subset. Each of the \(n\) people can be included or excluded, giving \(2^n\) questions. A guessed database can then be checked against every reply: would each predicted answer lie within the curator's allowed error?</p>
+''' + statement('Theorem 1 · All-subsets reconstruction', r'''<p>After obtaining all \(2^n\) subset answers with normalized error at most \(E\), an attacker can output a binary vector differing from the truth in at most \(4En\) positions.</p>''') + r'''
+<p>The attacker tries binary guesses \(\widetilde{\boldsymbol s}\) until one satisfies</p>
+\[\left|f_{\boldsymbol v}(\widetilde{\boldsymbol s})
+-y_{\boldsymbol v}\right|\le E\]
+<p>for every selection \(\boldsymbol v\). A guess meeting all these constraints is called <strong>feasible</strong>. The true database is feasible by the error assumption, so this finite search always finds an answer.</p>
+<p>The interesting part is why a different feasible answer cannot be far away. Extra ones in the guess increase the count on the subset containing those mistakes; missing ones decrease another subset's count. Since both subsets were among the questions, neither discrepancy can be arbitrarily large. We will use this observation to calculate the bound, without assuming the attacker knows where its mistakes are.</p>
+''', ['L pp. 9–10'], ['A feasible binary guess exists and is constrained by every subset'], 'Motivate consistency checking from the answers, establish existence via the true vector, and identify the two sorts of discrepancies whose separating queries prove the theorem.', ['thm-all-subsets'])
+
+card('four-en-proof', 'Separate both kinds of mistake', r'''
+<p>A feasible guess and the true database each predict an answer within \(E\) of the same reply. Their predictions can therefore be separated by at most \(2E\). This is the <strong>triangle inequality</strong>: going through the common reply gives an upper bound on the direct distance.</p>
 \[\begin{gathered}
-\left|f_{\boldsymbol v}(\widetilde{\boldsymbol s})-f_{\boldsymbol v}(\boldsymbol s)\right|\\
+\left|f_{\boldsymbol v}(\widetilde{\boldsymbol s})
+-f_{\boldsymbol v}(\boldsymbol s)\right|\\
 \le E+E=2E.
 \end{gathered}\]
-<p>The lecture separates mistakes according to the true bit. Let \(S_0\) contain positions where the truth is \(0\) but the guess is \(1\), and let \(u\) be their number. Querying exactly \(S_0\) gives true answer \(0\) and guessed answer \(u/n\). Thus \(u/n\le2E\), or \(u\le2En\).</p>
-<p>Let \(S_1\) contain positions where the truth is \(1\) but the guess is \(0\), and let \(d\) be their number. That query gives true answer \(d/n\) and guessed answer \(0\), so \(d\le2En\).</p>
-<p>Every wrong bit belongs to exactly one of these sets. Adding their sizes gives</p>
-\[\begin{gathered}
-u+d\le2En+2En\\
-=4En.
-\end{gathered}\]
-<p>The attacker need not know these sets: all subsets were queried. The sets are used in the proof to show that any feasible guess must be close. If \(E\to0\), its wrong fraction is at most \(4E\to0\), giving the required \(o(n)\) mistakes.</p>
-''', ['L Theorem 1 proof, p. 10'], ['Separate upward and downward mistakes yield the four-En bound'], 'Use the lecture S0/S1 and guessed-vector notation consistently; derive the two error counts separately and distinguish the proof witness from information available to the attacker.')
+<p>Following the lecture, call the positions with true bit \(0\) and guessed bit \(1\) the set \(S_0\). If there are \(u\) of them, selecting exactly this set gives true answer \(0\) and guessed answer \(u/n\). The distance bound forces \(u/n\le2E\), so \(u\le2En\).</p>
+<p>The remaining mistakes form \(S_1\): their true bits are \(1\), but the guess says \(0\). If their number is \(d\), the query for \(S_1\) gives answers \(d/n\) and \(0\), forcing \(d\le2En\). Every mistaken position falls into one of these two sets, so</p>
+\[\begin{gathered}u+d\le2En+2En\\=4En.\end{gathered}\]
+<p>These sets help us analyze the returned guess; the attacker did not need to find them in advance because it asked every subset. If the permitted error \(E\) approaches zero with \(n\), the wrong fraction is at most \(4E\), which also approaches zero. Recovery is then guaranteed for every permitted sequence of replies.</p>
+''', ['L p. 10'], ['Two separating subsets bound both directions of error'], 'Explain the shared-reply triangle inequality, derive the upward and downward counts using the source S0/S1 sets, and add their disjoint contributions to get the 4En bound.')
 
-card('reconstruction-budget', 'See when a wrong candidate can share the same replies', r'''
-<p>Take \(n=8\) and \(E=1/8\). The candidate makes \(u\) upward mistakes and \(d\) downward mistakes. A subset can collect all upward mistakes, all downward mistakes, or a mixture whose signed contributions cancel. The largest possible normalized answer gap is therefore \(\max(u,d)/8\).</p>
-<p>A common reply can be within \(E\) of both answers exactly when their gap is at most \(2E=1/4\). Necessity follows from the triangle inequality. Sufficiency follows by taking the midpoint of the two answers for every query.</p>
+card('reconstruction-budget', 'When wrong guesses remain possible', r'''
+<p>For \(n=8\) and \(E=1/8\), a guess has \(u\) extra ones and \(d\) missing ones. Selecting these types separately gives answer gaps \(u/8\) and \(d/8\). Mixing them causes cancellation, so the largest gap is \(\max(u,d)/8\), using the larger of \(u,d\).</p>
+<p>A reply can lie within \(E\) of both answers exactly when their gap is at most \(2E=1/4\). The triangle inequality proved necessity; for sufficiency, use their midpoint, which lies within half the gap of each answer. This supplies a common <strong>transcript</strong>, meaning the list of replies to all queries.</p>
 ''' + witness_lab() + r'''
-<p>Both \(u\) and \(d\) can be \(2\), giving four mistakes while remaining compatible. This shows why we must bound both directions separately.</p>
-<p>At the lecture's \(E=1/401\), the theorem guarantees at least \(397/401\approx99.0025\%\) correct bits. A fixed percentage does not meet the vanishing-fraction definition.</p>
-''', ['L Theorem 1, p. 10; T exact eight-bit feasibility calculation'], ['A common bounded-error transcript exists exactly at the two-error distance bound'], 'Compute the maximum signed subset discrepancy and prove midpoint sufficiency as well as triangle-inequality necessity.')
+<p>Two mistakes of each type allow common replies despite four wrong bits. We therefore needed to bound both directions.</p>
+<p>At the lecture's \(E=1/401\), the wrong fraction is at most \(4/401\), leaving \(397/401\approx99.0025\%\) correct. Although substantial, a fixed recovery percentage does not meet the definition requiring the wrong fraction to vanish.</p>
+''', ['L p. 10; T'], ['The midpoint supplies a common reply precisely within the two-error distance limit'], 'Calculate the largest subset discrepancy from the two error directions, prove midpoint sufficiency, and interpret the theorem percentage without confusing a constant fraction with a vanishing one.')
 
-section('Why fewer queries can suffice')
+section('Random queries')
 
-card('linear-query-theorem', 'Separate the number of questions from the recovery algorithm', r'''
-<p>The all-subsets attack uses exponentially many queries: doubling \(n\) squares \(2^n\). The next result says that far fewer questions can already expose almost all bits.</p>
-''' + statement('Theorem 2 · Lecture statement', r'''<p>If an attacker can ask \(n\) counting queries and every normalized answer has error \(E=o(1/\sqrt n)\), the curator is blatantly non-private.</p>''') + r'''
-<p>The error condition means \(E\sqrt n\to0\). It is stronger than merely \(E\to0\): for example, \(E=1/n\) satisfies it, whereas \(E=1/\sqrt n\) does not.</p>
-<p>We first prove that \(n\) random queries suffice for binary candidate search. This limits the questions but may still require trying \(2^n\) candidates.</p>
-<p>The original Dinur–Nissim paper gives an efficient method using \(n(\log n)^2\) random queries and guesses with coordinates between zero and one. Our binary-candidate proof does not establish that algorithm. Later we derive an efficient explicit construction with \(n\) queries for power-of-two sizes, and fewer than \(2n\) for other sizes.</p>
-<p>Few queries need not mean little computation.</p>
-''', ['L Theorem 2, pp. 10–11; DN Theorem 3 and query phase'], ['The square-root error threshold supports reconstruction with few queries'], 'Translate the little-o condition and distinguish lecture query count, binary search complexity, original-paper algorithm and the later explicit construction.', ['thm-linear'])
+card('linear-query-theorem', 'Reconstruct with fewer questions', r'''
+<p>Asking about every subset eventually becomes impractical: adding one person doubles the \(2^n\) questions. The lecture's second theorem shows that reconstruction does not depend on obtaining all of them. A much shorter list can suffice when the answers are accurate enough.</p>
+''' + statement('Theorem 2 · Linear-query reconstruction', r'''<p>If an attacker can ask \(n\) counting queries and each normalized answer has error at most \(E=o(1/\sqrt n)\), the curator is blatantly non-private.</p>''') + r'''
+<p>The condition means \(E\sqrt n\to0\). For example, \(E=1/n\) satisfies it, whereas \(E=1/\sqrt n\) leaves the product equal to one. The error must shrink faster than the scale \(1/\sqrt n\).</p>
+<p>We will show why \(n\) independently chosen random subsets eliminate all distant binary guesses with high probability. Finding a surviving guess may still require trying \(2^n\) possibilities, so reducing the questions does not yet make reconstruction fast. After proving why these questions suffice, we will address the computation.</p>
+''', ['L pp. 10–11'], ['Few random queries can suffice even when candidate search remains expensive'], 'Explain the error scale through two examples, then distinguish the number of questions from the number of candidate guesses that must be examined.', ['thm-linear'])
 
-card('random-query-counting', 'Express one random query as a sum of independent bits', r'''
-<p>Fix a wrong candidate \(\widetilde{\boldsymbol s}\), and let \(h\) be its number of disagreements with the truth. Form a random query by selecting each person independently with probability \(1/2\). Independence means that the selection probability at one position remains \(1/2\) after the other selections are known.</p>
-<p>The unnormalized difference between the guessed and true answers is</p>
+card('random-query-counting', 'Test many disagreements together', r'''
+<p>Suppose a fixed guess differs from the truth in \(h\) positions. To test it, the attacker selects each patient with probability \(1/2\), independently of the other selections. Independence here means that knowing everyone else's selection does not change a patient's chance of being selected.</p>
+<p>With selection bits \(v_i\), the difference between the guessed and true counts is</p>
 \[X=\sum_{i=1}^{n}v_i(\widetilde s_i-s_i).\]
-<p>Matching positions contribute zero. Each upward mistake contributes \(v_i\); each downward mistake contributes \(-v_i=(1-v_i)-1\). If there are \(d\) downward mistakes, this rewrites \(X\) as</p>
+<p>Positions where the two databases agree contribute zero. An extra guessed one contributes \(v_i\); a missing one contributes \(-v_i\). We can rewrite the latter as \((1-v_i)-1\). Since \(1-v_i\) is again equally likely to be zero or one, the count difference becomes</p>
 \[X=U_1+\cdots+U_h-d,\]
-<p>where each \(U_j\) is an independent bit equally likely to be \(0\) or \(1\). Replacing a fair bit by \(1\) minus itself preserves those properties.</p>
-<p>The sum before subtracting \(d\) has a <strong>binomial distribution</strong>. To get value \(r\), exactly \(r\) of the \(h\) bits must equal \(1\). There are \(\binom hr\) such patterns among \(2^h\) equally likely patterns; the notation \(\binom hr\) counts ways to select \(r\) positions from \(h\). Thus its probability is \(\binom hr/2^h\).</p>
-''', ['L random-query sketch, pp. 10–11; T explicit shifted-binomial reduction'], ['A random query difference is a shifted binomial sum'], 'Rewrite each negative Bernoulli contribution as a complemented fair bit minus one and count the equally likely binary patterns.')
+<p>where the \(U_j\) are independent, equally likely zero-or-one values, and \(d\) counts the missing ones. Thus every disagreement supplies one random bit, followed by a fixed subtraction.</p>
+<p>The sum has a <strong>binomial distribution</strong>: obtaining \(r\) ones has probability \(\binom hr/2^h\). The numerator counts the choices of their positions among all \(2^h\) equally likely patterns. These probabilities tell us how often the two counts remain too close to distinguish.</p>
+''', ['L pp. 10–11; T'], ['A fixed candidate difference is a shifted sum of independent fair bits'], 'Start with testing a wrong database, isolate disagreements in the query sum, complement each negative contribution, and count the resulting sum probabilities without an unexplained probability primer.')
 
-card('random-query-separation', 'Bound the chance that one query misses a large disagreement', r'''
-<p>We use this supplied counting bound: for some fixed constant \(K\ge1\), no single value of a sum of \(h\ge1\) independent fair bits has probability greater than \(K/\sqrt h\). It is a standard bound on the largest binomial coefficient; we use it as a stated result.</p>
-<p>Subtracting \(d\) moves the possible values but leaves their probabilities unchanged. Therefore the same point-probability bound applies to \(X\).</p>
-<p>If the candidate and truth fit the same reply within error \(E\), the earlier triangle argument requires</p>
+card('random-query-separation', 'When one question misses the mistakes', r'''
+<p>A query can fail to separate the two databases if its random count difference \(X\) lands near zero. We need to bound the probability of that short interval. A supplied binomial bound provides a fixed constant \(K\ge1\) such that a sum of \(h\ge1\) independent bits, each equally likely zero or one, has probability at most \(K/\sqrt h\) of equaling any particular number.</p>
+<p>Subtracting the fixed value \(d\) only moves the possible sums; it does not change their probabilities. The same bound therefore applies to each possible value of \(X\). To fit a common reply within error \(E\), the normalized answer difference must be at most \(2E\), requiring</p>
 \[|X|\le2En.\]
-<p>There are at most \(4En+1\) integers in the interval \([-2En,2En]\). Add their probabilities to get</p>
+<p>The interval from \(-2En\) to \(2En\) contains at most \(4En+1\) integers. Adding the bound for each of those possible outcomes gives</p>
 \[\begin{gathered}\Pr[\text{candidate can pass}]\\
 \le\frac{K(4En+1)}{\sqrt h}.\end{gathered}\]
-<p>This is an <strong>anti-concentration</strong> bound: it limits the probability of landing inside a short interval.</p>
-<p>If \(h\) grows proportionally to \(n\), this bound tends to zero under \(E\sqrt n\to0\). Next we rule out every far candidate simultaneously.</p>
-''', ['L Theorem 2 sketch; T supplied binomial maximum-mass bound and interval count'], ['A small interval cannot contain much of the random query difference'], 'State the non-elementary counting tool, count integer outcomes in the compatibility interval and sum their individual probability bounds.')
+<p>This is called <strong>anti-concentration</strong> because it limits how much probability can fit inside a short interval. A guess with many wrong bits is unlikely to survive this test. To prove recovery, however, we must also control the possibility that some other wrong guess survives all our questions.</p>
+''', ['L pp. 10–11; T'], ['The compatibility interval contains few possible count differences'], 'State the binomial mass bound as supplied, explain why the shift preserves it, count the interval integers, and sum their probabilities before motivating simultaneous rejection.')
 
-card('all-candidates-at-once', 'Reject all far candidates together', r'''
-<p>We need to rule out all inaccurate guesses together. Choose a tolerated wrong fraction</p>
-\[\rho_n=K(4E\sqrt n+1/\sqrt n).\]
-<p>It approaches zero because \(E\sqrt n\to0\). Call a candidate far if its number of mistakes satisfies \(h\ge\rho_n n\). This choice of fraction makes the preceding one-query bound simplify to</p>
+card('all-candidates-at-once', 'Reject every distant guess', r'''
+<p>For reconstruction, the tolerated mistake fraction must itself tend to zero. A convenient choice is</p>
+\[\rho_n=K(4E\sqrt n+1/\sqrt n),\]
+<p>which approaches zero under \(E\sqrt n\to0\). We will call a guess far when its mistake count satisfies \(h\ge\rho_n n\). Substituting this lower bound into the one-query failure bound gives</p>
 \[\begin{gathered}
 \frac{K(4En+1)}{\sqrt h}\\
 \le\frac{K(4En+1)}{\sqrt{\rho_n n}}
 =\sqrt{\rho_n}.
 \end{gathered}\]
-<p>Choose \(n\) queries independently. For a fixed far candidate to fit all replies, each answer difference must lie in its permitted interval. Its probability is therefore at most \((\sqrt{\rho_n})^n\).</p>
-<p>There are at most \(2^n\) binary candidates. The union bound adds their probabilities:</p>
+<p>The equality follows because the numerator is \(\rho_n\sqrt n\). This is why the particular expression for \(\rho_n\) is useful.</p>
+<p>Independent queries give independent count differences for a fixed far guess. Passing all \(n\) requires every difference to lie in the allowed interval, with probability at most \((\sqrt{\rho_n})^n\). The union bound over at most \(2^n\) binary guesses gives</p>
 \[\begin{gathered}
-\Pr[\text{some far guess passes}]\\
-\le 2^n(\sqrt{\rho_n})^n=(2\sqrt{\rho_n})^n.
+\Pr[\text{some far guess survives}]\\
+\le2^n(\sqrt{\rho_n})^n=(2\sqrt{\rho_n})^n.
 \end{gathered}\]
-<p>Eventually \(\rho_n<1/16\), making this at most \(2^{-n}\), which tends to zero. The true vector always fits. Searching for any feasible binary vector therefore returns fewer than \(\rho_n n=o(n)\) mistakes with probability tending to one. The query choices need independence; the errors do not.</p>
-''', ['L Theorem 2; T complete simultaneous binary-candidate argument'], ['The union bound removes all far binary candidates with high probability'], 'Motivate the shrinking tolerated error fraction, explain why its chosen expression simplifies the single-candidate bound, and then apply independence and the finite union bound in separate steps.')
+<p>Eventually \(\rho_n<1/16\), so the bound is at most \(2^{-n}\to0\). Since the truth always fits, a feasible guess exists; with probability approaching one, every such guess has fewer than \(\rho_n n=o(n)\) mistakes. No independence of the reply errors was assumed.</p>
+''', ['L pp. 10–11; T'], ['Independent tests and a finite union bound exclude every far binary guess'], 'Choose and interpret a vanishing error fraction, explain the algebraic cancellation in the single-candidate bound, then use query independence followed by a union over all candidates to establish both required limits.')
 
-section('Solve the noisy equations')
+card('original-linear-program', 'Search among real-valued guesses', r'''
+<p>The preceding proof leaves a computational obstacle: checking up to \(2^n\) binary guesses. Dinur and Nissim approach it by allowing a guessed coordinate \(x_i\) to take any real value between \(0\) and \(1\). A noisy reply still restricts what these guesses may predict:</p>
+\[\begin{gathered}
+f_{\boldsymbol v}(\boldsymbol x)\le y_{\boldsymbol v}+E,\\
+f_{\boldsymbol v}(\boldsymbol x)\ge y_{\boldsymbol v}-E.
+\end{gathered}\]
+<p>These bounds are <strong>linear inequalities</strong>: unknowns occur in weighted sums, without multiplication between unknowns. Together with \(0\le x_i\le1\), they can be handled by <strong>linear programming</strong>, which finds real values satisfying linear inequalities while minimizing a weighted sum. We can use a constant objective because any feasible solution suffices.</p>
+<p>The true database is feasible. The original paper proves recovery by rounding with \(n(\log n)^2\) random queries. Here \(\log\) is a fixed-base logarithm, and the guarantee covers fractional feasible solutions. We use that theorem as a supplied result; the earlier union bound covered only binary guesses.</p>
+<p>The homework's alternative chooses values whose predictions have the smallest total squared mismatch. We now develop that calculation.</p>
+''', ['DN Theorem 3; L pp. 10–11'], ['Fractional feasible guesses form a linear-programming problem'], 'Motivate real variables by binary-search cost, derive both consistency inequalities, explain what linear programming solves, and locate precisely the additional theorem needed for fractional solutions.')
 
-card('linear-system', 'Put the noisy query answers into a matrix equation', r'''
-<p>HW7 Q3 asks how to recover private values by solving noisy equations. Make \(m\) subset queries about \(n\) private bits \(\boldsymbol s=(s_1,\ldots,s_n)\). A <strong>matrix</strong> is a rectangular table: let \(\mathbf B\) have \(m\) rows and \(n\) columns, with \(B_{ji}=1\) when query \(j\) selects record \(i\), and \(0\) otherwise.</p>
-<p>The queries return fractions, so their coefficients are \(A_{ji}=B_{ji}/n\). If \(e_j\) is the error in answer \(j\), that answer is</p>
+section('Matrix reconstruction')
+
+card('linear-system', 'Fit all the noisy answers', r'''
+<p>To fit \(m\) replies about \(n\) private values, we store their selections in a rectangular table, or <strong>matrix</strong>. Its rows represent queries and its columns represent records. In this matrix \(\mathbf B\), entry \(B_{ji}\) is \(1\) if query \(j\) selects record \(i\), and \(0\) otherwise.</p>
+<p>The released answers divide counts by \(n\), so their coefficients form \(\mathbf A=\mathbf B/n\). With error \(e_j\), reply \(j\) satisfies</p>
 \[y_j=\sum_{i=1}^{n}A_{ji}s_i+e_j.\]
-<p>For example, with \(n=3\), the row \((1/3,0,1/3)\) and bits \((1,1,0)\) give \(y_j=1/3+e_j\). Collect the answers and errors into vectors. Matrix–vector multiplication performs one row dot product per answer, so all equations become</p>
+<p>For example, the row \((1/3,0,1/3)\) and secrets \((1,1,0)\) give \(y_j=1/3+e_j\). <strong>Matrix–vector multiplication</strong> performs this dot product for every row. Collecting all replies and errors into vectors therefore gives</p>
 \[\boldsymbol y=\mathbf A\boldsymbol s+\boldsymbol e.\]
-<p>To measure an error vector’s total size, its <strong>Euclidean length</strong> adds squared entries and takes a square root:</p>
-\[\|\boldsymbol v\|_2=\sqrt{\sum_i v_i^2}.\]
-<p>A candidate \(\boldsymbol x\) predicts \(\mathbf A\boldsymbol x\). <strong>Least squares</strong> chooses it to minimize \(\|\mathbf A\boldsymbol x-\boldsymbol y\|_2^2\), the sum of squared mismatches. Squaring preserves the order of nonnegative lengths, so either objective gives the same choice.</p>
-''', ['W7 Q3(a)', 'T · matrix notation and numerical row example'], ['matrix rows and columns', 'normalized query matrix', 'matrix-vector multiplication', 'Euclidean length', 'least squares'], 'Each query is its selected-bit sum divided by n plus its error. Row dot products collect those equations into A s+e; the Euclidean square adds coordinate errors without signed cancellation. Least squares minimizes that nonnegative squared residual.')
+<p>The <strong>least-squares</strong> alternative allows any real \(x_i\), dropping the earlier \([0,1]\) restriction. We will round later; for now, the predictions \(\mathbf A\boldsymbol x\) should minimize squared mismatch. For any vector \(\boldsymbol u\), its <strong>Euclidean length</strong> is</p>
+\[\|\boldsymbol u\|_2=\sqrt{\sum_j u_j^2},\]
+<p>The objective is \(\|\mathbf A\boldsymbol x-\boldsymbol y\|_2^2\). Squaring prevents signed cancellation and preserves the order of nonnegative lengths, so minimizing either gives the same answer.</p>
+''', ['W7 Q3(a); T'], ['Noisy queries form a matrix equation whose residual can be minimized'], 'Build the coefficient table from queries and explain one row calculation. Explicitly drop the preceding fractional box constraints for unconstrained least squares, then define Euclidean length to express the squared prediction-error objective.')
 
-card('multiply-matrices', 'Matrix products describe consecutive computations', r'''
-<p>We will combine several linear calculations. If \(\mathbf C\) acts first and \(\mathbf B\) acts second, the combined matrix is \(\mathbf B\mathbf C\), because \(\mathbf B(\mathbf C\boldsymbol x)=(\mathbf B\mathbf C)\boldsymbol x\). The rightmost matrix acts first.</p>
-<p>To calculate entry \((i,j)\) of a product, take the dot product of row \(i\) of the first matrix with column \(j\) of the second:</p>
-\[(\mathbf B\mathbf C)_{ij}=\sum_k B_{ik}C_{kj}.\]
-<p>The row and column must have the same number of entries. For example, an \(m\)-by-\(k\) matrix times a \(k\)-by-\(n\) matrix produces an \(m\)-by-\(n\) matrix.</p>
-<p>The <strong>transpose</strong>, written \(\mathbf B^\top\), exchanges rows and columns. For example,</p>
-\[\begin{gathered}\mathbf B=\begin{pmatrix}1&2\\0&1\end{pmatrix},\\
-\mathbf B^\top=\begin{pmatrix}1&0\\2&1\end{pmatrix}.\end{gathered}\]
-<p>Thus \((\mathbf B^\top\mathbf B)_{12}=1\cdot2+0\cdot1=2\): it compares the first and second columns of \(\mathbf B\). In general, \((\mathbf B^\top\mathbf B)_{ij}\) is the dot product of columns \(i,j\).</p>
-<p>The <strong>identity matrix</strong> \(\mathbf I_n\) has diagonal \(1\)'s and zeros elsewhere. It leaves vectors unchanged: \(\mathbf I_n\boldsymbol x=\boldsymbol x\), since each output selects its matching input. An inverse reverses a matrix computation; their product is the identity.</p>
-''', ['W7 Q3(b,c) · required matrix operations', 'T · row-column examples'], ['matrix multiplication', 'composition order', 'transpose', 'identity', 'inverse'], 'Expanding B(Cx) collects coefficients sum_k B_ik C_kj, which is the row-column product rule. A transposed row is an original column, so B^T B contains column dot products. Identity rows select one matching coordinate each.')
+card('multiply-matrices', 'Combine and reverse matrix operations', r'''
+<p>To combine two matrix operations, suppose \(\mathbf C\) acts before \(\mathbf M\). Input \(x_j\) contributes \(C_{\ell j}x_j\) at intermediate position \(\ell\), and hence \(M_{i\ell}C_{\ell j}x_j\) at output \(i\). Adding over \(\ell\) gives the combined coefficient</p>
+\[(\mathbf M\mathbf C)_{ij}
+=\sum_\ell M_{i\ell}C_{\ell j}.\]
+<p>This is the row–column multiplication rule: multiply matching entries from row \(i\) of \(\mathbf M\) and column \(j\) of \(\mathbf C\), then add. It gives \(\mathbf M(\mathbf C\boldsymbol x)=(\mathbf M\mathbf C)\boldsymbol x\), with the rightmost operation acting first. An \(m\)-by-\(k\) table times a \(k\)-by-\(n\) table consequently gives an \(m\)-by-\(n\) table.</p>
+<p>We will also need to compare a matrix's columns with each other. Its <strong>transpose</strong>, \(\mathbf M^\top\), makes each original column a row:</p>
+\[\begin{gathered}\mathbf M=\begin{pmatrix}1&2\\0&1\end{pmatrix},\\
+\mathbf M^\top=\begin{pmatrix}1&0\\2&1\end{pmatrix}.\end{gathered}\]
+<p>Thus entry \((1,2)\) of \(\mathbf M^\top\mathbf M\) is the columns' dot product \(1\cdot2+0\cdot1=2\). In general, this product contains all column dot products.</p>
+<p>A reversed computation should return its input. The <strong>identity matrix</strong> \(\mathbf I_n\) does this: diagonal ones and zeros elsewhere give \(\mathbf I_n\boldsymbol x=\boldsymbol x\). An <strong>inverse</strong>, when it exists, reverses a matrix operation, so their product is the identity.</p>
+''', ['W7 Q3(b,c); T'], ['Matrix products record consecutive operations and their reversals'], 'Derive the product coefficient through intermediate coordinates, motivate transpose through column comparisons, calculate one product entry, and explain why identity detects a reversed computation.')
 
-card('orthogonal-transformations', 'An orthogonal matrix preserves Euclidean length', r'''
-<p>Two vectors are <strong>perpendicular</strong> when their dot product is zero. A unit vector has Euclidean length \(1\). An <strong>orthogonal</strong> square matrix \(\mathbf O\) has perpendicular unit columns and rows; equivalently,</p>
-\[\mathbf O^\top\mathbf O
-=\mathbf O\mathbf O^\top=\mathbf I.\]
-<p>In \(\mathbf O^\top\mathbf O\), column dot products give \(1\) for the same column and \(0\) for different columns. The other product gives row dot products. The identity equations show that transposing reverses the transformation.</p>
-<p>To check length preservation, expand each squared output coordinate, keeping every pair of terms:</p>
+card('orthogonal-transformations', 'Preserve the amount of error', r'''
+<p>When we rearrange the noisy equations, it will help to use operations that preserve vector length. Two vectors are called <strong>perpendicular</strong> when their dot product is zero. An <strong>orthogonal</strong> square matrix \(\mathbf O\) has perpendicular columns and rows, all of length one. Its column dot products give</p>
+\[\mathbf O^\top\mathbf O=\mathbf I.\]
+<p>Row dot products give \(\mathbf O\mathbf O^\top=\mathbf I\), so transposing reverses the transformation.</p>
+<p>Squaring each output coordinate and adding shows why length is preserved. As with \((a+b)^2\), each squared sum includes every pair of terms:</p>
 \[\begin{gathered}
 \|\mathbf O\boldsymbol x\|_2^2\\
 =\sum_i\left(\sum_j O_{ij}x_j\right)^2\\
-=\sum_{j,k} x_jx_k
+=\sum_{j,k}x_jx_k
 \left(\sum_i O_{ij}O_{ik}\right).
 \end{gathered}\]
-<p>The inner sum is a column dot product. It is zero when \(j\ne k\) and one when \(j=k\). Only equal-index terms remain:</p>
+<p>The inner sum compares columns \(j\) and \(k\). Different columns give zero, eliminating every cross term; a column compared with itself gives one. What remains is</p>
 \[\|\mathbf O\boldsymbol x\|_2^2
 =\sum_j x_j^2=\|\boldsymbol x\|_2^2.\]
-<p>Taking square roots gives equal lengths. We can analyze errors in these new coordinates without changing their length.</p>
-''', ['W7 Q3(b,c) · orthogonal matrices', 'T · expanded length calculation'], ['perpendicular vectors', 'unit vectors', 'orthogonal matrix', 'transpose inverse', 'length preservation'], 'The product O^T O records dot products of columns. Expanding the squared length produces all coordinate pairs; different-column dot products are zero and same-column dot products are one, leaving exactly sum_j x_j².')
+<p>Taking square roots gives equal lengths, allowing us to analyze error in the transformed coordinates.</p>
+''', ['W7 Q3(b,c); T'], ['Orthogonal coordinate changes preserve the squared error'], 'Connect perpendicular unit columns to the identity product, explicitly expand coordinate squares into all pairs, and explain cancellation of cross terms before taking square roots.')
 
-card('singular-values', 'Singular values tell us how a matrix stretches different directions', r'''
-<p>Orthogonal transformations preserve length, but the query matrix need not. The supplied <strong>singular value decomposition</strong>, or SVD, theorem separates a general real \(m\)-by-\(n\) matrix, with \(m\ge n\), into three simpler computations:</p>
+card('singular-values', 'Separate mixing from stretching', r'''
+<p>Reversing the query matrix \(\mathbf A\) can enlarge errors. The supplied <strong>singular value decomposition</strong> theorem, or SVD, explains how: every real \(m\)-by-\(n\) matrix with \(m\ge n\) can be written</p>
 \[\mathbf A=\mathbf P\boldsymbol\Sigma\mathbf Q^\top.\]
-<p>Here \(\mathbf Q\) is an orthogonal \(n\)-by-\(n\) matrix and \(\mathbf P\) an orthogonal \(m\)-by-\(m\) matrix. The \(m\)-by-\(n\) matrix \(\boldsymbol\Sigma\) has nonnegative numbers \(\sigma_1,\ldots,\sigma_n\) on its diagonal and zero elsewhere. These are the <strong>singular values</strong>.</p>
-<p>Reading right to left, \(\mathbf Q^\top\) changes the input coordinates without changing length. Next, \(\boldsymbol\Sigma\) multiplies coordinate \(j\) by \(\sigma_j\), appending zeros if \(m&gt;n\). Finally, \(\mathbf P\) changes the output coordinates, again preserving length. For example, scales \(3\) and \(1/2\) turn coordinates \((2,4)\) into \((6,2)\) before the final coordinate change.</p>
-<p>Assume <strong>full column rank</strong>: \(\mathbf A\boldsymbol x=\boldsymbol0\) implies \(\boldsymbol x=\boldsymbol0\). No input direction disappears, so every \(\sigma_j&gt;0\). Order them \(\sigma_1\ge\cdots\ge\sigma_n\); write \(\sigma_{\min}=\sigma_n\). Reversing a small scale divides by a small number and can amplify noise. We next calculate this effect.</p>
-''', ['W7 Q3(b,c) · supplied SVD theorem'], ['singular value decomposition', 'matrix dimensions', 'directional scale', 'full column rank', 'smallest singular value'], 'The supplied SVD expresses A as orthogonal coordinate changes surrounding diagonal scaling. Orthogonal factors preserve lengths, so a zero scale loses an input direction and the smallest positive scale controls the largest reciprocal magnification. This card applies the existence theorem without claiming to prove it.')
+<p>The rightmost factor acts first. Here \(\mathbf Q\) is an orthogonal \(n\)-by-\(n\) matrix, so \(\mathbf Q^\top\) changes the input coordinates without changing length. The \(m\)-by-\(n\) matrix \(\boldsymbol\Sigma\) then multiplies coordinate \(j\) by a nonnegative number \(\sigma_j\), with zeros off its diagonal. These numbers are the <strong>singular values</strong>. Finally, the orthogonal \(m\)-by-\(m\) matrix \(\mathbf P\) changes output coordinates, again preserving length.</p>
+<p>Scales \(3\) and \(1/2\), for example, change \((2,4)\) to \((6,2)\) between the orthogonal transformations. When \(m>n\), this step also appends zeros. Only the scales change length, so they control how inversion magnifies noise.</p>
+<p>We assume <strong>full column rank</strong>: \(\mathbf A\boldsymbol x=\boldsymbol0\) is possible only for \(\boldsymbol x=\boldsymbol0\). Thus no input direction disappears, which requires all \(n\) scales to be positive. Ordering them as \(\sigma_1\ge\cdots\ge\sigma_n>0\), we write \(\sigma_{\min}=\sigma_n\). Dividing by a small scale can magnify noise.</p>
+''', ['W7 Q3(b,c)'], ['The singular values are the only length-changing part of the query matrix'], 'Read the source P Sigma Q-transpose decomposition in operation order, specify every dimension, explain diagonal scaling through a numerical example, and connect full column rank to reversible positive scales.')
 
-card('pseudoinverse-least-squares', 'Reverse the nonzero scales to obtain the least-squares estimate', r'''
-<p>To undo the query calculation, reverse its coordinate changes and divide by its positive scales. Form the \(n\)-by-\(m\) matrix \(\boldsymbol\Sigma^\dagger\): replace each diagonal \(\sigma_j>0\) by \(1/\sigma_j\), leaving the other entries zero. The <strong>pseudoinverse</strong> is</p>
-\[\mathbf A^\dagger=\mathbf Q\boldsymbol\Sigma^\dagger\mathbf P^\top.\]
-<p>It discards the extra output coordinates when \(m>n\). On outputs generated by \(\mathbf A\), it exactly reverses the calculation, because \(\boldsymbol\Sigma^\dagger\boldsymbol\Sigma=\mathbf I_n\):</p>
+card('pseudoinverse-least-squares', 'Undo the scales for a best fit', r'''
+<p>In SVD coordinates, reversing a scale \(\sigma_j>0\) means multiplying by \(1/\sigma_j\). Put these reciprocals on the diagonal of an \(n\)-by-\(m\) matrix \(\boldsymbol\Sigma^\dagger\), with zero elsewhere. Reversing the surrounding coordinate changes gives the <strong>pseudoinverse</strong></p>
+\[\mathbf A^\dagger
+=\mathbf Q\boldsymbol\Sigma^\dagger\mathbf P^\top.\]
+<p>For exact answers, these factors cancel:</p>
 \[\begin{gathered}
 \mathbf A^\dagger\mathbf A
 =\mathbf Q\boldsymbol\Sigma^\dagger
-\underbrace{\mathbf P^\top\mathbf P}_{\mathbf I_m}
+(\mathbf P^\top\mathbf P)
 \boldsymbol\Sigma\mathbf Q^\top\\
 =\mathbf Q\mathbf I_n\mathbf Q^\top=\mathbf I_n.
 \end{gathered}\]
-<p>For noisy answers, why does \(\widehat{\boldsymbol s}=\mathbf A^\dagger\boldsymbol y\) minimize the squared mismatch? Set \(\boldsymbol z=\mathbf P^\top\boldsymbol y\) and \(\boldsymbol v=\mathbf Q^\top\boldsymbol x\). Applying length-preserving \(\mathbf P^\top\) to the mismatch gives</p>
+<p>We used \(\mathbf P^\top\mathbf P=\mathbf I_m\) and \(\boldsymbol\Sigma^\dagger\boldsymbol\Sigma=\mathbf I_n\), since each positive scale multiplies its reciprocal.</p>
+<p>For noisy answers, write \(\boldsymbol z=\mathbf P^\top\boldsymbol y\) and \(\boldsymbol v=\mathbf Q^\top\boldsymbol x\). Transforming the mismatch by length-preserving \(\mathbf P^\top\) makes its squared length</p>
 \[\begin{gathered}
 \|\mathbf A\boldsymbol x-\boldsymbol y\|_2^2\\
 =\sum_{j=1}^{n}(\sigma_jv_j-z_j)^2\\
 +\sum_{j=n+1}^{m}z_j^2.
 \end{gathered}\]
-<p>The final sum is constant and is zero if empty. We can choose each \(v_j=z_j/\sigma_j\), making every preceding square zero. Each such vector corresponds to \(\boldsymbol x=\mathbf Q\boldsymbol v\). Consequently the minimizing choice is \(\boldsymbol x=\mathbf Q\boldsymbol\Sigma^\dagger\boldsymbol z=\mathbf A^\dagger\boldsymbol y\).</p>
-''', ['W7 Q3(b)', 'T · full-column-rank least-squares derivation'], ['pseudoinverse', 'reciprocal scales', 'left inverse', 'least-squares minimization'], 'Explain why rectangular reversal discards extra coordinates, prove the left-inverse identity, and make the freedom to choose every transformed coordinate explicit in the least-squares minimization.')
+<p>The last sum is fixed, or zero when there are no extra coordinates. Every other square can be made zero by choosing \(v_j=z_j/\sigma_j\). These choices correspond to \(\boldsymbol x=\mathbf Q\boldsymbol v\), so the least-squares estimate is \(\widehat{\boldsymbol s}=\mathbf A^\dagger\boldsymbol y\). The extra output coordinates cannot be fitted, which is why the pseudoinverse discards them.</p>
+''', ['W7 Q3(b); T'], ['The pseudoinverse minimizes the squared mismatch by fitting each available transformed coordinate'], 'Construct reciprocal scales with rectangular dimensions, prove the left inverse by factor cancellation, and derive least-squares optimality by splitting the residual into adjustable squares and a fixed remainder.')
 
-card('general-reconstruction-error', 'The smallest scale determines the reconstruction error bound', r'''
-<p><strong>HW7 Q3(b,c).</strong> Substitute the noisy-answer equation into the estimator and use \(\mathbf A^\dagger\mathbf A=\mathbf I_n\):</p>
+card('general-reconstruction-error', 'How inversion enlarges noise', r'''
+<p>We can now evaluate the reconstruction error asked for in HW7 Q3(b,c). Applying the pseudoinverse to \(\boldsymbol y=\mathbf A\boldsymbol s+\boldsymbol e\), and using the identity just proved, gives</p>
 \[\begin{gathered}
 \widehat{\boldsymbol s}
 =\mathbf A^\dagger(\mathbf A\boldsymbol s+\boldsymbol e)\\
 =\boldsymbol s+\mathbf A^\dagger\boldsymbol e.
 \end{gathered}\]
-<p>The difference from the true vector is therefore \(\mathbf A^\dagger\boldsymbol e\). To bound its length, put \(\boldsymbol w=\mathbf P^\top\boldsymbol e\). Orthogonality gives \(\|\boldsymbol w\|_2=\|\boldsymbol e\|_2\), and the final \(\mathbf Q\) factor also preserves length. Hence</p>
+<p>Thus the error is the original reply noise after applying \(\mathbf A^\dagger\). To follow that operation, call \(\boldsymbol w=\mathbf P^\top\boldsymbol e\) the noise in the changed output coordinates. Its length is still \(\|\boldsymbol e\|_2\). The reciprocal scales divide its entries by \(\sigma_j\), and the final \(\mathbf Q\) preserves length, yielding</p>
 \[\begin{gathered}
 \|\widehat{\boldsymbol s}-\boldsymbol s\|_2^2
 =\sum_{j=1}^{n}\frac{w_j^2}{\sigma_j^2}\\
-\le\frac1{\sigma_{\min}^2}\sum_{j=1}^{m}w_j^2
-=\frac{\|\boldsymbol e\|_2^2}{\sigma_{\min}^2}.
+\le\frac1{\sigma_{\min}^2}\sum_{j=1}^{m}w_j^2.
 \end{gathered}\]
-<p>We replaced each denominator by the smallest one, increasing the bound, and then included the unused nonnegative coordinates. Taking square roots gives</p>
+<p>Replacing each denominator by the smallest one can only increase the terms. Including the remaining nonnegative squares also increases the sum. Taking square roots therefore proves</p>
 \[\|\widehat{\boldsymbol s}-\boldsymbol s\|_2
 \le\frac{\|\boldsymbol e\|_2}{\sigma_{\min}}.\]
-<p>If each of the \(m\) query errors satisfies \(|e_j|\le E\), then \(\|\boldsymbol e\|_2^2=\sum_j e_j^2\le mE^2\). The final bound is therefore \(\sqrt mE/\sigma_{\min}\). It holds for arbitrary errors within those limits; no randomness or independence assumption is needed.</p>
-''', ['W7 Q3(b,c)'], ['error propagation', 'orthogonal norm preservation', 'minimum singular value bound', 'bounded coordinate errors'], 'Substitute y=A s+e and use the previously established left inverse. In SVD coordinates, the squared error is the sum of w_j²/sigma_j². Bounding denominators by sigma_min and extending to all m coordinates gives the norm inequality; the coordinate error bound supplies ||e||≤sqrt(m)E.')
+<p>With \(m\) errors bounded by \(E\), their squares sum to at most \(mE^2\). The estimate consequently has error length at most \(\sqrt mE/\sigma_{\min}\). This calculation used magnitudes, so errors do not need to be random or independent.</p>
+''', ['W7 Q3(b,c)'], ['The smallest positive singular value bounds the worst noise enlargement'], 'Substitute the noisy equation and left inverse, track noise through all three pseudoinverse factors, justify both inequalities in squared coordinates, and convert the coordinate error bound to a length bound.')
 
-card('normalization-correction', 'Keep the query normalization when applying the homework bound', r'''
-<p>HW7 Q3(d) asks us to assume a smallest singular value of order \(1/\sqrt n\) for a square random binary matrix. Treat this as the question’s conditional premise: for fixed positive constants \(c,C\),</p>
-\[\frac c{\sqrt n}\le\sigma_{\min}(\mathbf B)
-\le\frac C{\sqrt n}.\]
-<p>But our queries are normalized fractions, so their matrix is \(\mathbf A=\mathbf B/n\), not \(\mathbf B\). Dividing a matrix by \(n\) divides every scale in its SVD by \(n\). Thus</p>
-\[\sigma_{\min}(\mathbf A)
-=\frac{\sigma_{\min}(\mathbf B)}n
-\ge\frac c{n\sqrt n}.\]
-<p>There are \(m=n\) query errors. The valid general bound consequently gives</p>
+card('normalization-correction', 'Keep the query units consistent', r'''
+<p>The error bound needs the singular values of the matrix producing our answers. HW7 Q3(d) assumes that a square random binary matrix has smallest singular value of order \(1/\sqrt n\). For our raw selection matrix \(\mathbf B\), this condition means</p>
+\[c/\sqrt n\le\sigma_{\min}(\mathbf B)\le C/\sqrt n,\]
+<p>with fixed positive constants \(c,C\). We retain this as a conditional premise, not an unqualified high-probability fact. Our normalized answers instead use \(\mathbf A=\mathbf B/n\). Dividing every output by \(n\) divides each singular value by \(n\), so</p>
+\[\begin{gathered}\sigma_{\min}(\mathbf A)
+=\sigma_{\min}(\mathbf B)/n\\
+\ge c/(n\sqrt n).\end{gathered}\]
+<p>Substituting this with \(m=n\) into the proved bound gives</p>
 \[\|\widehat{\boldsymbol s}-\boldsymbol s\|_2
 \le\frac{\sqrt nE}{c/(n\sqrt n)}
 =\frac{n^2E}{c}.\]
-<p>The homework’s \(E=o(1/\sqrt n)\) means \(E\sqrt n\to0\). It does not make this bound \(o(\sqrt n)\): for example, \(E=1/n\) satisfies that premise but leaves the bound \(n/c\).</p>
-<p>For this particular bound to be \(o(\sqrt n)\), it would need \(n^{3/2}E\to0\), or \(E=o(n^{-3/2})\). This identifies a missing normalization in the supplied argument, not a disproof of the reconstruction theorem. Next we choose a query matrix whose scale factors can be calculated exactly.</p>
-''', ['W7 Q3(d) · normalization correction', 'T · conditional bound calculation'], ['normalized versus raw query matrix', 'singular-value scaling', 'conditional source premise', 'little-o error comparison'], 'Even accepting the exercise’s raw-matrix premise, scaling B to A=B/n scales sigma_min by1/n. Combining m=n, ||e||≤sqrt(n)E and sigma_min(A)≥c/(n sqrt(n)) gives n²E/c. Its ratio to sqrt(n) vanishes only under n^(3/2)E→0; E=1/n shows why the stated weaker assumption does not ensure this bound vanishes.')
+<p>The homework's \(E=o(1/\sqrt n)\) does not make this \(o(\sqrt n)\): \(E=1/n\) satisfies that premise but leaves \(n/c\). Dividing by \(\sqrt n\) shows that this bound instead needs \(n^{3/2}E\to0\), or \(E=o(n^{-3/2})\).</p>
+<p>The supplied solution drops the normalization factor, so its calculation cannot establish the stated theorem. We next choose queries with exactly calculable scales.</p>
+''', ['W7 Q3(d); T'], ['Normalizing query counts also normalizes the matrix singular values'], 'Treat the random-matrix premise conditionally, preserve the 1/n scaling in A, substitute it in the already-derived error bound, and show with E=1/n why the written homework conclusion does not follow.')
 
-card('orthogonal-signs', 'Construct sign patterns with exactly known scale factors', r'''
-<p>For a concrete reconstruction method, let \(n\) be a power of two. We construct a <strong>Hadamard matrix</strong> \(\mathbf H_n\), whose entries are \(1\) or \(-1\). Start with \(\mathbf H_1=(1)\). Given an \(m\)-by-\(m\) matrix, define</p>
-\[\mathbf H_{2m}=
-\begin{pmatrix}
+card('orthogonal-signs', 'Build perpendicular sign patterns', r'''
+<p>For a power-of-two size \(n\), we can construct perpendicular sign patterns with exactly known scales. This <strong>Hadamard construction</strong> is a teaching addition beyond HW7.</p>
+<p>Starting from \(\mathbf H_1=(1)\), we double the size using four copies, reversing signs in the lower-right copy:</p>
+\[\mathbf H_{2m}=\begin{pmatrix}
 \mathbf H_m&\mathbf H_m\\
 \mathbf H_m&-\mathbf H_m
 \end{pmatrix}.\]
-<p>The bottom-right block reverses every sign; the others copy the preceding matrix. The first step gives rows \((1,1)\) and \((1,-1)\), whose dot product is zero.</p>
-<p>Suppose \(\mathbf H_m^\top\mathbf H_m=m\mathbf I_m\), which holds at \(m=1\). Apply the row-column multiplication rule to the four blocks. Diagonal blocks add two copies of \(\mathbf H_m^\top\mathbf H_m\); off-diagonal blocks subtract identical copies:</p>
+<p>The first doubling gives rows \((1,1)\) and \((1,-1)\), whose dot product is zero. More generally, suppose \(\mathbf H_m^\top\mathbf H_m=m\mathbf I_m\). The row–column rule adds two identical products on each diagonal and subtracts identical products off the diagonal:</p>
 \[\begin{gathered}
 \mathbf H_{2m}^\top\mathbf H_{2m}\\
 =\begin{pmatrix}2m\mathbf I_m&\mathbf0\\
 \mathbf0&2m\mathbf I_m\end{pmatrix}\\
 =2m\mathbf I_{2m}.
 \end{gathered}\]
-<p>Repeating proves \(\mathbf H_n^\top\mathbf H_n=n\mathbf I_n\). The blocks also preserve symmetry, \(\mathbf H_n^\top=\mathbf H_n\), so rows obey the same rule. Thus \(\mathbf H_n/\sqrt n\) is orthogonal; every singular value of \(\mathbf H_n\) is \(\sqrt n\). Its first row remains all \(1\).</p>
-<p>This added construction uses negative entries. Next we implement them with legal zero–one subset queries.</p>
-''', ['T · recursive Hadamard construction', 'W7 Q3 · connection to the general noisy-system framework'], ['recursive sign matrix', 'block multiplication', 'orthogonal columns', 'known singular values', 'query legality'], 'Inductively multiply the transposed block matrix by the matrix: equal diagonal products add to2m I, while opposite off-diagonal products cancel. The base case proves H_n^T H_n=n I for powers of two. Dividing by sqrt(n) gives an orthogonal matrix and hence all scale factors sqrt(n); the first row stays positive by the recursive definition.')
+<p>The property holds at size one, so repeated doubling proves \(\mathbf H_n^\top\mathbf H_n=n\mathbf I_n\). The equal off-diagonal blocks preserve symmetry from size one, giving \(\mathbf H_n^\top=\mathbf H_n\), so the rows satisfy the same relation. Dividing by \(\sqrt n\) gives an orthogonal matrix, so every singular value of \(\mathbf H_n\) is \(\sqrt n\). We still need to implement its negative coefficients using the curator's permitted subset questions.</p>
+''', ['T; W7 Q3'], ['Recursive sign patterns produce exactly orthogonal rows and columns'], 'Motivate a controllable query scale, derive the block products inductively from size one, establish symmetry and the resulting singular values, and identify query legality as the remaining obstacle.')
 
-section('Recover the bits with explicit legal queries')
+section('Hadamard reconstruction')
 
-card('legal-subset-queries', 'Convert permitted subset counts into signed sums', r'''
-<p>The curator accepts zero-or-one selections, whereas a Hadamard row also contains \(-1\). For each row \(j\), ask for the subset of positions with sign \(+1\), and call the noisy normalized answer \(y_j\). The first row is all \(+1\), so \(y_1\) is the noisy total divided by \(n\).</p>
-<p>Twice a selected-subset sum minus the total gives coefficient \(2-1=1\) on selected positions and \(0-1=-1\) elsewhere. Therefore keep \(r_1=y_1\), and for \(j>1\) calculate \(r_j=2y_j-y_1\).</p>
-<p>If \(e_j\) is the original query error, the new error is \(\eta_1=e_1\) for the first row and</p>
-\[\eta_j=2e_j-e_1\quad(j>1).\]
-<p>The triangle inequality bounds its magnitude:</p>
-\[|\eta_j|\le2|e_j|+|e_1|\le3E.\]
-<p>Collecting all signed replies and errors into vectors gives</p>
+card('legal-subset-queries', 'Signed sums from subset questions', r'''
+<p>A Hadamard row uses both \(+1\) and \(-1\), but the curator only accepts selections with coefficients zero or one. We can obtain the signed sum by asking for its positive positions and also using the population total. Doubling a positive-position count and subtracting the total leaves coefficient \(2-1=1\) there, and coefficient \(0-1=-1\) everywhere else.</p>
+<p>For row \(j\), call the noisy normalized positive-subset reply \(y_j\). The first row contains only \(+1\), because every doubling copies that row beside itself. Thus \(y_1\) supplies the total. We keep \(r_1=y_1\) and calculate \(r_j=2y_j-y_1\) for \(j>1\). This uses exactly \(n\) permitted queries.</p>
+<p>The subtraction also transforms the errors. If reply \(j\) has error \(e_j\), then the first signed error is \(\eta_1=e_1\), while the others are</p>
+\[\eta_j=2e_j-e_1.\]
+<p>Because \(|e_j|\le E\), the triangle inequality gives \(|\eta_j|\le2|e_j|+|e_1|\le3E\). Collecting the signed replies now yields the equation we wanted:</p>
 \[\boldsymbol r=\mathbf H_n\boldsymbol s/n+\boldsymbol\eta.\]
-<p>We used exactly \(n\) legal queries, including the total. The transformed errors share \(e_1\) and need not be independent. Their magnitude bound will be enough for the proof.</p>
-''', ['T legal Hadamard queries; L subset-query model, p. 8'], ['Signed queries can be implemented with legal subsets and a shared total'], 'Check selected and omitted coefficients separately, retain the first total query and derive the three-E bound without an independence assumption.')
+<p>Because the replies reuse the total, their errors can be dependent. The magnitude bound is enough for the proof.</p>
+''', ['T; L p. 8'], ['A shared total converts legal subset counts into signed measurements'], 'Check the two coefficients produced by doubling and subtraction, count the total among the n legal queries, and carry the shared error through the conversion to derive the three-E bound.')
 
-card('invert-the-answers', 'Use the column dot products to undo the queries', r'''
-<p>The Hadamard property is \(\mathbf H_n^{\mathsf T}\mathbf H_n=n\mathbf I_n\): each column has dot product \(n\) with itself and zero with another column. This gives a direct estimate of the secret vector:</p>
-\[\widehat{\boldsymbol s}=\mathbf H_n^{\mathsf T}\boldsymbol r.\]
-<p>Substitute the expression for the signed replies and distribute the multiplication across the sum:</p>
+card('invert-the-answers', 'Undo the signed measurements', r'''
+<p>After converting the replies, we have \(\boldsymbol r=\mathbf H_n\boldsymbol s/n+\boldsymbol\eta\). The column relation \(\mathbf H_n^\top\mathbf H_n=n\mathbf I_n\) suggests multiplying by \(\mathbf H_n^\top\): its factor \(n\) will cancel the denominator of the query answers. This gives the estimate</p>
+\[\widehat{\boldsymbol s}=\mathbf H_n^\top\boldsymbol r.\]
+<p>Distributing that multiplication across the true-answer and error terms shows exactly what it recovers:</p>
 \[\begin{gathered}
 \widehat{\boldsymbol s}
-=\frac{\mathbf H_n^{\mathsf T}\mathbf H_n\boldsymbol s}{n}
-+\mathbf H_n^{\mathsf T}\boldsymbol\eta,\\
-\widehat{\boldsymbol s}
-=\boldsymbol s+\mathbf H_n^{\mathsf T}\boldsymbol\eta.
+=\frac{\mathbf H_n^\top\mathbf H_n\boldsymbol s}{n}
++\mathbf H_n^\top\boldsymbol\eta\\
+=\boldsymbol s+\mathbf H_n^\top\boldsymbol\eta.
 \end{gathered}\]
-<p>The factor \(n\) from the column dot products cancels the division by \(n\) in each query. With no error, the formula recovers every bit exactly. With noise, it tells us precisely what must be bounded: the error vector is \(\mathbf H_n^{\mathsf T}\boldsymbol\eta\).</p>
-<p>The estimate may contain real numbers outside \([0,1]\); we have not rounded it yet. Computing \(n\) dot products of length \(n\) takes a number of arithmetic operations proportional to \(n^2\). This is polynomial growth in \(n\), unlike enumerating \(2^n\) candidates.</p>
-''', ['T explicit inversion; W7 Q3(b), inverse-error identity'], ['Hadamard orthogonality yields an explicit noisy reconstruction'], 'Distribute the transpose through the query equation and cancel the known n factor before discussing arithmetic cost.')
+<p>Without reply errors, the second term is zero and every private value is recovered. With errors, the formula isolates their entire effect as \(\mathbf H_n^\top\boldsymbol\eta\). The resulting coordinates may be fractional or fall outside \([0,1]\); we will round them after bounding their distance from the true bits.</p>
+<p>This also gives an actual computation instead of a search over guesses. Each estimated coordinate requires one dot product involving \(n\) terms, and there are \(n\) coordinates. The arithmetic work is therefore proportional to \(n^2\), a polynomial in \(n\), rather than the \(2^n\) possibilities examined by exhaustive binary search.</p>
+''', ['T; W7 Q3(b)'], ['The known column products reverse the normalized query map'], 'Use the query denominator to motivate the exact inverse factor, substitute and distribute the equation, and identify both the residual error and the actual dot-product computation cost.')
 
-card('reconstruction-error', 'Bound the combined error using the row dot products', r'''
-<p>Write \(\boldsymbol w=\widehat{\boldsymbol s}-\boldsymbol s=\mathbf H_n^{\mathsf T}\boldsymbol\eta\). Its coordinate \(i\) is \(w_i=\sum_j H_{ji}\eta_j\). Squaring this sum produces every pair of terms; adding over \(i\) gives</p>
+card('reconstruction-error', 'Control the total error', r'''
+<p>The estimated vector differs from the truth by \(\boldsymbol w=\mathbf H_n^\top\boldsymbol\eta\). Each coordinate is \(w_i=\sum_j H_{ji}\eta_j\). Although the errors can be dependent, we can still calculate their squared effect using the row relations already proved.</p>
+<p>Squaring each coordinate creates products for every pair of row indices \(j,k\). Adding over coordinates gives</p>
 \[\begin{gathered}\|\boldsymbol w\|_2^2\\
 =\sum_{j,k}\eta_j\eta_k
 \left(\sum_i H_{ji}H_{ki}\right).\end{gathered}\]
-<p>The sum \(\sum_{j,k}\) includes every pair of row indices. The inner sum is the dot product of rows \(j\) and \(k\). It equals zero for different rows and \(n\) for the same row, so only terms with \(j=k\) remain:</p>
-\[\|\boldsymbol w\|_2^2=n\sum_{j=1}^{n}\eta_j^2.\]
-<p>There are \(n\) errors, each satisfying \(|\eta_j|\le3E\). Their squared values sum to at most \(n(3E)^2\). Consequently</p>
+<p>The inner sum compares Hadamard rows \(j\) and \(k\). It vanishes when they differ and equals \(n\) when they are the same. All cross terms disappear, leaving</p>
+\[\|\boldsymbol w\|_2^2
+=n\sum_{j=1}^{n}\eta_j^2.\]
+<p>Each of the \(n\) transformed errors has magnitude at most \(3E\), so its square is at most \(9E^2\). Summing those squares and multiplying by the remaining factor \(n\) yields</p>
 \[\begin{gathered}\|\boldsymbol w\|_2^2\le9n^2E^2,\\
 \|\boldsymbol w\|_2\le3nE.\end{gathered}\]
-<p>The second inequality takes the nonnegative square root. This is a deterministic guarantee for every permitted error vector. Opposite error signs do not need to average away, and no independence assumption has been used.</p>
-''', ['T full orthogonality expansion; W7 Q3(c), error-amplification objective'], ['The squared reconstruction error is bounded under arbitrary bounded query errors'], 'Expand coordinate squares into a double sum, use the proved row products, bound each squared error and take the nonnegative square root.')
+<p>The length inequality follows by taking the nonnegative square root. Cancellation occurred because the query rows are perpendicular, not because the noise happened to average to zero. The bound consequently covers every error vector satisfying the allowed magnitudes.</p>
+''', ['T; W7 Q3(c)'], ['Orthogonal row products remove cross terms even for dependent errors'], 'Expand the error coordinates, identify the row dot products within the pair sum, eliminate unequal-row terms, and count bounded squares before taking the square root.')
 
-card('round-to-bits', 'Translate squared error into a number of wrong bits', r'''
-<p>Round each real estimate to a bit: output \(\widetilde s_i=1\) if \(\widehat s_i\ge1/2\), and output \(0\) otherwise. This chooses the nearer bit and resolves an exact tie in favor of \(1\).</p>
-<p>If a true \(0\) is rounded to \(1\), its estimate is at least \(1/2\) away from zero. If a true \(1\) is rounded to \(0\), its estimate is more than \(1/2\) away from one. Every mistake therefore contributes at least \(1/4\) to the sum of squared errors.</p>
-<p>Let \(b\) be the number of wrong bits. Add those contributions and apply the previous error bound:</p>
-\[\begin{gathered}
-b/4\le\|\widehat{\boldsymbol s}-\boldsymbol s\|_2^2,\\
-b\le36n^2E^2.
-\end{gathered}\]
-<p>Divide by \(n\) to obtain the wrong fraction:</p>
-\[\frac bn\le36(E\sqrt n)^2\longrightarrow0.\]
-<p>The limit follows exactly from \(E=o(1/\sqrt n)\), which means \(E\sqrt n\to0\). Thus the number of mistakes is \(o(n)\). For these power-of-two sizes, the attack works for every bounded error vector, so its recovery guarantee has probability \(1\).</p>
-''', ['W7 Q3(d), rounding step; T corrected constructive bound'], ['Every wrong rounded bit consumes at least one quarter of squared error'], 'Check both types of rounding mistake including the tie, count their minimum squared contributions and substitute the little-o condition.')
+card('round-to-bits', 'Count the mistakes after rounding', r'''
+<p>The estimate is real-valued, but the original private values are bits. We output \(\widetilde s_i=1\) when \(\widehat s_i\ge1/2\), and \(\widetilde s_i=0\) otherwise. This chooses the nearer bit, assigning an exact tie to \(1\).</p>
+<p>To understand how often rounding can be wrong, examine the distance it requires. A true zero is misclassified only if its estimate reaches at least \(1/2\). A true one is misclassified only if its estimate falls below \(1/2\). In either case, the distance from the true value is at least \(1/2\), contributing at least \(1/4\) to squared error.</p>
+<p>If \(b\) bits are wrong, those contributions alone consume at least \(b/4\) of the total squared error. The previous calculation therefore gives</p>
+\[\frac b4
+\le\|\widehat{\boldsymbol s}-\boldsymbol s\|_2^2
+\le9n^2E^2.\]
+<p>Multiplying by four and dividing by \(n\) bounds the wrong fraction:</p>
+\[\frac bn\le36nE^2=36(E\sqrt n)^2.\]
+<p>Under \(E=o(1/\sqrt n)\), the product \(E\sqrt n\) approaches zero, so this fraction does too. We have proved \(o(n)\) mistakes. For these power-of-two database sizes, the attack works for every allowed error vector, so its recovery guarantee has probability one.</p>
+''', ['W7 Q3(d); T'], ['Every incorrect rounded bit accounts for at least one quarter of squared error'], 'Analyze both rounding directions and the tie, count their minimum squared contributions, and explicitly turn the squared-length inequality into a vanishing mistake fraction.')
 
-card('padding-general-sizes', 'Handle other sizes without changing the query denominator', r'''
-<p>For a database size \(n\) that is not a power of two, let \(N\) be the smallest power of two with \(N\ge n\). Then \(n\le N<2n\). Append \(N-n\) publicly known zeros to the secret vector, forming \(\boldsymbol s^{\mathrm{pad}}\).</p>
-<p>Use the \(N\) Hadamard subsets, but query only their real patient positions. The denominator remains \(n\): padding did not add private people. The signed replies satisfy</p>
-\[\boldsymbol r=\mathbf H_N\boldsymbol s^{\mathrm{pad}}/n+\boldsymbol\eta.\]
-<p>Now the column products equal \(N\), so multiply by \((n/N)\mathbf H_N^{\mathsf T}\). This cancels \(N/n\) and recovers the padded vector plus noise. Its squared error is bounded by</p>
+card('padding-general-sizes', 'Handle other database sizes', r'''
+<p>For a size \(n\) that is not a power of two, choose the next power \(N\). Because the preceding power satisfies \(N/2<n\), we have \(n\le N<2n\). Appending \(N-n\) known zeros creates a vector \(\boldsymbol s^{\mathrm{pad}}\) to which the larger Hadamard matrix applies, without adding any unknown private values.</p>
+<p>For each of its \(N\) rows, we ask only about the real patient positions carrying positive signs. The zero entries contribute nothing. Crucially, the curator still divides by the original \(n\), so after the same signed conversion,</p>
+\[\boldsymbol r
+=\mathbf H_N\boldsymbol s^{\mathrm{pad}}/n+\boldsymbol\eta.\]
+<p>Since \(\mathbf H_N^\top\mathbf H_N=N\mathbf I_N\), multiplying by \((n/N)\mathbf H_N^\top\) cancels the factor \(N/n\). Its squared error is therefore</p>
 \[\begin{gathered}
 (n/N)^2N\|\boldsymbol\eta\|_2^2\\
 \le(n^2/N)\,N(3E)^2\\
 =9n^2E^2.
 \end{gathered}\]
-<p>The same rounding proof applies to the \(n\) real coordinates. There are fewer than \(2n\) queries. This is written \(O(n)\): some fixed constant times \(n\) bounds their number. It does not claim exactly \(n\) queries for every size.</p>
-''', ['T padding and normalization calculation'], ['Padding preserves the error bound with fewer than twice as many queries'], 'Keep the original denominator, introduce the compensating n/N factor and compute the resulting squared-error bound explicitly.')
+<p>Here the factor \(N\) comes from row orthogonality, and the sum has \(N\) errors of magnitude at most \(3E\). Restricting to the original coordinates cannot increase squared error, so the same rounding guarantee holds for all \(n\) real patients. We used fewer than \(2n\) queries, written \(O(n)\) because a fixed constant times \(n\) bounds the count; it is not exactly \(n\) for every size.</p>
+''', ['T'], ['Known zero padding preserves the original normalized error bound'], 'Explain why padded positions contribute no count, retain the original denominator, derive the compensating n/N factor, and bound the padded error before restricting to real coordinates.')
 
-card('reconstruction-experiment', 'Follow four actual replies through the reconstruction', r'''
-<p>Take \(\boldsymbol s=(1,0,1,0)\), so \(n=4\). The Hadamard rows select all four positions, then \(\{1,3\}\), \(\{1,2\}\) and \(\{1,4\}\). Their exact normalized answers are \(0.5,0.5,0.25,0.25\).</p>
-<p>At the default \(E=0.05\), the query errors are \((-E,E,E,E)\). Thus \(\boldsymbol y=(0.45,0.55,0.30,0.30)\). The conversion \(r_j=2y_j-y_1\) gives \(\boldsymbol r=(0.45,0.65,0.15,0.15)\). The first estimate adds these four entries, giving \(1.40\).</p>
+card('reconstruction-experiment', 'Follow four actual replies', r'''
+<p>For \(\boldsymbol s=(1,0,1,0)\), the Hadamard rows select everyone, then \(\{1,3\}\), \(\{1,2\}\), and \(\{1,4\}\). Dividing the counts by \(n=4\) gives \(0.5,0.5,0.25,0.25\).</p>
+<p>With the initial error choice \((-E,E,E,E)\) and \(E=0.05\), the replies become \(\boldsymbol y=(0.45,0.55,0.30,0.30)\). Keeping the first reply and applying \(r_j=2y_j-y_1\) to the others gives \(\boldsymbol r=(0.45,0.65,0.15,0.15)\). The first Hadamard column is all positive, so its dot product adds these four values to produce the first estimate, \(1.40\).</p>
 ''' + hadamard_lab() + r'''
-<p>The computed error length is compared with the proved bound \(3nE\). These are selected bounded errors, not random samples. Changing their signs demonstrates why the proof used their maximum magnitude rather than an assumption that they cancel.</p>
-''', ['T deterministic four-person worked example'], ['The numerical reconstruction follows the same legal-query and inversion formulas'], 'Compute the true replies, add the stated errors, transform to signed replies and explicitly evaluate the first recovered coordinate.')
+<p>The controls apply the same calculation to other bounded errors. Compare the resulting error length with \(3nE\). These selected patterns illustrate the bound; they are not random trials measuring an attack's success probability.</p>
+''', ['T'], ['Legal queries, signed conversion, inversion and rounding form one numerical calculation'], 'Carry a fixed secret vector through all true replies, specified errors and signed conversion; work the first reconstructed coordinate and explain exactly what the interactive comparison measures.')
 
-section('Relate the proofs to the original attacks')
+section('Practical consequences')
 
-card('original-linear-program', 'Understand what the original linear program solves', r'''
-<p>A <strong>linear program</strong> chooses real-valued variables subject to linear inequalities. Each inequality contains a weighted sum, with no products between unknown variables. An objective to minimize is also a weighted sum; a constant objective suffices when we only want a feasible solution.</p>
-<p>For reconstruction, allow \(0\le x_i\le1\). Each reply supplies two constraints:</p>
-\[\begin{gathered}
-f_{\boldsymbol v}(\boldsymbol x)\le y_{\boldsymbol v}+E,\\
-f_{\boldsymbol v}(\boldsymbol x)\ge y_{\boldsymbol v}-E.
-\end{gathered}\]
-<p>These restate absolute-error consistency as upper and lower bounds. The true database satisfies them, so a solution exists.</p>
-<p>Dinur–Nissim asks \(n(\log n)^2\) random queries, finds a fractional feasible vector and rounds it. Its theorem ensures the queries constrain even fractional solutions sufficiently for recovery; this is a supplied result here.</p>
-<p>Our earlier union bound checked only binary candidates. It cannot establish the same claim for every real vector in \([0,1]^n\). The Hadamard construction instead supplied an efficient attack with a complete error proof.</p>
-''', ['DN Theorem 3 and reconstruction algorithm; L LP proof-scope clarification'], ['Linear programming relaxes binary candidates to fractional feasible values'], 'Define linear inequalities, rewrite the absolute constraint in both directions and identify exactly which guarantee is supplied rather than proved by the binary union bound.')
+card('reconstruction-in-practice', 'Reconstruction through real interfaces', r'''
+<p>The lecture describes an <strong>Aircloak attack</strong> on a query system that increased noise when questions used more attributes. Attackers formed roughly random subsets using few attributes, retaining low noise while obtaining many constraints on the same hidden records.</p>
+<p><strong>Census reconstruction</strong> obtains constraints from overlapping published statistics. A solver seeks individual records satisfying them, extending our three-age example to many groups and attributes. Although general constraint problems can be difficult in the worst case, particular released collections can be solvable.</p>
+<p>To assess the disclosure, compare recovered records with what could be guessed from population frequencies alone. Recovering a row's attributes is also different from attaching that row to a name, which requires outside information. These practical questions connect the mathematical attack to what a particular release actually exposes.</p>
+''', ['L pp. 6–7, 11–12'], ['A practical reconstruction must obtain informative constraints through the available interface'], 'Connect Aircloak to subset selection and error control, Census to overlapping constraints, and evaluation to baseline guessing and subsequent named-person linkage.')
 
-card('reconstruction-in-practice', 'Understand the lecture’s practical attacks', r'''
-<p>The model assumes known identifiers, one private bit per person and arbitrary subset queries. A real attack must check the available queries and their errors.</p>
-<p>In the lecture's <strong>Aircloak challenge</strong>, a system added more noise when queries used more attributes. The reported attack constructed roughly random subsets using few attributes, keeping noise small enough for reconstruction. This explains the failure of that tested system; it is not a claim about every system with the same label.</p>
-<p>In <strong>Census reconstruction</strong>, overlapping statistics become constraints on individual records. A solver seeks records satisfying them, extending our three-age example to many attributes and groups. Some constraint problems are computationally difficult in the worst case, even when particular practical instances are solvable.</p>
-<p>To evaluate recovery, compare it with guesses based on population statistics. Also distinguish recovering anonymous records from linking them to named people. The available queries and prior information determine what is possible.</p>
-''', ['L practical attacks and discussion, pp. 6–7 and 11–12'], ['Practical reconstruction depends on the query interface, noise and auxiliary information'], 'Identify the mechanism reported in each lecture case and distinguish model assumptions, computational feasibility, population baselines and named-person linking.')
-
-card('large-noise-counterexample', 'Large numerical error can still reveal the bit exactly', r'''
-<p>HW7 Q1(a) warns that adding “a lot of noise” is not a sufficient privacy definition. Consider a singleton query in <strong>count units</strong>, so its exact answer is the private bit \(s_i\), with no division by \(n\).</p>
-<p>Release \(s_i+Z\), where \(Z\) is \(+2\) or \(-2\), each with probability \(1/2\). The absolute error is always \(2\), larger than the entire range of the original bit. Yet the possible answers are</p>
+card('large-noise-counterexample', 'Large error can reveal exact bits', r'''
+<p>The reconstruction theorems give error levels at which attacks succeed, without guaranteeing privacy at larger errors. HW7 Q1(a) supplies a direct counterexample: ask about one person in <strong>count units</strong>, so the true answer is \(s_i\) rather than \(s_i/n\).</p>
+<p>The mechanism adds \(Z=2\) or \(Z=-2\), each with probability \(1/2\), and returns \(s_i+Z\). The error magnitude is always two, even though the true answer is only zero or one. Nevertheless, enumerating the possible replies gives</p>
 \[\begin{array}{c|c}
-s_i&\text{answers}\\
-\hline
+s_i&\text{possible replies}\\\hline
 0&\{-2,2\}\\
 1&\{-1,3\}
 \end{array}\]
-<p>These sets do not overlap. An even answer identifies \(s_i=0\); an odd answer identifies \(s_i=1\). The observer can therefore recover every bit using singleton queries.</p>
-<p>The error's magnitude hid nothing because its pattern preserved an exact distinguishing feature. A privacy guarantee must constrain the full probabilities of observable outputs, including which outputs are possible. Differential privacy will compare those probabilities when one person's record changes.</p>
-''', ['W7 Q1(a), explicit count-unit convention'], ['Large noise magnitude alone does not ensure privacy'], 'Enumerate both conditional output sets and show that their parity determines the original bit with certainty.')
+<p>A reply in the first row can never occur for a private one, and a reply in the second row can never occur for a private zero. Equivalently, even replies reveal zero and odd replies reveal one. Asking one such query per person therefore recovers all \(n\) bits exactly.</p>
+<p>Differential privacy will compare output probabilities when one person's data changes. It constrains the releasing algorithm, whereas \(k\)-anonymity describes a released table. This distinction answers HW7 Q1(c); large numerical error alone provides neither guarantee.</p>
+''', ['W7 Q1(a,c)'], ['Disjoint reply possibilities can reveal a bit despite large added noise'], 'State the unnormalized singleton setting, enumerate both conditional output sets, derive the parity decoder, and explain why a reconstruction lower bound is not a sufficient privacy condition.')
 
-card('individual-privacy', 'Failure to reconstruct everyone does not protect each person', r'''
-<p>Suppose every query reveals only \(s_1\), the first person's bit. Person \(1\) has no privacy, yet the mechanism is not blatantly non-private.</p>
-<p>Take two databases with the same first bit and opposite bits in every other position. They produce identical releases, so even a randomized attacker has the same output distribution on both.</p>
-<p>For any guess, each of the \(n-1\) differing positions is wrong for exactly one database. Its two mistake counts therefore sum to at least \(n-1\). No guess can be within fewer than \((n-1)/2\) mistakes of both.</p>
-<p>Thus the sets of highly accurate guesses for the two databases are disjoint. Since the attack uses the same output distribution, their success probabilities sum to at most \(1\); one is at most \(1/2\). It cannot meet the required near-total recovery guarantee with probability tending to one for every database.</p>
-<p>Blatant non-privacy detects near-total reconstruction. Protecting individual people requires a stronger definition, motivating the neighboring-database comparison in Differential Privacy.</p>
-''', ['W7 Q1(d); L transition to a stronger privacy definition'], ['Avoiding near-total reconstruction can coexist with complete disclosure of one person'], 'Construct two databases producing identical transcripts, lower-bound their combined error counts by n−1, prove disjoint near-recovery sets and bound the sum of their success probabilities.')
+card('individual-privacy', 'Protecting each person', r'''
+<p>In HW7 Q1(d), every question receives the first patient's bit \(s_1\). That patient is fully exposed, yet the mechanism does not enable blatant non-privacy's near-total recovery.</p>
+<p>Compare two databases sharing the first bit but having opposite bits everywhere else. Their identical releases force an attacker to use the same distribution of guesses in both cases, even if it is randomized.</p>
+<p>For any guess, each of the \(n-1\) differing positions is wrong in exactly one database. The two mistake counts therefore sum to at least \(n-1\); a mistake at the shared first position adds two more. No guess can have fewer than \((n-1)/2\) errors in both databases.</p>
+<p>Eventually an \(o(n)\) mistake count is below that threshold. The two sets of successful guesses are then disjoint, so their probabilities under the common distribution sum to at most one. At least one database has success probability at most \(1/2\), ruling out success approaching one for every database.</p>
+<p>Preventing near-total reconstruction therefore leaves room for complete disclosure about one person.</p>
+''', ['W7 Q1(d)'], ['A mechanism can expose one private bit without enabling near-total recovery'], 'Use indistinguishable first-bit releases from opposite remaining databases, prove the combined-error lower bound, then use disjoint accurate-guess sets to rule out the required every-database success probability.')

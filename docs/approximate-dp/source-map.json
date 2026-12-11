@@ -2,7 +2,7 @@
   {
     "number": 1,
     "id": "compare-randomized-answers",
-    "title": "What changes when one person changes?",
+    "title": "The cost of a rare answer",
     "section": "Compare possible releases",
     "sources": [
       "L pp. 1–2; pure-DP recap"
@@ -13,14 +13,14 @@
     ],
     "requires": [],
     "boxes": [],
-    "words": 150,
+    "words": 128,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 2,
     "id": "allow-a-small-excess",
-    "title": "Allow a small additive difference",
+    "title": "Allow a small probability excess",
     "section": "Compare possible releases",
     "sources": [
       "L Definition 1, p. 2"
@@ -35,14 +35,14 @@
     "boxes": [
       "def-approx"
     ],
-    "words": 148,
+    "words": 118,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 3,
     "id": "one-event-one-allowance",
-    "title": "One allowance covers the entire event",
+    "title": "One event gets one allowance",
     "section": "Compare possible releases",
     "sources": [
       "L pp. 2–3"
@@ -54,14 +54,14 @@
       "allow-a-small-excess"
     ],
     "boxes": [],
-    "words": 92,
+    "words": 89,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 4,
     "id": "a-random-record-can-leak",
-    "title": "A small allowance can permit direct disclosure",
+    "title": "A small allowance can disclose",
     "section": "Compare possible releases",
     "sources": [
       "W8 Q2(a), exact construction; L p. 2"
@@ -73,14 +73,14 @@
       "one-event-one-allowance"
     ],
     "boxes": [],
-    "words": 125,
+    "words": 128,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 5,
     "id": "additive-privacy-has-a-utility-limit",
-    "title": "Purely additive privacy also limits accuracy",
+    "title": "Additive privacy limits accuracy",
     "section": "Compare possible releases",
     "sources": [
       "W8 Q2(b)"
@@ -92,14 +92,14 @@
       "a-random-record-can-leak"
     ],
     "boxes": [],
-    "words": 136,
+    "words": 132,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 6,
     "id": "probabilities-densities-and-logarithms",
-    "title": "Read probabilities, densities and logarithms",
+    "title": "Measure an answer’s evidence",
     "section": "Measure evidence in an answer",
     "sources": [
       "L privacy-loss and Gaussian prerequisites, pp. 3–4"
@@ -111,14 +111,14 @@
       "additive-privacy-has-a-utility-limit"
     ],
     "boxes": [],
-    "words": 126,
+    "words": 109,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 7,
     "id": "sample-before-taking-the-log",
-    "title": "First draw an answer, then measure its evidence",
+    "title": "Sample the privacy loss",
     "section": "Measure evidence in an answer",
     "sources": [
       "L Definition 2, p. 3; E Q1(c)"
@@ -132,14 +132,14 @@
     "boxes": [
       "def-loss"
     ],
-    "words": 134,
+    "words": 126,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 8,
     "id": "a-tail-bound-proves-events",
-    "title": "Turn a bound on large losses into privacy",
+    "title": "From a loss tail to privacy",
     "section": "Measure evidence in an answer",
     "sources": [
       "L p. 3, sufficient tail criterion"
@@ -151,14 +151,14 @@
       "sample-before-taking-the-log"
     ],
     "boxes": [],
-    "words": 116,
+    "words": 141,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 9,
     "id": "excess-is-not-a-failure-flag",
-    "title": "The definition bounds excess probability",
+    "title": "Excess differs from failure",
     "section": "Measure evidence in an answer",
     "sources": [
       "L p. 3, non-equivalence qualification"
@@ -170,14 +170,14 @@
       "a-tail-bound-proves-events"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 130,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 10,
     "id": "measure-the-whole-change",
-    "title": "Measure a change in several answers together",
+    "title": "Measure a vector’s change",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L Definition 3, pp. 3–4"
@@ -191,14 +191,14 @@
     "boxes": [
       "def-l2"
     ],
-    "words": 118,
+    "words": 127,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 11,
     "id": "compare-vector-lengths",
-    "title": "Compare two ways to measure change",
+    "title": "Compare the two lengths",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L norm comparison, p. 4"
@@ -210,14 +210,14 @@
       "measure-the-whole-change"
     ],
     "boxes": [],
-    "words": 91,
+    "words": 117,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 12,
     "id": "read-a-bell-density",
-    "title": "Read a Gaussian distribution as random noise",
+    "title": "Describe Gaussian noise",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L Definition 4, p. 4"
@@ -231,14 +231,14 @@
     "boxes": [
       "def-gaussian"
     ],
-    "words": 113,
+    "words": 130,
     "interactive": false,
     "figures": 1
   },
   {
     "number": 13,
     "id": "gaussian-scaling-and-sums",
-    "title": "How shifting and scaling change noise",
+    "title": "Combine Gaussian noises",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L Gaussian-loss derivation, pp. 4–5; Gaussian closure fact"
@@ -250,14 +250,14 @@
       "read-a-bell-density"
     ],
     "boxes": [],
-    "words": 110,
+    "words": 125,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 14,
     "id": "state-the-calibration-precisely",
-    "title": "Choose the Gaussian noise scale",
+    "title": "Calibrate Gaussian noise",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L Definition 5 and Theorem 2, p. 4"
@@ -272,14 +272,14 @@
       "def-gmechanism",
       "thm-gaussian"
     ],
-    "words": 111,
+    "words": 127,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 15,
     "id": "expand-the-gaussian-log-ratio",
-    "title": "Derive the privacy loss without skipping the algebra",
+    "title": "Derive the Gaussian loss",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L pp. 4–5; E Q1(c)"
@@ -291,14 +291,14 @@
       "state-the-calibration-precisely"
     ],
     "boxes": [],
-    "words": 116,
+    "words": 124,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 16,
     "id": "keep-the-positive-mean",
-    "title": "The loss has a positive mean",
+    "title": "Keep the positive loss mean",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L Gaussian-loss derivation, pp. 4–5; E Q1(c)"
@@ -317,7 +317,7 @@
   {
     "number": 17,
     "id": "turn-a-gaussian-tail-into-privacy",
-    "title": "Bound the chance that the loss is too large",
+    "title": "Bound large losses",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L Gaussian tail bound, p. 5"
@@ -331,14 +331,14 @@
     "boxes": [
       "gaussian-tail"
     ],
-    "words": 95,
+    "words": 106,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 18,
     "id": "prove-a-conservative-scale",
-    "title": "Verify a noise scale that keeps both loss terms",
+    "title": "Verify a conservative scale",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L informal Gaussian proof, pp. 4–5; explicit corrected derivation"
@@ -350,14 +350,14 @@
       "turn-a-gaussian-tail-into-privacy"
     ],
     "boxes": [],
-    "words": 104,
+    "words": 97,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 19,
     "id": "translate-noise-into-accuracy",
-    "title": "Use a tail bound to measure answer error",
+    "title": "Bound the answer errors",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L Gaussian accuracy, pp. 5–6"
@@ -369,14 +369,14 @@
       "prove-a-conservative-scale"
     ],
     "boxes": [],
-    "words": 130,
+    "words": 124,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 20,
     "id": "why-many-queries-benefit",
-    "title": "Compare the mechanisms on the same queries",
+    "title": "Compare the query rates",
     "section": "Construct and analyze Gaussian noise",
     "sources": [
       "L counting-query comparison and table, pp. 5–7"
@@ -388,14 +388,14 @@
       "translate-noise-into-accuracy"
     ],
     "boxes": [],
-    "words": 125,
+    "words": 109,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 21,
     "id": "reuse-and-compose-carefully",
-    "title": "Transform a private answer without reading the data again",
+    "title": "Reuse a saved private answer",
     "section": "Analyze several releases together",
     "sources": [
       "L post-processing, p. 2"
@@ -407,14 +407,14 @@
       "why-many-queries-benefit"
     ],
     "boxes": [],
-    "words": 131,
+    "words": 114,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 22,
     "id": "condition-on-the-first-answer",
-    "title": "Explain a later answer after an earlier one",
+    "title": "Fix the earlier answer",
     "section": "Analyze several releases together",
     "sources": [
       "L adaptive composition, pp. 2, 6"
@@ -426,14 +426,14 @@
       "reuse-and-compose-carefully"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 156,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 23,
     "id": "basic-composition-for-a-sequence",
-    "title": "Add privacy parameters for repeated data access",
+    "title": "Add repeated-release costs",
     "section": "Analyze several releases together",
     "sources": [
       "L Theorem 1, p. 2"
@@ -447,14 +447,14 @@
     "boxes": [
       "thm-basic"
     ],
-    "words": 124,
+    "words": 115,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 24,
     "id": "why-transcript-losses-add",
-    "title": "Why transcript losses add",
+    "title": "Add the conditional losses",
     "section": "Analyze several releases together",
     "sources": [
       "L composition interpretation, pp. 2, 6"
@@ -466,14 +466,14 @@
       "basic-composition-for-a-sequence"
     ],
     "boxes": [],
-    "words": 107,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 25,
     "id": "use-the-advanced-theorem",
-    "title": "Use the full advanced-composition theorem",
+    "title": "Use advanced composition",
     "section": "Analyze several releases together",
     "sources": [
       "L Theorem 3, p. 6"
@@ -487,14 +487,14 @@
     "boxes": [
       "thm-advanced"
     ],
-    "words": 135,
+    "words": 125,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 26,
     "id": "compare-two-privacy-budgets",
-    "title": "Calculate both composition bounds",
+    "title": "Compare the total budgets",
     "section": "Analyze several releases together",
     "sources": [
       "L numerical interpretation of Theorem 3, p. 6"
@@ -506,14 +506,14 @@
       "use-the-advanced-theorem"
     ],
     "boxes": [],
-    "words": 91,
+    "words": 102,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 27,
     "id": "choose-an-object-by-its-score",
-    "title": "Select a good course without releasing every score",
+    "title": "Choose a popular course",
     "section": "Choose an output by its score",
     "sources": [
       "L Definition 6 and approval voting, pp. 7–8"
@@ -527,7 +527,7 @@
     "boxes": [
       "def-selection"
     ],
-    "words": 145,
+    "words": 157,
     "interactive": false,
     "figures": 0
   },
@@ -548,14 +548,14 @@
     "boxes": [
       "def-exp"
     ],
-    "words": 101,
+    "words": 112,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 29,
     "id": "bound-both-changing-factors",
-    "title": "Bound the numerator and denominator separately",
+    "title": "Bound both changing factors",
     "section": "Choose an output by its score",
     "sources": [
       "L Theorem 4 and proof, pp. 8–9"
@@ -569,14 +569,14 @@
     "boxes": [
       "thm-exp"
     ],
-    "words": 102,
+    "words": 104,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 30,
     "id": "continuous-candidate-spaces",
-    "title": "The same mechanism can select a real number",
+    "title": "Select a numerical candidate",
     "section": "Choose an output by its score",
     "sources": [
       "L continuous exponential mechanism, p. 8"
@@ -588,14 +588,14 @@
       "bound-both-changing-factors"
     ],
     "boxes": [],
-    "words": 120,
+    "words": 145,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 31,
     "id": "bound-the-chance-of-a-poor-choice",
-    "title": "Bound the chance of selecting a poor score",
+    "title": "Bound a poor choice’s chance",
     "section": "Choose an output by its score",
     "sources": [
       "L Theorem 5 proof, p. 9"
@@ -614,7 +614,7 @@
   {
     "number": 32,
     "id": "solve-for-a-useful-score-gap",
-    "title": "Choose the score gap from the desired confidence",
+    "title": "Choose a score shortfall",
     "section": "Choose an output by its score",
     "sources": [
       "L Theorem 5 and example, p. 9"
@@ -628,14 +628,14 @@
     "boxes": [
       "thm-utility"
     ],
-    "words": 111,
+    "words": 107,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 33,
     "id": "publish-only-stable-bins",
-    "title": "Release counts only for sufficiently stable categories",
+    "title": "Publish a sparse histogram",
     "section": "Build a sparse private histogram",
     "sources": [
       "E Q2(b.1–b.3); P Laplace distribution"
@@ -647,14 +647,14 @@
       "solve-for-a-useful-score-gap"
     ],
     "boxes": [],
-    "words": 133,
+    "words": 121,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 34,
     "id": "protect-a-bin-that-stays-present",
-    "title": "Protect a bin whose count stays positive",
+    "title": "A bin stays present",
     "section": "Build a sparse private histogram",
     "sources": [
       "E Q2(b.2); P Laplace privacy proof"
@@ -666,14 +666,14 @@
       "publish-only-stable-bins"
     ],
     "boxes": [],
-    "words": 114,
+    "words": 128,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 35,
     "id": "protect-a-bin-that-can-disappear",
-    "title": "Make a singleton survive only rarely",
+    "title": "A bin can disappear",
     "section": "Build a sparse private histogram",
     "sources": [
       "E Q2(b.3–b.4)"
@@ -685,14 +685,14 @@
       "protect-a-bin-that-stays-present"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 137,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 36,
     "id": "account-for-deleted-counts",
-    "title": "Include the error caused by suppressing a count",
+    "title": "Account for suppressed counts",
     "section": "Build a sparse private histogram",
     "sources": [
       "E Q2(b.5)"
@@ -704,14 +704,14 @@
       "protect-a-bin-that-can-disappear"
     ],
     "boxes": [],
-    "words": 132,
+    "words": 119,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 37,
     "id": "make-all-noises-small-together",
-    "title": "Make the error bound hold for all bins at once",
+    "title": "Bound every bin’s error",
     "section": "Build a sparse private histogram",
     "sources": [
       "E Q2(b.5)"
@@ -723,14 +723,14 @@
       "account-for-deleted-counts"
     ],
     "boxes": [],
-    "words": 85,
+    "words": 92,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 38,
     "id": "make-a-stable-learner-private",
-    "title": "Select a repeated learned answer privately",
+    "title": "Privatize a stable learner",
     "section": "Apply the histogram to private learning",
     "sources": [
       "E Q2(d.1–d.2)"
@@ -742,14 +742,14 @@
       "make-all-noises-small-together"
     ],
     "boxes": [],
-    "words": 165,
+    "words": 160,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 39,
     "id": "count-independent-block-votes",
-    "title": "Show that the desired rule receives many votes",
+    "title": "Establish the winning lead",
     "section": "Apply the histogram to private learning",
     "sources": [
       "E Q2(d.2); P Hoeffding bound"
@@ -761,14 +761,14 @@
       "make-a-stable-learner-private"
     ],
     "boxes": [],
-    "words": 135,
+    "words": 134,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 40,
     "id": "preserve-the-winning-gap",
-    "title": "Prove that the correct rule remains the winner",
+    "title": "Preserve the lead privately",
     "section": "Apply the histogram to private learning",
     "sources": [
       "E Q2(d.2), complete winning-gap calculation"
@@ -780,7 +780,7 @@
       "count-independent-block-votes"
     ],
     "boxes": [],
-    "words": 127,
+    "words": 116,
     "interactive": false,
     "figures": 0
   }

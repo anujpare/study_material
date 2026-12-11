@@ -1,5 +1,7 @@
 # First-reading rewrite audit — 11 December 2026
 
+> **Historical review, superseded for prose.** The learner rejected the writing published at `f429b2f0b414b687a184c6d8a3b1217d7d108bce`, despite the mechanical checks recorded here. The subsequent complete explanatory rewrite and independent reading are documented in `FRESH_PROSE_REVIEW_2026-12-11.md`. The source corrections below remain relevant; earlier statements about teaching quality are not evidence that the rejected prose met the learner's needs.
+
 ## Scope and process
 
 The requested five compact PETS decks were audited in their previous 30-card versions before rewriting. Their 150 original cards became 200 cards: 40 per course, the user’s absolute maximum. The reader’s established font sizes and three-phone-viewport limit remain. The original source PDFs are not republished.

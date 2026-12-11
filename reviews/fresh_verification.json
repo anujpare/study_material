@@ -1,0 +1,38 @@
+{
+  "baseline_commit": "f429b2f0b414b687a184c6d8a3b1217d7d108bce",
+  "content_gate": "passed",
+  "combined_browser_gate": "passed",
+  "courses": {
+    "mpc-workbench": {
+      "cards": 40,
+      "reading_states": 480,
+      "interaction_layouts": 17,
+      "issue_count": 0
+    },
+    "differential-privacy": {
+      "cards": 40,
+      "reading_states": 480,
+      "interaction_layouts": 23,
+      "issue_count": 0
+    },
+    "approximate-dp": {
+      "cards": 40,
+      "reading_states": 480,
+      "interaction_layouts": 23,
+      "issue_count": 0
+    },
+    "data-anonymization": {
+      "cards": 40,
+      "reading_states": 480,
+      "interaction_layouts": 21,
+      "issue_count": 0
+    },
+    "private-learning": {
+      "cards": 40,
+      "reading_states": 480,
+      "interaction_layouts": 26,
+      "issue_count": 0
+    }
+  },
+  "limitations": "Browser measurements and source checks do not prove reader comprehension; prose was reviewed separately."
+}
