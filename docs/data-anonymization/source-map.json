@@ -2,58 +2,49 @@
   {
     "number": 1,
     "id": "released-answer",
-    "title": "The released answer can be the privacy leak.",
-    "section": "From rows to people",
+    "title": "First ask what the released answer reveals",
+    "section": "From released rows to identified people",
     "sources": [
-      "L pp. 1–2",
-      "W7 Q1(b)"
+      "L pp. 1–2; W7 Q1(b)"
     ],
     "concepts": [
-      "trusted curator",
-      "allowed-output leakage",
-      "private data analysis"
+      "An allowed answer can reveal a private record"
     ],
     "requires": [],
     "boxes": [],
-    "words": 136,
+    "words": 158,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 2,
     "id": "pseudonyms-and-linking",
-    "title": "Removing names leaves other ways to identify a row.",
-    "section": "From rows to people",
+    "title": "Removing a name does not remove every identifier",
+    "section": "From released rows to identified people",
     "sources": [
       "L pp. 2–4"
     ],
     "concepts": [
-      "pseudonymization",
-      "auxiliary information",
-      "enumeration attack"
+      "Pseudonyms leave auxiliary-information linking possible"
     ],
     "requires": [
       "released-answer"
     ],
     "boxes": [],
-    "words": 173,
+    "words": 163,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 3,
     "id": "k-anonymity",
-    "title": "Make each released identifying pattern occur several times.",
-    "section": "From rows to people",
+    "title": "Make identifying patterns repeat",
+    "section": "From released rows to identified people",
     "sources": [
-      "L Definition 1 and tables, pp. 4–5",
-      "W7 Q1(c)"
+      "L Definition 1, pp. 4–5; W7 Q1(c)"
     ],
     "concepts": [
-      "k-anonymity",
-      "quasi-identifiers",
-      "generalization",
-      "suppression"
+      "k-anonymity constrains group sizes for specified columns"
     ],
     "requires": [
       "pseudonyms-and-linking"
@@ -61,216 +52,99 @@
     "boxes": [
       "def-k-anonymity"
     ],
-    "words": 135,
+    "words": 143,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 4,
     "id": "attribute-disclosure",
-    "title": "Uncertain identity can still leave a certain diagnosis.",
-    "section": "From rows to people",
+    "title": "A hidden row identity can still reveal the diagnosis",
+    "section": "From released rows to identified people",
     "sources": [
       "L attacks, p. 5"
     ],
     "concepts": [
-      "homogeneity attack",
-      "background-knowledge attack",
-      "attribute versus identity disclosure"
+      "Attribute disclosure does not require unique row identification"
     ],
     "requires": [
       "k-anonymity"
     ],
     "boxes": [],
-    "words": 146,
+    "words": 155,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 5,
     "id": "release-intersection",
-    "title": "Two releases can remove each other’s ambiguity.",
-    "section": "From rows to people",
+    "title": "Combine the possibilities from two releases",
+    "section": "From released rows to identified people",
     "sources": [
-      "L composition attack and second table, p. 5"
+      "L composition attack, p. 5"
     ],
     "concepts": [
-      "composition attack",
-      "intersection of candidate values"
+      "Two releases can eliminate each other’s uncertainty"
     ],
     "requires": [
       "attribute-disclosure"
     ],
     "boxes": [],
-    "words": 125,
+    "words": 136,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 6,
     "id": "algorithm-aware-release",
-    "title": "The choice of a generalized range can reveal its endpoints.",
-    "section": "From rows to people",
+    "title": "An algorithm can expose exact ages",
+    "section": "From released rows to identified people",
     "sources": [
-      "L downcoding, pp. 5–6",
-      "T minimal-range example"
+      "L downcoding, pp. 5–6; T specified two-person example"
     ],
     "concepts": [
-      "downcoding",
-      "algorithm-dependent leakage"
+      "An algorithm’s range-selection rule can reveal original values"
     ],
     "requires": [
       "release-intersection"
     ],
     "boxes": [],
-    "words": 154,
+    "words": 172,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 7,
     "id": "partial-profiles",
-    "title": "A few known attributes can narrow a long profile.",
-    "section": "Linking in many dimensions",
+    "title": "A few known attributes can identify a long profile",
+    "section": "Matching partial profiles",
     "sources": [
-      "W7 Q2 setup, pp. 1–2",
-      "T finite prefix illustration"
+      "W7 Q2; T fixed-prefix interactive example"
     ],
     "concepts": [
-      "partial profile",
-      "candidate filtering",
-      "sampling model"
+      "A profile is filtered by agreement at all observed coordinates"
     ],
     "requires": [
       "algorithm-aware-release"
     ],
     "boxes": [],
-    "words": 126,
+    "words": 143,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 8,
-    "id": "linking-probability",
-    "title": "How likely is a false match?",
-    "section": "Linking in many dimensions",
+    "id": "sampling-without-replacement",
+    "title": "Count false matches when positions cannot repeat",
+    "section": "Matching partial profiles",
     "sources": [
-      "W7 Q2(a–b), p. 2"
+      "L linking attacks, pp. 2–5; W7 Q2(a)"
     ],
     "concepts": [
-      "sampling without replacement",
-      "union bound",
-      "logarithmic sample requirement"
+      "Sampling distinct positions requires conditional multiplication"
     ],
     "requires": [
       "partial-profiles"
-    ],
-    "boxes": [],
-    "words": 140,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 9,
-    "id": "sparse-profile-linking",
-    "title": "When no similar neighbor exists, approximate matching becomes exact.",
-    "section": "Linking in many dimensions",
-    "sources": [
-      "W7 Q2(c), p. 2"
-    ],
-    "concepts": [
-      "sparse database",
-      "exact profile reconstruction",
-      "failure-event union"
-    ],
-    "requires": [
-      "linking-probability"
-    ],
-    "boxes": [],
-    "words": 139,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 10,
-    "id": "aggregate-constraints",
-    "title": "Averages and medians constrain individual records.",
-    "section": "From aggregates to rows",
-    "sources": [
-      "L census table and worked constraint, pp. 6–7"
-    ],
-    "concepts": [
-      "aggregate constraints",
-      "mean and median",
-      "reconstruction feasibility"
-    ],
-    "requires": [
-      "sparse-profile-linking"
-    ],
-    "boxes": [],
-    "words": 105,
-    "interactive": true,
-    "figures": 0
-  },
-  {
-    "number": 11,
-    "id": "differencing",
-    "title": "Two large-group totals can isolate one person.",
-    "section": "From aggregates to rows",
-    "sources": [
-      "L overlapping aggregates, pp. 6–8",
-      "T differencing example"
-    ],
-    "concepts": [
-      "differencing",
-      "query overlap",
-      "suppression limits"
-    ],
-    "requires": [
-      "aggregate-constraints"
-    ],
-    "boxes": [],
-    "words": 138,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 12,
-    "id": "query-model",
-    "title": "A subset query is a weighted sum with zero-or-one weights.",
-    "section": "Formal reconstruction model",
-    "sources": [
-      "L formal model and query diagram, pp. 7–9"
-    ],
-    "concepts": [
-      "private-bit database",
-      "predicate vector",
-      "normalized subset query",
-      "observer knowledge"
-    ],
-    "requires": [
-      "differencing"
-    ],
-    "boxes": [],
-    "words": 91,
-    "interactive": false,
-    "figures": 2
-  },
-  {
-    "number": 13,
-    "id": "bounded-error",
-    "title": "The error bound must name its units and its assumptions.",
-    "section": "Formal reconstruction model",
-    "sources": [
-      "L bounded-noise model, p. 8"
-    ],
-    "concepts": [
-      "absolute error",
-      "normalized versus count units",
-      "arbitrary correlated errors"
-    ],
-    "requires": [
-      "query-model"
     ],
     "boxes": [],
     "words": 119,
@@ -278,19 +152,129 @@
     "figures": 0
   },
   {
-    "number": 14,
-    "id": "blatant-nonprivacy",
-    "title": "Reconstructing almost every bit is a formal failure criterion.",
-    "section": "Formal reconstruction model",
+    "number": 9,
+    "id": "linking-probability",
+    "title": "Find a sufficiently similar row before asking for exact identity",
+    "section": "Matching partial profiles",
     "sources": [
-      "L Definition 2, p. 9",
-      "W7 Q1(d)"
+      "L linking attacks, pp. 2–5; W7 Q2(b)"
     ],
     "concepts": [
-      "Hamming distance",
-      "little-o notation",
-      "high probability",
-      "blatant non-privacy"
+      "Approximate profile recovery does not require unique identification"
+    ],
+    "requires": [
+      "sampling-without-replacement"
+    ],
+    "boxes": [],
+    "words": 134,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 10,
+    "id": "sparse-profile-linking",
+    "title": "Separate unusual targets from failed random sampling",
+    "section": "Matching partial profiles",
+    "sources": [
+      "L linking attacks, pp. 2–5; W7 Q2(c)"
+    ],
+    "concepts": [
+      "A sparse profile table upgrades approximate recovery to exact recovery"
+    ],
+    "requires": [
+      "linking-probability"
+    ],
+    "boxes": [],
+    "words": 130,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 11,
+    "id": "aggregate-constraints",
+    "title": "An average and a median restrict the original records",
+    "section": "Aggregate answers become constraints",
+    "sources": [
+      "L census example, pp. 6–7; T three-age calculation"
+    ],
+    "concepts": [
+      "Aggregate releases translate into simultaneous constraints"
+    ],
+    "requires": [
+      "sparse-profile-linking"
+    ],
+    "boxes": [],
+    "words": 114,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 12,
+    "id": "differencing",
+    "title": "Subtract overlapping totals to isolate one person",
+    "section": "Aggregate answers become constraints",
+    "sources": [
+      "L aggregate attacks and query model, pp. 6–9"
+    ],
+    "concepts": [
+      "Overlapping totals can expose a single private bit"
+    ],
+    "requires": [
+      "aggregate-constraints"
+    ],
+    "boxes": [],
+    "words": 122,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 13,
+    "id": "query-model",
+    "title": "Represent a counting query as a selection vector",
+    "section": "Aggregate answers become constraints",
+    "sources": [
+      "L normalized counting query, pp. 8–9; W7 Q3(a)"
+    ],
+    "concepts": [
+      "A query is a normalized dot product with a public selection vector"
+    ],
+    "requires": [
+      "differencing"
+    ],
+    "boxes": [],
+    "words": 131,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 14,
+    "id": "bounded-error",
+    "title": "State exactly how inaccurate each answer may be",
+    "section": "Aggregate answers become constraints",
+    "sources": [
+      "L error model, p. 9; W7 Q3(a)"
+    ],
+    "concepts": [
+      "A bounded normalized error has a definite count scale"
+    ],
+    "requires": [
+      "query-model"
+    ],
+    "boxes": [],
+    "words": 130,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 15,
+    "id": "blatant-nonprivacy",
+    "title": "Define what it means to recover almost the whole database",
+    "section": "Aggregate answers become constraints",
+    "sources": [
+      "L Definition 2, p. 9; W7 Q1"
+    ],
+    "concepts": [
+      "Blatant non-privacy requires two vanishing error quantities"
     ],
     "requires": [
       "bounded-error"
@@ -298,22 +282,20 @@
     "boxes": [
       "def-blatant"
     ],
-    "words": 109,
+    "words": 149,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 15,
+    "number": 16,
     "id": "all-subset-attack",
-    "title": "Ask every subset, then retain a database that fits every answer.",
-    "section": "All-subsets reconstruction",
+    "title": "Search for a database compatible with every answer",
+    "section": "Aggregate answers become constraints",
     "sources": [
       "L Theorem 1 and attack, pp. 9–10"
     ],
     "concepts": [
-      "all-subsets theorem",
-      "consistent candidate",
-      "exhaustive reconstruction"
+      "An exhaustive consistency search always has a feasible candidate"
     ],
     "requires": [
       "blatant-nonprivacy"
@@ -321,65 +303,58 @@
     "boxes": [
       "thm-all-subsets"
     ],
-    "words": 124,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 16,
-    "id": "four-en-proof",
-    "title": "A query can collect only mistakes of one direction.",
-    "section": "All-subsets reconstruction",
-    "sources": [
-      "L Theorem 1 proof, p. 10"
-    ],
-    "concepts": [
-      "two error budgets",
-      "witness subsets",
-      "four E n derivation"
-    ],
-    "requires": [
-      "all-subset-attack"
-    ],
-    "boxes": [],
-    "words": 109,
+    "words": 155,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 17,
-    "id": "reconstruction-budget",
-    "title": "Some ambiguity can attain the bound.",
-    "section": "All-subsets reconstruction",
+    "id": "four-en-proof",
+    "title": "Budget for both answers before counting the wrong bits",
+    "section": "Aggregate answers become constraints",
     "sources": [
-      "L numerical example, p. 9",
-      "T exact witness experiment"
+      "L Theorem 1 proof, p. 10"
     ],
     "concepts": [
-      "sharpness example",
-      "constant versus vanishing error fraction"
+      "Separate upward and downward mistakes yield the four-En bound"
+    ],
+    "requires": [
+      "all-subset-attack"
+    ],
+    "boxes": [],
+    "words": 145,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 18,
+    "id": "reconstruction-budget",
+    "title": "See when a wrong candidate can share the same replies",
+    "section": "Aggregate answers become constraints",
+    "sources": [
+      "L Theorem 1, p. 10; T exact eight-bit feasibility calculation"
+    ],
+    "concepts": [
+      "A common bounded-error transcript exists exactly at the two-error distance bound"
     ],
     "requires": [
       "four-en-proof"
     ],
     "boxes": [],
-    "words": 121,
+    "words": 133,
     "interactive": true,
     "figures": 0
   },
   {
-    "number": 18,
+    "number": 19,
     "id": "linear-query-theorem",
-    "title": "Reconstruction does not require exponentially many queries.",
-    "section": "From random queries to a usable attack",
+    "title": "Separate the number of questions from the recovery algorithm",
+    "section": "Why fewer queries can suffice",
     "sources": [
-      "L Theorem 2, pp. 10–11",
-      "DN Theorem 3 and query phase, PDF p. 4"
+      "L Theorem 2, pp. 10–11; DN Theorem 3 and query phase"
     ],
     "concepts": [
-      "linear-query reconstruction",
-      "normalized square-root threshold",
-      "query-count quantifiers"
+      "The square-root error threshold supports reconstruction with few queries"
     ],
     "requires": [
       "reconstruction-budget"
@@ -387,137 +362,305 @@
     "boxes": [
       "thm-linear"
     ],
-    "words": 134,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 19,
-    "id": "random-query-separation",
-    "title": "A random subset is unlikely to hide many fixed disagreements.",
-    "section": "From random queries to a usable attack",
-    "sources": [
-      "L random-query sketch, p. 11",
-      "DN anti-concentration argument",
-      "T binary-candidate formulation"
-    ],
-    "concepts": [
-      "anti-concentration",
-      "fixed candidate",
-      "binomial point-mass bound"
-    ],
-    "requires": [
-      "linear-query-theorem"
-    ],
-    "boxes": [],
-    "words": 105,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 20,
-    "id": "all-candidates-at-once",
-    "title": "The query set must reject every far candidate at once.",
-    "section": "From random queries to a usable attack",
+    "id": "random-query-counting",
+    "title": "Express one random query as a sum of independent bits",
+    "section": "Why fewer queries can suffice",
     "sources": [
-      "L Theorem 2 sketch, pp. 10–11",
-      "T explicit simultaneous binary-candidate proof"
+      "L random-query sketch, pp. 10–11; T explicit shifted-binomial reduction"
     ],
     "concepts": [
-      "uniform candidate rejection",
-      "independent query repetitions",
-      "existence versus efficient recovery"
+      "A random query difference is a shifted binomial sum"
     ],
     "requires": [
-      "random-query-separation"
+      "linear-query-theorem"
     ],
     "boxes": [],
-    "words": 132,
+    "words": 129,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 21,
-    "id": "linear-system",
-    "title": "Collect the answers into a system of linear equations.",
-    "section": "A constructive efficient attack",
+    "id": "random-query-separation",
+    "title": "Bound the chance that one query misses a large disagreement",
+    "section": "Why fewer queries can suffice",
     "sources": [
-      "W7 Q3(a–b), pp. 2–3",
-      "T constructive matrix route"
+      "L Theorem 2 sketch; T supplied binomial maximum-mass bound and interval count"
     ],
     "concepts": [
-      "query matrix",
+      "A small interval cannot contain much of the random query difference"
+    ],
+    "requires": [
+      "random-query-counting"
+    ],
+    "boxes": [],
+    "words": 120,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "all-candidates-at-once",
+    "title": "Reject all far candidates together",
+    "section": "Why fewer queries can suffice",
+    "sources": [
+      "L Theorem 2; T complete simultaneous binary-candidate argument"
+    ],
+    "concepts": [
+      "The union bound removes all far binary candidates with high probability"
+    ],
+    "requires": [
+      "random-query-separation"
+    ],
+    "boxes": [],
+    "words": 117,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 23,
+    "id": "linear-system",
+    "title": "Put the noisy query answers into a matrix equation",
+    "section": "Solve the noisy equations",
+    "sources": [
+      "W7 Q3(a)",
+      "T · matrix notation and numerical row example"
+    ],
+    "concepts": [
+      "matrix rows and columns",
+      "normalized query matrix",
       "matrix-vector multiplication",
+      "Euclidean length",
       "least squares"
     ],
     "requires": [
       "all-candidates-at-once"
     ],
     "boxes": [],
-    "words": 126,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 22,
-    "id": "orthogonal-signs",
-    "title": "Choose sign patterns whose cross terms cancel.",
-    "section": "A constructive efficient attack",
-    "sources": [
-      "T Hadamard construction and induction"
-    ],
-    "concepts": [
-      "orthogonal rows",
-      "Hadamard recursion",
-      "matrix symmetry"
-    ],
-    "requires": [
-      "linear-system"
-    ],
-    "boxes": [],
-    "words": 133,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 23,
-    "id": "legal-subset-queries",
-    "title": "Build signed sums from the subset queries we are allowed to ask.",
-    "section": "A constructive efficient attack",
-    "sources": [
-      "T legal implementation of signed queries",
-      "L normalized subset-query model, p. 8"
-    ],
-    "concepts": [
-      "signed-to-subset conversion",
-      "reuse total query",
-      "three E error bound"
-    ],
-    "requires": [
-      "orthogonal-signs"
-    ],
-    "boxes": [],
-    "words": 108,
+    "words": 128,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 24,
-    "id": "invert-the-answers",
-    "title": "Orthogonality gives a direct formula for the secret vector.",
-    "section": "A constructive efficient attack",
+    "id": "multiply-matrices",
+    "title": "Matrix products describe consecutive computations",
+    "section": "Solve the noisy equations",
     "sources": [
-      "T explicit Hadamard inversion",
-      "W7 Q3(b), inverse-error identity"
+      "W7 Q3(b,c) · required matrix operations",
+      "T · row-column examples"
     ],
     "concepts": [
+      "matrix multiplication",
+      "composition order",
       "transpose",
-      "identity matrix",
-      "explicit reconstruction",
-      "polynomial computation"
+      "identity",
+      "inverse"
+    ],
+    "requires": [
+      "linear-system"
+    ],
+    "boxes": [],
+    "words": 124,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 25,
+    "id": "orthogonal-transformations",
+    "title": "An orthogonal matrix preserves Euclidean length",
+    "section": "Solve the noisy equations",
+    "sources": [
+      "W7 Q3(b,c) · orthogonal matrices",
+      "T · expanded length calculation"
+    ],
+    "concepts": [
+      "perpendicular vectors",
+      "unit vectors",
+      "orthogonal matrix",
+      "transpose inverse",
+      "length preservation"
+    ],
+    "requires": [
+      "multiply-matrices"
+    ],
+    "boxes": [],
+    "words": 107,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 26,
+    "id": "singular-values",
+    "title": "Singular values tell us how a matrix stretches different directions",
+    "section": "Solve the noisy equations",
+    "sources": [
+      "W7 Q3(b,c) · supplied SVD theorem"
+    ],
+    "concepts": [
+      "singular value decomposition",
+      "matrix dimensions",
+      "directional scale",
+      "full column rank",
+      "smallest singular value"
+    ],
+    "requires": [
+      "orthogonal-transformations"
+    ],
+    "boxes": [],
+    "words": 127,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 27,
+    "id": "pseudoinverse-least-squares",
+    "title": "Reverse the nonzero scales to obtain the least-squares estimate",
+    "section": "Solve the noisy equations",
+    "sources": [
+      "W7 Q3(b)",
+      "T · full-column-rank least-squares derivation"
+    ],
+    "concepts": [
+      "pseudoinverse",
+      "reciprocal scales",
+      "left inverse",
+      "least-squares minimization"
+    ],
+    "requires": [
+      "singular-values"
+    ],
+    "boxes": [],
+    "words": 94,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 28,
+    "id": "general-reconstruction-error",
+    "title": "The smallest scale determines the reconstruction error bound",
+    "section": "Solve the noisy equations",
+    "sources": [
+      "W7 Q3(b,c)"
+    ],
+    "concepts": [
+      "error propagation",
+      "orthogonal norm preservation",
+      "minimum singular value bound",
+      "bounded coordinate errors"
+    ],
+    "requires": [
+      "pseudoinverse-least-squares"
+    ],
+    "boxes": [],
+    "words": 86,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 29,
+    "id": "normalization-correction",
+    "title": "Keep the query normalization when applying the homework bound",
+    "section": "Solve the noisy equations",
+    "sources": [
+      "W7 Q3(d) · normalization correction",
+      "T · conditional bound calculation"
+    ],
+    "concepts": [
+      "normalized versus raw query matrix",
+      "singular-value scaling",
+      "conditional source premise",
+      "little-o error comparison"
+    ],
+    "requires": [
+      "general-reconstruction-error"
+    ],
+    "boxes": [],
+    "words": 120,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 30,
+    "id": "orthogonal-signs",
+    "title": "Construct sign patterns with exactly known scale factors",
+    "section": "Solve the noisy equations",
+    "sources": [
+      "T · recursive Hadamard construction",
+      "W7 Q3 · connection to the general noisy-system framework"
+    ],
+    "concepts": [
+      "recursive sign matrix",
+      "block multiplication",
+      "orthogonal columns",
+      "known singular values",
+      "query legality"
+    ],
+    "requires": [
+      "normalization-correction"
+    ],
+    "boxes": [],
+    "words": 116,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 31,
+    "id": "legal-subset-queries",
+    "title": "Convert permitted subset counts into signed sums",
+    "section": "Recover the bits with explicit legal queries",
+    "sources": [
+      "T legal Hadamard queries; L subset-query model, p. 8"
+    ],
+    "concepts": [
+      "Signed queries can be implemented with legal subsets and a shared total"
+    ],
+    "requires": [
+      "orthogonal-signs"
+    ],
+    "boxes": [],
+    "words": 115,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 32,
+    "id": "invert-the-answers",
+    "title": "Use the column dot products to undo the queries",
+    "section": "Recover the bits with explicit legal queries",
+    "sources": [
+      "T explicit inversion; W7 Q3(b), inverse-error identity"
+    ],
+    "concepts": [
+      "Hadamard orthogonality yields an explicit noisy reconstruction"
     ],
     "requires": [
       "legal-subset-queries"
+    ],
+    "boxes": [],
+    "words": 110,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 33,
+    "id": "reconstruction-error",
+    "title": "Bound the combined error using the row dot products",
+    "section": "Recover the bits with explicit legal queries",
+    "sources": [
+      "T full orthogonality expansion; W7 Q3(c), error-amplification objective"
+    ],
+    "concepts": [
+      "The squared reconstruction error is bounded under arbitrary bounded query errors"
+    ],
+    "requires": [
+      "invert-the-answers"
     ],
     "boxes": [],
     "words": 96,
@@ -525,23 +668,18 @@
     "figures": 0
   },
   {
-    "number": 25,
-    "id": "reconstruction-error",
-    "title": "Bound the total squared error before rounding any bits.",
-    "section": "A constructive efficient attack",
+    "number": 34,
+    "id": "round-to-bits",
+    "title": "Translate squared error into a number of wrong bits",
+    "section": "Recover the bits with explicit legal queries",
     "sources": [
-      "T orthogonality-based error bound",
-      "W7 Q3(c), error-amplification objective",
-      "W7 Q3(d), normalization correction"
+      "W7 Q3(d), rounding step; T corrected constructive bound"
     ],
     "concepts": [
-      "Euclidean length",
-      "cross-term cancellation",
-      "worst-case reconstruction error",
-      "normalization correction"
+      "Every wrong rounded bit consumes at least one quarter of squared error"
     ],
     "requires": [
-      "invert-the-answers"
+      "reconstruction-error"
     ],
     "boxes": [],
     "words": 119,
@@ -549,39 +687,15 @@
     "figures": 0
   },
   {
-    "number": 26,
-    "id": "round-to-bits",
-    "title": "Every wrongly rounded bit consumes at least a quarter of the error.",
-    "section": "A constructive efficient attack",
-    "sources": [
-      "W7 Q3(d), rounding step, p. 4",
-      "T corrected explicit error bound"
-    ],
-    "concepts": [
-      "threshold rounding",
-      "squared error to Hamming distance",
-      "blatant non-privacy proof"
-    ],
-    "requires": [
-      "reconstruction-error"
-    ],
-    "boxes": [],
-    "words": 103,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 27,
+    "number": 35,
     "id": "padding-general-sizes",
-    "title": "Padding changes the query count, not the privacy conclusion.",
-    "section": "A constructive efficient attack",
+    "title": "Handle other sizes without changing the query denominator",
+    "section": "Recover the bits with explicit legal queries",
     "sources": [
-      "T arbitrary-size padding and normalization proof"
+      "T padding and normalization calculation"
     ],
     "concepts": [
-      "padding",
-      "original-size normalization",
-      "linear query count"
+      "Padding preserves the error bound with fewer than twice as many queries"
     ],
     "requires": [
       "round-to-bits"
@@ -592,66 +706,97 @@
     "figures": 0
   },
   {
-    "number": 28,
+    "number": 36,
     "id": "reconstruction-experiment",
-    "title": "Follow actual noisy queries through inversion and rounding.",
-    "section": "A constructive efficient attack",
+    "title": "Follow four actual replies through the reconstruction",
+    "section": "Recover the bits with explicit legal queries",
     "sources": [
-      "T exact four-query experiment"
+      "T deterministic four-person worked example"
     ],
     "concepts": [
-      "exact reconstruction example",
-      "error direction"
+      "The numerical reconstruction follows the same legal-query and inversion formulas"
     ],
     "requires": [
       "padding-general-sizes"
     ],
     "boxes": [],
-    "words": 130,
+    "words": 133,
     "interactive": true,
     "figures": 0
   },
   {
-    "number": 29,
-    "id": "large-noise-counterexample",
-    "title": "Large noise is not itself a privacy guarantee.",
-    "section": "What the attacks establish",
+    "number": 37,
+    "id": "original-linear-program",
+    "title": "Understand what the original linear program solves",
+    "section": "Relate the proofs to the original attacks",
     "sources": [
-      "W7 Q1(a), p. 1",
-      "DN motivating large-noise example, PDF p. 2"
+      "DN Theorem 3 and reconstruction algorithm; L LP proof-scope clarification"
     ],
     "concepts": [
-      "noise support",
-      "necessary versus sufficient conditions",
-      "singleton reconstruction"
+      "Linear programming relaxes binary candidates to fractional feasible values"
     ],
     "requires": [
       "reconstruction-experiment"
     ],
     "boxes": [],
-    "words": 125,
+    "words": 131,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 30,
-    "id": "individual-privacy",
-    "title": "One exposed person still matters.",
-    "section": "What the attacks establish",
+    "number": 38,
+    "id": "reconstruction-in-practice",
+    "title": "Understand the lecture’s practical attacks",
+    "section": "Relate the proofs to the original attacks",
     "sources": [
-      "W7 Q1(c–d), p. 1",
-      "L transition to differential privacy, p. 9"
+      "L practical attacks and discussion, pp. 6–7 and 11–12"
     ],
     "concepts": [
-      "limits of non-reconstruction",
-      "individual disclosure",
-      "table versus mechanism property"
+      "Practical reconstruction depends on the query interface, noise and auxiliary information"
+    ],
+    "requires": [
+      "original-linear-program"
+    ],
+    "boxes": [],
+    "words": 151,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 39,
+    "id": "large-noise-counterexample",
+    "title": "Large numerical error can still reveal the bit exactly",
+    "section": "Relate the proofs to the original attacks",
+    "sources": [
+      "W7 Q1(a), explicit count-unit convention"
+    ],
+    "concepts": [
+      "Large noise magnitude alone does not ensure privacy"
+    ],
+    "requires": [
+      "reconstruction-in-practice"
+    ],
+    "boxes": [],
+    "words": 126,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 40,
+    "id": "individual-privacy",
+    "title": "Failure to reconstruct everyone does not protect each person",
+    "section": "Relate the proofs to the original attacks",
+    "sources": [
+      "W7 Q1(d); L transition to a stronger privacy definition"
+    ],
+    "concepts": [
+      "Avoiding near-total reconstruction can coexist with complete disclosure of one person"
     ],
     "requires": [
       "large-noise-counterexample"
     ],
     "boxes": [],
-    "words": 140,
+    "words": 152,
     "interactive": false,
     "figures": 0
   }

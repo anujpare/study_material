@@ -53,7 +53,7 @@ fs.mkdirSync(output, {recursive:true});
   }
   const fontMetadata={native:await platformFonts()};
   const cards = await page.locator('.lesson-card').evaluateAll(elements => elements.map(el => ({id:el.id,title:el.dataset.title,section:el.dataset.section})));
-  assert(cards.length > 0 && cards.length <= 30, 'Card budget');
+  assert(cards.length > 0 && cards.length <= 40, '40-card absolute maximum');
   assert.equal(await page.locator('.lesson-card:visible').count(),1);
   assert.equal(await page.locator('[data-mjx-error], [data-mml-node="merror"]').count(),0,'MathJax errors');
   const baseFont = await page.locator('.lesson-body').first().evaluate(el => Number.parseFloat(getComputedStyle(el).fontSize));

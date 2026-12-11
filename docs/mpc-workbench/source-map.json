@@ -2,100 +2,164 @@
   {
     "number": 1,
     "id": "mpc-goal",
-    "title": "Compute together without pooling inputs.",
-    "section": "Define the promised information",
+    "title": "What may the answer reveal?",
+    "section": "Privacy model",
     "sources": [
-      "L pp. 1–3,9"
+      "L pp. 1–3,5,9"
     ],
     "concepts": [
       "MPC goal",
-      "allowed output leakage",
-      "running circuit"
+      "arithmetic circuit and wire",
+      "allowed output inference"
     ],
     "requires": [],
     "boxes": [],
-    "words": 138,
+    "words": 150,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 2,
     "id": "mpc-models",
-    "title": "Which behavior must the protocol withstand?",
-    "section": "Define the promised information",
+    "title": "Define the attacker’s powers.",
+    "section": "Privacy model",
     "sources": [
       "L pp. 2–3,6–8",
       "W Q2 setup, p. 1"
     ],
     "concepts": [
-      "semi-honest model",
-      "malicious model",
-      "coalition and channels"
+      "semi-honest and malicious behavior",
+      "coalition notation",
+      "channel assumptions"
     ],
     "requires": [
       "mpc-goal"
     ],
     "boxes": [],
-    "words": 126,
+    "words": 136,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 3,
-    "id": "simulation-definition",
-    "title": "Describe exactly what the adversary sees.",
-    "section": "Define the promised information",
+    "id": "random-choices",
+    "title": "Understand random execution records.",
+    "section": "Privacy model",
     "sources": [
-      "L Definition 1, p. 3"
+      "L p. 3; prerequisite"
     ],
     "concepts": [
-      "full simulation definition",
-      "joint adversary view",
-      "security notions"
+      "randomized execution",
+      "uniform probability",
+      "independence and joint distribution"
     ],
     "requires": [
       "mpc-models"
     ],
-    "boxes": [
-      "def-mpc"
-    ],
-    "words": 122,
+    "boxes": [],
+    "words": 137,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 4,
-    "id": "simulation-test",
-    "title": "Why is a uniform-looking message not enough?",
-    "section": "Define the promised information",
+    "id": "simulation-definition",
+    "title": "Simulate the observer’s record.",
+    "section": "Privacy model",
     "sources": [
-      "L Definition 1, p. 3",
-      "L circuit example, p. 5"
+      "L Definition 1, p. 3"
     ],
     "concepts": [
-      "joint versus marginal privacy",
-      "same-ideal-input counterexample"
+      "exact simulation definition",
+      "simulator inputs",
+      "correctness versus privacy"
     ],
     "requires": [
-      "simulation-definition"
+      "random-choices"
     ],
-    "boxes": [],
-    "words": 118,
+    "boxes": [
+      "def-mpc"
+    ],
+    "words": 132,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 5,
+    "id": "security-notions",
+    "title": "Compare security guarantees.",
+    "section": "Privacy model",
+    "sources": [
+      "L pp. 3,7–8"
+    ],
+    "concepts": [
+      "security parameter",
+      "efficient computation",
+      "perfect statistical computational security"
+    ],
+    "requires": [
+      "simulation-definition"
+    ],
+    "boxes": [],
+    "words": 152,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 6,
+    "id": "field-arithmetic",
+    "title": "Calculate with field remainders.",
+    "section": "Privacy model",
+    "sources": [
+      "L pp. 4,10"
+    ],
+    "concepts": [
+      "finite field",
+      "modular arithmetic",
+      "multiplicative inverse"
+    ],
+    "requires": [
+      "security-notions"
+    ],
+    "boxes": [],
+    "words": 132,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 7,
+    "id": "simulation-test",
+    "title": "Inspect messages together.",
+    "section": "Privacy model",
+    "sources": [
+      "L pp. 3,5",
+      "W Q1(b), p. 1"
+    ],
+    "concepts": [
+      "whole-view counterexample",
+      "identical permitted information"
+    ],
+    "requires": [
+      "field-arithmetic",
+      "simulation-definition"
+    ],
+    "boxes": [],
+    "words": 131,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 8,
     "id": "additive-sharing",
-    "title": "Represent a secret by components whose sum is correct.",
-    "section": "Compute on shared wires",
+    "title": "Share a secret additively.",
+    "section": "Shared arithmetic",
     "sources": [
       "L Definition 2, p. 4"
     ],
     "concepts": [
-      "finite-field arithmetic",
-      "additive sharing definition",
-      "share-vector notation"
+      "additive sharing construction",
+      "share-vector notation",
+      "reconstruction"
     ],
     "requires": [
       "simulation-test"
@@ -103,22 +167,22 @@
     "boxes": [
       "def-additive"
     ],
-    "words": 87,
+    "words": 118,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 6,
+    "number": 9,
     "id": "additive-privacy",
-    "title": "Prove privacy for the entire observed tuple.",
-    "section": "Compute on shared wires",
+    "title": "Prove additive sharing privacy.",
+    "section": "Shared arithmetic",
     "sources": [
-      "L Lemma 1, p. 4"
+      "L Lemma 1, p. 4",
+      "W Q1(a.i), p. 1"
     ],
     "concepts": [
-      "full additive privacy proof",
-      "counting completions",
-      "uniform coalition view"
+      "coalition-view counting proof",
+      "information-theoretic sharing"
     ],
     "requires": [
       "additive-sharing"
@@ -126,44 +190,44 @@
     "boxes": [
       "lemma-additive"
     ],
-    "words": 122,
+    "words": 126,
     "interactive": true,
     "figures": 0
   },
   {
-    "number": 7,
+    "number": 10,
     "id": "input-sharing",
-    "title": "Separate the input owner from each share holder.",
-    "section": "Compute on shared wires",
+    "title": "Distribute each input.",
+    "section": "Shared arithmetic",
     "sources": [
       "L pp. 4–5"
     ],
     "concepts": [
-      "input sharing exchange",
-      "owner-holder indices",
-      "input constraints in simulation"
+      "owner-holder indexing",
+      "input distribution protocol",
+      "known-input simulation constraint"
     ],
     "requires": [
       "additive-privacy"
     ],
     "boxes": [],
-    "words": 131,
+    "words": 161,
     "interactive": false,
     "figures": 1
   },
   {
-    "number": 8,
+    "number": 11,
     "id": "local-addition",
-    "title": "Keep the circuit invariant one gate at a time.",
-    "section": "Compute on shared wires",
+    "title": "Add shared values.",
+    "section": "Shared arithmetic",
     "sources": [
-      "L boxed GMW observation, p. 4",
-      "L pp. 5,8"
+      "L pp. 4–5",
+      "W Q1(a.ii), p. 1"
     ],
     "concepts": [
-      "wire invariant",
       "local addition correctness",
-      "gate composition"
+      "circuit composition",
+      "local information"
     ],
     "requires": [
       "input-sharing"
@@ -171,240 +235,233 @@
     "boxes": [
       "gmw-gates"
     ],
-    "words": 130,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 9,
-    "id": "public-constants",
-    "title": "A public constant needs only local arithmetic.",
-    "section": "Compute on shared wires",
-    "sources": [
-      "L §2.4, p. 6"
-    ],
-    "concepts": [
-      "public scaling",
-      "public addition",
-      "single correction component"
-    ],
-    "requires": [
-      "local-addition"
-    ],
-    "boxes": [],
-    "words": 102,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 10,
-    "id": "multiplication-obstacle",
-    "title": "Local products miss the cross terms.",
-    "section": "Compute on shared wires",
-    "sources": [
-      "L §2.5, p. 6"
-    ],
-    "concepts": [
-      "multiplication cross terms",
-      "need for interaction"
-    ],
-    "requires": [
-      "public-constants"
-    ],
-    "boxes": [],
-    "words": 99,
-    "interactive": true,
-    "figures": 0
-  },
-  {
-    "number": 11,
-    "id": "beaver-triple",
-    "title": "Prepare correlated randomness before seeing the inputs.",
-    "section": "Multiply with fresh masks",
-    "sources": [
-      "L pp. 6–8"
-    ],
-    "concepts": [
-      "Beaver triple setup",
-      "independent sharing randomness",
-      "dealer observation assumption"
-    ],
-    "requires": [
-      "multiplication-obstacle"
-    ],
-    "boxes": [],
-    "words": 106,
+    "words": 134,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 12,
-    "id": "beaver-identity",
-    "title": "Rewrite the product around quantities we can open.",
-    "section": "Multiply with fresh masks",
+    "id": "public-constants",
+    "title": "Apply public constants.",
+    "section": "Shared arithmetic",
+    "sources": [
+      "L §2.4, p. 6"
+    ],
+    "concepts": [
+      "public scaling",
+      "one-copy public addition"
+    ],
+    "requires": [
+      "local-addition"
+    ],
+    "boxes": [],
+    "words": 115,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 13,
+    "id": "multiplication-obstacle",
+    "title": "Why local multiplication fails.",
+    "section": "Shared arithmetic",
+    "sources": [
+      "L §2.5, p. 6"
+    ],
+    "concepts": [
+      "cross terms",
+      "failure of componentwise products"
+    ],
+    "requires": [
+      "public-constants"
+    ],
+    "boxes": [],
+    "words": 94,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 14,
+    "id": "beaver-triple",
+    "title": "Prepare a Beaver triple.",
+    "section": "Beaver multiplication",
     "sources": [
       "L pp. 6–7"
     ],
     "concepts": [
-      "Beaver product identity",
-      "purpose of public differences",
+      "Beaver triple",
+      "dealer and preprocessing",
+      "mask secrecy assumptions"
+    ],
+    "requires": [
+      "multiplication-obstacle"
+    ],
+    "boxes": [],
+    "words": 152,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 15,
+    "id": "beaver-identity",
+    "title": "Derive the product identity.",
+    "section": "Beaver multiplication",
+    "sources": [
+      "L p. 6"
+    ],
+    "concepts": [
+      "Beaver expansion",
+      "available local operations",
       "correctness versus privacy"
     ],
     "requires": [
       "beaver-triple"
     ],
     "boxes": [],
-    "words": 118,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 13,
-    "id": "beaver-protocol",
-    "title": "Open the differences, then assemble the output shares.",
-    "section": "Multiply with fresh masks",
-    "sources": [
-      "L Beaver steps 1–3, p. 7"
-    ],
-    "concepts": [
-      "Beaver message protocol",
-      "output share formula",
-      "single public correction"
-    ],
-    "requires": [
-      "beaver-identity"
-    ],
-    "boxes": [],
-    "words": 89,
-    "interactive": true,
-    "figures": 2
-  },
-  {
-    "number": 14,
-    "id": "mask-privacy",
-    "title": "Prove privacy conditional on the coalition’s existing view.",
-    "section": "Multiply with fresh masks",
-    "sources": [
-      "L pp. 6–8"
-    ],
-    "concepts": [
-      "conditional joint Beaver privacy",
-      "fresh-sharing invariant",
-      "gate simulator"
-    ],
-    "requires": [
-      "beaver-protocol"
-    ],
-    "boxes": [],
-    "words": 133,
-    "interactive": false,
-    "figures": 0
-  },
-  {
-    "number": 15,
-    "id": "online-simulator",
-    "title": "Simulate the complete view.",
-    "section": "Multiply with fresh masks",
-    "sources": [
-      "L Definition 1, p. 3",
-      "L analysis, p. 8; explicit output-refresh addition"
-    ],
-    "concepts": [
-      "complete online simulator",
-      "output conditioning",
-      "zero-sharing refresh",
-      "all proper coalitions"
-    ],
-    "requires": [
-      "mask-privacy"
-    ],
-    "boxes": [],
-    "words": 135,
+    "words": 129,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 16,
-    "id": "mask-reuse",
-    "title": "Reusing a mask creates a relation between private wires.",
-    "section": "Multiply with fresh masks",
+    "id": "beaver-protocol",
+    "title": "Run Beaver multiplication.",
+    "section": "Beaver multiplication",
     "sources": [
       "L p. 7",
-      "W Q3, pp. 3–4"
+      "W Q3(a), p. 3"
     ],
     "concepts": [
-      "mask reuse attack",
-      "conditional freshness",
-      "one-time preprocessing"
+      "Beaver messages",
+      "local output components",
+      "ordinary secret squaring"
     ],
     "requires": [
-      "online-simulator"
+      "beaver-identity"
     ],
     "boxes": [],
-    "words": 124,
+    "words": 105,
     "interactive": true,
-    "figures": 0
+    "figures": 2
   },
   {
     "number": 17,
-    "id": "offline-and-cost",
-    "title": "Separate the online proof from preprocessing and cost.",
-    "section": "Multiply with fresh masks",
+    "id": "masked-value-privacy",
+    "title": "Why the observer’s prior knowledge matters.",
+    "section": "Beaver multiplication",
     "sources": [
-      "L pp. 7–8",
-      "W Q3(b), pp. 3–4"
+      "L pp. 7–8"
     ],
     "concepts": [
-      "offline versus online assumptions",
-      "communication accounting",
-      "rounds versus volume"
+      "masking count",
+      "conditional probability",
+      "prior-knowledge requirement"
     ],
     "requires": [
-      "mask-reuse"
+      "beaver-protocol"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 145,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 18,
-    "id": "malicious-guarantees",
-    "title": "A hidden share can still be a false share.",
-    "section": "Identify malicious attacks",
+    "id": "mask-privacy",
+    "title": "Prove joint opening privacy.",
+    "section": "Beaver multiplication",
     "sources": [
-      "L pp. 8–9",
-      "W Q2(a,c), pp. 1–2"
+      "L pp. 7–8"
     ],
     "concepts": [
-      "malicious output manipulation",
-      "security properties",
-      "fairness versus abort"
+      "conditional complete-message privacy",
+      "uniform missing masks",
+      "correlated triple totals"
     ],
     "requires": [
-      "offline-and-cost"
+      "masked-value-privacy"
     ],
     "boxes": [],
-    "words": 143,
+    "words": 154,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 19,
-    "id": "commitments-channel",
-    "title": "Fixing a message does not establish its correctness.",
-    "section": "Identify malicious attacks",
+    "id": "online-simulator",
+    "title": "Simulate the computation.",
+    "section": "Beaver multiplication",
     "sources": [
-      "L pp. 8–9",
-      "W Q2(b,c), p. 2"
+      "L pp. 3,8"
     ],
     "concepts": [
-      "commit-before-opening",
-      "hiding and binding scope",
-      "non-malleability and abort limits"
+      "constructive input and gate simulator",
+      "correlated state preservation"
     ],
     "requires": [
-      "malicious-guarantees"
+      "mask-privacy"
+    ],
+    "boxes": [],
+    "words": 152,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 20,
+    "id": "output-refresh",
+    "title": "Simulate the final opening.",
+    "section": "Beaver multiplication",
+    "sources": [
+      "L pp. 4,8; teaching addition"
+    ],
+    "concepts": [
+      "independent zero-sharing refresh",
+      "output-conditioned simulation"
+    ],
+    "requires": [
+      "online-simulator"
+    ],
+    "boxes": [],
+    "words": 142,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 21,
+    "id": "mask-reuse",
+    "title": "Why masks cannot be reused.",
+    "section": "Beaver multiplication",
+    "sources": [
+      "L p. 7",
+      "W Q3, pp. 3–4"
+    ],
+    "concepts": [
+      "mask-reuse attack",
+      "fresh independent triples"
+    ],
+    "requires": [
+      "output-refresh"
+    ],
+    "boxes": [],
+    "words": 132,
+    "interactive": true,
+    "figures": 0
+  },
+  {
+    "number": 22,
+    "id": "offline-and-cost",
+    "title": "Prepare triples; count messages.",
+    "section": "Beaver multiplication",
+    "sources": [
+      "L pp. 7–8",
+      "W Q3(b), pp. 3–4"
+    ],
+    "concepts": [
+      "homomorphic preprocessing outline",
+      "online cost units",
+      "multiplication rounds"
+    ],
+    "requires": [
+      "mask-reuse"
     ],
     "boxes": [],
     "words": 147,
@@ -412,84 +469,189 @@
     "figures": 0
   },
   {
-    "number": 20,
-    "id": "authenticated-shares",
-    "title": "Attach a hidden algebraic check to each value.",
-    "section": "Identify malicious attacks",
+    "number": 23,
+    "id": "beaver-square",
+    "title": "Square using one opening.",
+    "section": "Beaver multiplication",
     "sources": [
-      "L p. 9",
-      "W Q2(d), p. 2"
+      "W Q3(b), pp. 3–4"
     ],
     "concepts": [
-      "authenticated-share invariant",
-      "linear tag operations",
-      "product-tag scope"
+      "specialized Beaver square",
+      "one-opening derivation",
+      "payload versus rounds"
+    ],
+    "requires": [
+      "offline-and-cost"
+    ],
+    "boxes": [],
+    "words": 119,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 24,
+    "id": "polynomial-preprocessing",
+    "title": "Evaluate a polynomial privately.",
+    "section": "Beaver multiplication",
+    "sources": [
+      "W Q3(c), p. 4"
+    ],
+    "concepts": [
+      "polynomial preprocessing",
+      "binomial expansion",
+      "public constant term"
+    ],
+    "requires": [
+      "beaver-square"
+    ],
+    "boxes": [],
+    "words": 119,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 25,
+    "id": "malicious-guarantees",
+    "title": "Understand malicious attacks.",
+    "section": "Malicious behavior",
+    "sources": [
+      "L pp. 8–9",
+      "W Q2(a,c), pp. 1–2"
+    ],
+    "concepts": [
+      "output manipulation",
+      "malicious security goals",
+      "fairness and abort scope"
+    ],
+    "requires": [
+      "polynomial-preprocessing"
+    ],
+    "boxes": [],
+    "words": 145,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 26,
+    "id": "commitments-channel",
+    "title": "Fix messages before revealing them.",
+    "section": "Malicious behavior",
+    "sources": [
+      "W Q2(b,c), p. 2",
+      "L pp. 8–9"
+    ],
+    "concepts": [
+      "commitment properties",
+      "Push Pull schedule",
+      "fixed messages versus independent messages"
+    ],
+    "requires": [
+      "malicious-guarantees"
+    ],
+    "boxes": [],
+    "words": 143,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 27,
+    "id": "authenticated-shares",
+    "title": "Authenticate shared values.",
+    "section": "Malicious behavior",
+    "sources": [
+      "W Q2(d), pp. 2–3",
+      "L p. 9"
+    ],
+    "concepts": [
+      "global key and authentication tag",
+      "tag addition",
+      "product-tag requirements"
     ],
     "requires": [
       "commitments-channel"
     ],
     "boxes": [],
-    "words": 120,
+    "words": 126,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 21,
+    "number": 28,
     "id": "mac-security",
-    "title": "Check the joint transcript and the forgery condition.",
-    "section": "Identify malicious attacks",
+    "title": "Check the opened value.",
+    "section": "Malicious behavior",
     "sources": [
       "W Q2(e), p. 3"
     ],
     "concepts": [
-      "MAC check correctness",
-      "joint zero-sum check privacy",
-      "forgery probability",
-      "scheduling assumption"
+      "authenticated opening check",
+      "joint check-vector privacy"
     ],
     "requires": [
       "authenticated-shares"
     ],
     "boxes": [],
-    "words": 150,
+    "words": 159,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 22,
-    "id": "threshold-definition",
-    "title": "How many shares should recovery require?",
-    "section": "Recover from a threshold",
+    "number": 29,
+    "id": "mac-forgery",
+    "title": "Analyze a forged opening.",
+    "section": "Malicious behavior",
     "sources": [
-      "L Definition 3, p. 9"
+      "W Q2(e), p. 3"
     ],
     "concepts": [
-      "threshold-sharing definition",
-      "correctness for every subset",
-      "perfect distributional privacy"
+      "MAC forgery relation",
+      "one-over-field-size probability",
+      "fixed-before-reveal assumption"
     ],
     "requires": [
       "mac-security"
     ],
-    "boxes": [
-      "def-threshold"
-    ],
-    "words": 124,
+    "boxes": [],
+    "words": 146,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 23,
+    "number": 30,
+    "id": "threshold-definition",
+    "title": "Define threshold sharing.",
+    "section": "Threshold sharing",
+    "sources": [
+      "L Definition 3, p. 9"
+    ],
+    "concepts": [
+      "threshold algorithms",
+      "correctness quantifiers",
+      "perfect distributional privacy"
+    ],
+    "requires": [
+      "mac-forgery"
+    ],
+    "boxes": [
+      "def-threshold"
+    ],
+    "words": 133,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 31,
     "id": "shamir-generation",
-    "title": "Hide the secret as a polynomial’s value at zero.",
-    "section": "Recover from a threshold",
+    "title": "Construct Shamir shares.",
+    "section": "Threshold sharing",
     "sources": [
       "L Definition 4, p. 10"
     ],
     "concepts": [
+      "polynomial coefficients and degree",
       "Shamir generation",
-      "distinct nonzero positions",
-      "degree at most threshold minus one"
+      "distinct nonzero positions"
     ],
     "requires": [
       "threshold-definition"
@@ -497,24 +659,23 @@
     "boxes": [
       "def-shamir"
     ],
-    "words": 103,
+    "words": 128,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 24,
+    "number": 32,
     "id": "interpolation-lemma",
-    "title": "Construct the polynomial, then prove it is unique.",
-    "section": "Recover from a threshold",
+    "title": "Prove polynomial interpolation.",
+    "section": "Threshold sharing",
     "sources": [
-      "L Lemma 2, p. 10",
-      "W Q4(a), p. 4"
+      "L p. 10",
+      "W Q4(a), Q1(c)"
     ],
     "concepts": [
-      "interpolation existence",
-      "Lagrange basis",
-      "nonzero denominators",
-      "uniqueness by roots"
+      "Lagrange construction",
+      "interpolation uniqueness",
+      "polynomial root factor rule"
     ],
     "requires": [
       "shamir-generation"
@@ -522,45 +683,64 @@
     "boxes": [
       "lemma-interpolation"
     ],
-    "words": 112,
+    "words": 140,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 25,
-    "id": "shamir-reconstruction",
-    "title": "Recover the value at zero directly.",
-    "section": "Recover from a threshold",
+    "number": 33,
+    "id": "vandermonde-system",
+    "title": "Read the matrix formulation.",
+    "section": "Threshold sharing",
     "sources": [
-      "L pp. 10–11",
-      "W Q4(a), p. 4"
+      "L p. 10"
     ],
     "concepts": [
-      "Shamir reconstruction",
-      "public Lagrange weights",
-      "correctness proof",
-      "valid-share assumption"
+      "matrix-vector multiplication",
+      "Vandermonde system",
+      "supplied determinant criterion"
     ],
     "requires": [
       "interpolation-lemma"
     ],
     "boxes": [],
-    "words": 124,
+    "words": 115,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 26,
+    "number": 34,
+    "id": "shamir-reconstruction",
+    "title": "Reconstruct the secret.",
+    "section": "Threshold sharing",
+    "sources": [
+      "L pp. 10–11",
+      "W Q4(a), p. 4"
+    ],
+    "concepts": [
+      "public reconstruction weights",
+      "Shamir correctness",
+      "valid indexed shares"
+    ],
+    "requires": [
+      "vandermonde-system"
+    ],
+    "boxes": [],
+    "words": 123,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 35,
     "id": "shamir-privacy",
-    "title": "Count the probability of every coalition view.",
-    "section": "Recover from a threshold",
+    "title": "Prove Shamir privacy.",
+    "section": "Threshold sharing",
     "sources": [
       "L Lemma 3, p. 11"
     ],
     "concepts": [
       "full Shamir privacy proof",
-      "unique coefficient completion",
-      "perfect threshold security"
+      "equally likely coefficient lists"
     ],
     "requires": [
       "shamir-reconstruction"
@@ -568,44 +748,65 @@
     "boxes": [
       "lemma-shamir"
     ],
-    "words": 110,
+    "words": 113,
     "interactive": true,
     "figures": 1
   },
   {
-    "number": 27,
-    "id": "exponent-interpolation",
-    "title": "Apply interpolation when the values remain in exponents.",
-    "section": "Sign with a threshold",
+    "number": 36,
+    "id": "group-operations",
+    "title": "Understand cyclic groups.",
+    "section": "Threshold signatures",
     "sources": [
-      "W Q4(b), p. 5"
+      "W Q4(b,c), p. 5"
     ],
     "concepts": [
-      "cyclic group operations",
-      "interpolation in the exponent",
-      "algebra versus hardness"
+      "cyclic group",
+      "generator and prime order",
+      "exponent domain",
+      "discrete logarithm"
     ],
     "requires": [
       "shamir-privacy"
     ],
     "boxes": [],
-    "words": 118,
+    "words": 149,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 28,
+    "number": 37,
+    "id": "exponent-interpolation",
+    "title": "Interpolate values in exponents.",
+    "section": "Threshold signatures",
+    "sources": [
+      "W Q4(b), p. 5"
+    ],
+    "concepts": [
+      "interpolation in exponents",
+      "arbitrary target position",
+      "public weights"
+    ],
+    "requires": [
+      "group-operations"
+    ],
+    "boxes": [],
+    "words": 121,
+    "interactive": false,
+    "figures": 0
+  },
+  {
+    "number": 38,
     "id": "bls-interface",
-    "title": "Specify the signature that the parties will share.",
-    "section": "Sign with a threshold",
+    "title": "Define BLS signatures.",
+    "section": "Threshold signatures",
     "sources": [
       "W Definition 1, p. 5"
     ],
     "concepts": [
-      "BLS definition",
+      "BLS algorithms",
       "DDH relation checker",
-      "signature correctness",
-      "unforgeability assumptions"
+      "signature correctness and unforgeability"
     ],
     "requires": [
       "exponent-interpolation"
@@ -613,21 +814,20 @@
     "boxes": [
       "def-bls"
     ],
-    "words": 122,
+    "words": 157,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 29,
+    "number": 39,
     "id": "threshold-signatures",
-    "title": "Combine valid partial signatures without reconstructing the key.",
-    "section": "Sign with a threshold",
+    "title": "Combine partial signatures.",
+    "section": "Threshold signatures",
     "sources": [
       "W Q4(c), pp. 5–6"
     ],
     "concepts": [
-      "threshold BLS key generation",
-      "partial signatures",
+      "threshold BLS four algorithms",
       "combination correctness",
       "constant final size"
     ],
@@ -635,29 +835,28 @@
       "bls-interface"
     ],
     "boxes": [],
-    "words": 122,
+    "words": 126,
     "interactive": false,
     "figures": 0
   },
   {
-    "number": 30,
+    "number": 40,
     "id": "checking-signature-shares",
-    "title": "Verify each contribution and state what security still assumes.",
-    "section": "Sign with a threshold",
+    "title": "Check partial signatures.",
+    "section": "Threshold signatures",
     "sources": [
       "W Q4(c,d), p. 6"
     ],
     "concepts": [
       "partial signature verification",
-      "full public view",
-      "conditional threshold security",
-      "availability limit"
+      "public-view security qualification",
+      "threshold availability"
     ],
     "requires": [
       "threshold-signatures"
     ],
     "boxes": [],
-    "words": 159,
+    "words": 141,
     "interactive": false,
     "figures": 0
   }

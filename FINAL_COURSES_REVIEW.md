@@ -1,3 +1,5 @@
+> Historical review of the 30-card version. Superseded by [REWRITE_AUDIT_2026-12-11.md](REWRITE_AUDIT_2026-12-11.md).
+
 # Data Anonymization and Private Learning — review record
 
 Reviewed 10 December 2026. Each course has 30 cards and uses the existing compact reader. This record distinguishes source coverage, mathematical review, editorial reading and rendered checks.

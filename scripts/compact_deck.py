@@ -81,7 +81,7 @@ def build_deck(content, config):
     assert re.fullmatch(r'[a-z][a-z0-9-]+', config.slug), config.slug
     assert re.fullmatch(r'[A-Za-z][A-Za-z0-9]*', config.lab_module), config.lab_module
     cards = content.CARDS
-    assert 1 <= len(cards) <= 30, 'A compact teaching deck must contain at most 30 cards.'
+    assert 1 <= len(cards) <= 40, 'A compact teaching deck must contain at most 40 cards.'
     ids = [card['id'] for card in cards]
     assert len(set(ids)) == len(ids), 'Duplicate card ID.'
     sections = list(dict.fromkeys(card['section'] for card in cards))

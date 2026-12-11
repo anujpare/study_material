@@ -34,11 +34,11 @@ Connected explanations, worked exercises and visual experiments for undergraduat
 - [SNARGs → PLONK · rigorous learning lab](https://anujpare.github.io/study_material/snarg-workbench/) — 36 connected lessons, all HW3 and relevant HW1/HW2, interactive proofs and PLONK trace
 - [Chapter 3 — SNARKs](https://anujpare.github.io/study_material/snarks/)
 - [Chapter 4 — PIR and midterm review](https://anujpare.github.io/study_material/pir/)
-- [Secure MPC](https://anujpare.github.io/study_material/mpc-workbench/) — 30 connected cards, from joint-view privacy to threshold signatures
-- [Data Anonymization](https://anujpare.github.io/study_material/data-anonymization/) — 30 connected cards, linking attacks, aggregate constraints and reconstruction proofs
-- [Differential Privacy](https://anujpare.github.io/study_material/differential-privacy/) — 30 connected cards, with explicit event, inference and mechanism proofs
-- [Approximate DP](https://anujpare.github.io/study_material/approximate-dp/) — 30 connected cards, Gaussian and selection proofs, stable histograms and private learning
-- [Private Learning](https://anujpare.github.io/study_material/private-learning/) — 30 connected cards, from loss and gradients to clipping, DP-SGD and privacy accounting
+- [Secure MPC](https://anujpare.github.io/study_material/mpc-workbench/) — 40 connected cards, from joint-view privacy to threshold signatures
+- [Data Anonymization](https://anujpare.github.io/study_material/data-anonymization/) — 40 connected cards, linking attacks, aggregate constraints and reconstruction proofs
+- [Differential Privacy](https://anujpare.github.io/study_material/differential-privacy/) — 40 connected cards, with explicit event, inference and mechanism proofs
+- [Approximate DP](https://anujpare.github.io/study_material/approximate-dp/) — 40 connected cards, Gaussian and selection proofs, stable histograms and private learning
+- [Private Learning](https://anujpare.github.io/study_material/private-learning/) — 40 connected cards, from loss and gradients to clipping, DP-SGD and privacy accounting
 - [HW6 — secure MPC exercises](https://anujpare.github.io/study_material/hw6/) — all 16 assigned subquestions in assignment order
 - [HW1 — exercises and solutions](https://anujpare.github.io/study_material/hw1/)
 - [HW2 — exercises and solutions](https://anujpare.github.io/study_material/hw2/)
@@ -55,11 +55,11 @@ Start at the beginning of a chapter. The three-line popup switches decks and off
 | Zero Knowledge | 46 | Integrated chapter practice and HW2 |
 | SNARKs | 48 | 36 teaching cards and all 12 HW3 subquestions |
 | PIR | 44 | 27 teaching cards, all 15 HW4 questions and 2 HW3 review questions |
-| Secure MPC | 30 | Joint-view and simulation arguments, Beaver multiplication, Shamir sharing and HW6 connections |
-| Data Anonymization | 30 | Linking attacks, all four formal lecture boxes, bounded-noise reconstruction and HW7 connections |
-| Differential Privacy | 30 | All 11 boxed source items, quantitative inference, mechanisms and exam applications |
-| Approximate DP | 30 | All 13 boxed source items, privacy-loss derivations and endterm Q1(c), Q2(b,d) |
-| Private Learning | 30 | Four learning definitions, both lecture algorithms, sampling amplification and worked noisy updates |
+| Secure MPC | 40 | Joint-view and simulation arguments, Beaver multiplication, Shamir sharing and HW6 connections |
+| Data Anonymization | 40 | Linking attacks, all four formal lecture boxes, bounded-noise reconstruction and HW7 connections |
+| Differential Privacy | 40 | All 11 boxed source items, quantitative inference, mechanisms and exam applications |
+| Approximate DP | 40 | All 13 boxed source items, privacy-loss derivations and endterm Q1(c), Q2(b,d) |
+| Private Learning | 40 | Four learning definitions, both lecture algorithms, sampling amplification and worked noisy updates |
 | HW1 | 15 | All exercises, with preparation explained in their worked solutions |
 | HW2 | 13 | All exercises, with preparation explained in their worked solutions |
 | HW3 | 12 | All 12 subquestions, with self-contained worked solutions |
@@ -126,7 +126,7 @@ Set `CHROMIUM_PATH` to an installed Chromium executable or `PETS_TEST_URL` to an
 
 ## Compact MPC and private data analysis courses
 
-All five courses use normal page scrolling, no top header and the shared compact bottom bar. Each has **30 cards**, with **three phone viewport heights per expanded card**. The first card introduces mathematical objects with their meaning. Later cards state the question being resolved, show the consequential calculation or probability argument, and explain what that result establishes. Only optional practice answers may start closed.
+All five courses use normal page scrolling, no top header and the shared compact bottom bar. Each has **40 cards**, with **three phone viewport heights per expanded card**. The first card introduces mathematical objects with their meaning. Later cards state the question being resolved, show the consequential calculation or probability argument, and explain what that result establishes. Only optional practice answers may start closed.
 
 The revision replaces the teaching sequence, rather than adding explanatory footnotes to the old sequence. For example, the DP course calculates how an uncertain count changes the odds about one participant. MPC considers the observer's whole joint view, and gives a constructive simulation argument for an explicitly described protocol. Approximate DP distinguishes the formal event inequality, a sufficient privacy-loss tail condition, the exact supplied Gaussian calibration theorem, and the conservative calibration derived in the deck.
 
@@ -146,11 +146,11 @@ Approximate DP has one canonical route at `/approximate-dp/`. Old `/approximate-
 
 ### Scope and source distinctions
 
-MPC follows all eleven pages of the typed lectures 17–19 and the relevant HW6 solutions. The new reader treats additive sharing, arithmetic circuits, Beaver multiplication, malicious deviations, authenticated shares, Shamir sharing and threshold BLS. The complete HW6 assignment remains at `/hw6/`, with all sixteen original identifiers and worked solutions generated by `scripts/build-hw6.py` from the legacy exercise modules. Its existing arithmetic and reader assets remain available. No MPC question is attributed to the supplied DP endterm.
+MPC follows all eleven pages of the typed lectures 17–19 and the relevant HW6 solutions. The new reader treats additive sharing, arithmetic circuits, Beaver multiplication, malicious deviations, authenticated shares, Shamir sharing and threshold BLS. Square and general-polynomial preprocessing, Vandermonde interpolation and interpolation at arbitrary target points are included. The complete HW6 assignment remains at `/hw6/`, with all sixteen original identifiers and worked solutions generated by `scripts/build-hw6.py` from the legacy exercise modules. Its existing arithmetic and reader assets remain available. No MPC question is attributed to the supplied DP endterm.
 
-Pure DP follows lectures 23–25 and maps all eleven boxed items. The available handwritten notes guide emphasis; the actual HS2025 endterm and HW7–HW8 guide applications. Approximate DP follows lectures 26–28 and maps all thirteen boxed items, with Gaussian privacy loss, stable histograms and stable learning connected to the supplied endterm. Later DP-SGD and full advanced-composition proofs remain outside these courses. Source PDFs are not republished.
+Pure DP follows lectures 23–25 and maps all eleven boxed items. Prior handwritten-note review informed the earlier version; this rewrite freshly checks the attached typed notes, homework and endterm; the actual HS2025 endterm and HW7–HW8 guide applications. Approximate DP follows lectures 26–28 and maps all thirteen boxed items, with Gaussian privacy loss, stable histograms and stable learning connected to the supplied endterm. Later DP-SGD and full advanced-composition proofs remain outside these courses. Source PDFs are not republished.
 
-Data Anonymization follows lectures 20–22, with the corresponding parts of transcripts 14–16 and HW7. It distinguishes identifying a released row from inferring its sensitive attributes, explains why overlapping aggregate answers constrain private records, and develops the all-subsets reconstruction proof. Its additional structured-matrix reconstruction example is labelled as a teaching construction; source issues in the lecture's random-query sketch and HW7's normalization are recorded explicitly.
+Data Anonymization follows lectures 20–22, with the corresponding parts of transcripts 14–16 and HW7. It distinguishes identifying a released row from inferring its sensitive attributes, explains why overlapping aggregate answers constrain private records, and develops the all-subsets reconstruction proof. It also teaches matrix multiplication, orthogonality, SVD, pseudoinverse least squares and the complete homework error bound. Its additional structured-matrix reconstruction example is labelled as a teaching construction; source issues in the lecture's random-query sketch and HW7's normalization are recorded explicitly.
 
 Private Learning follows all eight pages of lectures 29–30. It develops a constant-predictor example to explain risk, optimization, derivatives and output/objective perturbation before moving to vector gradients and DP-SGD. Per-example clipping, replacement sensitivity, Gaussian standard deviation, conditional composition, hidden sampling, and the scope of pretraining are explicit. The supplied endterm has no direct DP-SGD question; its super-stable-learning application is already developed in Approximate DP. Membership Inference Attacks is excluded at the user's request, not on the basis of an independently verified exam exemption.
 
@@ -166,3 +166,5 @@ npm run test:teaching
 The browser checks start a local server automatically unless `PETS_TEST_URL` is set. Set `CHROMIUM_PATH` to an installed Chromium executable when needed. Install both Noto Sans and DejaVu Sans for the additional font checks; CI installs them explicitly.
 
 The shared test measures every card with optional answers closed and open at **320×568, 320×650, 375×650, 375×812 and 1280×900**, plus both font families at 320×568. It checks full page height including bottom clearance, both teaching sizes, formula geometry, navigation, old bookmarks, exact numerical control cases and static reading. Screenshots and the measurement report are retained by the `PETS teaching courses` workflow. These are Chromium viewport checks, not physical Safari/iPhone tests, and are separate from mathematical and editorial review.
+
+The complete 11 December first-reading audit and verification record is in [REWRITE_AUDIT_2026-12-11.md](REWRITE_AUDIT_2026-12-11.md). It supersedes the earlier compact-course editorial review.
