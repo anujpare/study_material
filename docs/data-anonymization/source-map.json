@@ -2,7 +2,7 @@
   {
     "number": 1,
     "id": "released-answer",
-    "title": "What the answer reveals",
+    "title": "The answer itself can expose a patient",
     "section": "Released records",
     "sources": [
       "L pp. 1–2; W7 Q1(b)"
@@ -12,14 +12,14 @@
     ],
     "requires": [],
     "boxes": [],
-    "words": 175,
+    "words": 160,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 2,
     "id": "pseudonyms-and-linking",
-    "title": "Linking a nameless record",
+    "title": "Removing a name may leave an identifiable row",
     "section": "Released records",
     "sources": [
       "L pp. 2–4"
@@ -38,7 +38,7 @@
   {
     "number": 3,
     "id": "k-anonymity",
-    "title": "Make identifying patterns repeat",
+    "title": "Make rows look alike",
     "section": "Released records",
     "sources": [
       "L pp. 4–5; W7 Q1(c)"
@@ -52,14 +52,14 @@
     "boxes": [
       "def-k-anonymity"
     ],
-    "words": 149,
+    "words": 142,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 4,
     "id": "attribute-disclosure",
-    "title": "Discovering a diagnosis without a name",
+    "title": "You can learn the diagnosis without finding the exact row",
     "section": "Released records",
     "sources": [
       "L p. 5"
@@ -71,14 +71,14 @@
       "k-anonymity"
     ],
     "boxes": [],
-    "words": 170,
+    "words": 149,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 5,
     "id": "release-intersection",
-    "title": "Combine two releases",
+    "title": "Two ambiguous tables can give one exact answer",
     "section": "Released records",
     "sources": [
       "L p. 5"
@@ -90,14 +90,14 @@
       "attribute-disclosure"
     ],
     "boxes": [],
-    "words": 165,
+    "words": 140,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 6,
     "id": "algorithm-aware-release",
-    "title": "Why range endpoints matter",
+    "title": "How the chosen age range can give away exact ages",
     "section": "Released records",
     "sources": [
       "L pp. 5–6; T"
@@ -109,14 +109,14 @@
       "release-intersection"
     ],
     "boxes": [],
-    "words": 172,
+    "words": 150,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 7,
     "id": "partial-profiles",
-    "title": "Match the known transactions",
+    "title": "Match a transaction history",
     "section": "Matching profiles",
     "sources": [
       "W7 Q2; T"
@@ -128,14 +128,14 @@
       "algorithm-aware-release"
     ],
     "boxes": [],
-    "words": 145,
+    "words": 154,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 8,
     "id": "sampling-without-replacement",
-    "title": "A competing profile survives",
+    "title": "How likely is a wrong profile to match?",
     "section": "Matching profiles",
     "sources": [
       "W7 Q2(a)"
@@ -147,14 +147,14 @@
       "partial-profiles"
     ],
     "boxes": [],
-    "words": 113,
+    "words": 104,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 9,
     "id": "linking-probability",
-    "title": "Finding a sufficiently similar row",
+    "title": "Enough observations eliminate every very different row",
     "section": "Matching profiles",
     "sources": [
       "W7 Q2(b)"
@@ -166,14 +166,14 @@
       "sampling-without-replacement"
     ],
     "boxes": [],
-    "words": 140,
+    "words": 114,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 10,
     "id": "sparse-profile-linking",
-    "title": "From similarity to exact identity",
+    "title": "When a close match must be the exact person",
     "section": "Matching profiles",
     "sources": [
       "W7 Q2(c)"
@@ -185,14 +185,14 @@
       "linking-probability"
     ],
     "boxes": [],
-    "words": 129,
+    "words": 144,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 11,
     "id": "aggregate-constraints",
-    "title": "Statistics constrain hidden ages",
+    "title": "A mean and a median already reveal part of the records",
     "section": "Aggregate constraints",
     "sources": [
       "L pp. 6–7; T"
@@ -204,14 +204,14 @@
       "sparse-profile-linking"
     ],
     "boxes": [],
-    "words": 141,
+    "words": 153,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 12,
     "id": "differencing",
-    "title": "Isolate one person by subtraction",
+    "title": "Subtract two counts to isolate one patient",
     "section": "Aggregate constraints",
     "sources": [
       "L pp. 6–9; T"
@@ -223,14 +223,14 @@
       "aggregate-constraints"
     ],
     "boxes": [],
-    "words": 142,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 13,
     "id": "query-model",
-    "title": "Questions select private bits",
+    "title": "A query chooses whose bits to add",
     "section": "Aggregate constraints",
     "sources": [
       "L pp. 8–9; W7 Q3(a)"
@@ -242,14 +242,14 @@
       "differencing"
     ],
     "boxes": [],
-    "words": 166,
+    "words": 124,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 14,
     "id": "bounded-error",
-    "title": "Uncertainty in an inaccurate reply",
+    "title": "A little noise may leave the bit obvious",
     "section": "Aggregate constraints",
     "sources": [
       "L p. 9; W7 Q3(a)"
@@ -261,14 +261,14 @@
       "query-model"
     ],
     "boxes": [],
-    "words": 163,
+    "words": 122,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 15,
     "id": "blatant-nonprivacy",
-    "title": "Recovering almost everyone",
+    "title": "What does recovering almost everyone mean?",
     "section": "Aggregate constraints",
     "sources": [
       "L p. 9; W7 Q1"
@@ -282,14 +282,14 @@
     "boxes": [
       "def-blatant"
     ],
-    "words": 155,
+    "words": 137,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 16,
     "id": "all-subset-attack",
-    "title": "Find a compatible database",
+    "title": "Try guesses against every published answer",
     "section": "Aggregate constraints",
     "sources": [
       "L pp. 9–10"
@@ -303,14 +303,14 @@
     "boxes": [
       "thm-all-subsets"
     ],
-    "words": 171,
+    "words": 142,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 17,
     "id": "four-en-proof",
-    "title": "Separate both kinds of mistake",
+    "title": "Why at most four times the error fraction can be wrong",
     "section": "Aggregate constraints",
     "sources": [
       "L p. 10"
@@ -322,14 +322,14 @@
       "all-subset-attack"
     ],
     "boxes": [],
-    "words": 161,
+    "words": 134,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 18,
     "id": "reconstruction-budget",
-    "title": "When wrong guesses remain possible",
+    "title": "Why both kinds of mistake matter",
     "section": "Aggregate constraints",
     "sources": [
       "L p. 10; T"
@@ -341,14 +341,14 @@
       "four-en-proof"
     ],
     "boxes": [],
-    "words": 150,
+    "words": 137,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 19,
     "id": "linear-query-theorem",
-    "title": "Reconstruct with fewer questions",
+    "title": "Can far fewer questions still reconstruct the data?",
     "section": "Random queries",
     "sources": [
       "L pp. 10–11"
@@ -362,14 +362,14 @@
     "boxes": [
       "thm-linear"
     ],
-    "words": 133,
+    "words": 123,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 20,
     "id": "random-query-counting",
-    "title": "Test many disagreements together",
+    "title": "A random subset tests many mistaken bits together",
     "section": "Random queries",
     "sources": [
       "L pp. 10–11; T"
@@ -381,14 +381,14 @@
       "linear-query-theorem"
     ],
     "boxes": [],
-    "words": 155,
+    "words": 125,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 21,
     "id": "random-query-separation",
-    "title": "When one question misses the mistakes",
+    "title": "A very wrong guess is unlikely to survive one query",
     "section": "Random queries",
     "sources": [
       "L pp. 10–11; T"
@@ -400,14 +400,14 @@
       "random-query-counting"
     ],
     "boxes": [],
-    "words": 163,
+    "words": 148,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 22,
     "id": "all-candidates-at-once",
-    "title": "Reject every distant guess",
+    "title": "Make every sufficiently wrong guess fail",
     "section": "Random queries",
     "sources": [
       "L pp. 10–11; T"
@@ -419,14 +419,14 @@
       "random-query-separation"
     ],
     "boxes": [],
-    "words": 126,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 23,
     "id": "original-linear-program",
-    "title": "Search among real-valued guesses",
+    "title": "Finding a guess efficiently is a separate problem",
     "section": "Random queries",
     "sources": [
       "DN Theorem 3; L pp. 10–11"
@@ -438,14 +438,14 @@
       "all-candidates-at-once"
     ],
     "boxes": [],
-    "words": 147,
+    "words": 144,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 24,
     "id": "linear-system",
-    "title": "Fit all the noisy answers",
+    "title": "Write all the query equations in one table",
     "section": "Matrix reconstruction",
     "sources": [
       "W7 Q3(a); T"
@@ -464,7 +464,7 @@
   {
     "number": 25,
     "id": "multiply-matrices",
-    "title": "Combine and reverse matrix operations",
+    "title": "How matrix operations combine",
     "section": "Matrix reconstruction",
     "sources": [
       "W7 Q3(b,c); T"
@@ -476,14 +476,14 @@
       "linear-system"
     ],
     "boxes": [],
-    "words": 132,
+    "words": 108,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 26,
     "id": "orthogonal-transformations",
-    "title": "Preserve the amount of error",
+    "title": "Some matrix operations preserve the size of an error",
     "section": "Matrix reconstruction",
     "sources": [
       "W7 Q3(b,c); T"
@@ -495,14 +495,14 @@
       "multiply-matrices"
     ],
     "boxes": [],
-    "words": 114,
+    "words": 122,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 27,
     "id": "singular-values",
-    "title": "Separate mixing from stretching",
+    "title": "Which part of a matrix can magnify noise?",
     "section": "Matrix reconstruction",
     "sources": [
       "W7 Q3(b,c)"
@@ -514,14 +514,14 @@
       "orthogonal-transformations"
     ],
     "boxes": [],
-    "words": 138,
+    "words": 128,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 28,
     "id": "pseudoinverse-least-squares",
-    "title": "Undo the scales for a best fit",
+    "title": "Undo the scales to find the best fit",
     "section": "Matrix reconstruction",
     "sources": [
       "W7 Q3(b); T"
@@ -533,14 +533,14 @@
       "singular-values"
     ],
     "boxes": [],
-    "words": 105,
+    "words": 98,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 29,
     "id": "general-reconstruction-error",
-    "title": "How inversion enlarges noise",
+    "title": "The smallest scale controls reconstruction error",
     "section": "Matrix reconstruction",
     "sources": [
       "W7 Q3(b,c)"
@@ -552,14 +552,14 @@
       "pseudoinverse-least-squares"
     ],
     "boxes": [],
-    "words": 122,
+    "words": 90,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 30,
     "id": "normalization-correction",
-    "title": "Keep the query units consistent",
+    "title": "Do not lose the division by the database size",
     "section": "Matrix reconstruction",
     "sources": [
       "W7 Q3(d); T"
@@ -571,14 +571,14 @@
       "general-reconstruction-error"
     ],
     "boxes": [],
-    "words": 120,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 31,
     "id": "orthogonal-signs",
-    "title": "Build perpendicular sign patterns",
+    "title": "Build query patterns whose errors are easy to track",
     "section": "Matrix reconstruction",
     "sources": [
       "T; W7 Q3"
@@ -590,14 +590,14 @@
       "normalization-correction"
     ],
     "boxes": [],
-    "words": 124,
+    "words": 116,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 32,
     "id": "legal-subset-queries",
-    "title": "Signed sums from subset questions",
+    "title": "Obtain a signed sum using ordinary counts",
     "section": "Hadamard reconstruction",
     "sources": [
       "T; L p. 8"
@@ -609,14 +609,14 @@
       "orthogonal-signs"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 119,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 33,
     "id": "invert-the-answers",
-    "title": "Undo the signed measurements",
+    "title": "Recover the secret values by one matrix multiplication",
     "section": "Hadamard reconstruction",
     "sources": [
       "T; W7 Q3(b)"
@@ -628,14 +628,14 @@
       "legal-subset-queries"
     ],
     "boxes": [],
-    "words": 128,
+    "words": 95,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 34,
     "id": "reconstruction-error",
-    "title": "Control the total error",
+    "title": "Bound the error without assuming the noise cancels",
     "section": "Hadamard reconstruction",
     "sources": [
       "T; W7 Q3(c)"
@@ -647,14 +647,14 @@
       "invert-the-answers"
     ],
     "boxes": [],
-    "words": 132,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 35,
     "id": "round-to-bits",
-    "title": "Count the mistakes after rounding",
+    "title": "Every wrong rounded bit costs at least a quarter",
     "section": "Hadamard reconstruction",
     "sources": [
       "W7 Q3(d); T"
@@ -666,14 +666,14 @@
       "reconstruction-error"
     ],
     "boxes": [],
-    "words": 144,
+    "words": 123,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 36,
     "id": "padding-general-sizes",
-    "title": "Handle other database sizes",
+    "title": "Use the construction for any database size",
     "section": "Hadamard reconstruction",
     "sources": [
       "T"
@@ -685,14 +685,14 @@
       "round-to-bits"
     ],
     "boxes": [],
-    "words": 142,
+    "words": 116,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 37,
     "id": "reconstruction-experiment",
-    "title": "Follow four actual replies",
+    "title": "Work through four noisy replies",
     "section": "Hadamard reconstruction",
     "sources": [
       "T"
@@ -704,14 +704,14 @@
       "padding-general-sizes"
     ],
     "boxes": [],
-    "words": 147,
+    "words": 139,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 38,
     "id": "reconstruction-in-practice",
-    "title": "Reconstruction through real interfaces",
+    "title": "Real reconstruction attacks",
     "section": "Practical consequences",
     "sources": [
       "L pp. 6–7, 11–12"
@@ -723,14 +723,14 @@
       "reconstruction-experiment"
     ],
     "boxes": [],
-    "words": 128,
+    "words": 122,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 39,
     "id": "large-noise-counterexample",
-    "title": "Large error can reveal exact bits",
+    "title": "Large noise can still reveal every bit",
     "section": "Practical consequences",
     "sources": [
       "W7 Q1(a,c)"
@@ -742,7 +742,7 @@
       "reconstruction-in-practice"
     ],
     "boxes": [],
-    "words": 152,
+    "words": 132,
     "interactive": false,
     "figures": 0
   },
@@ -761,7 +761,7 @@
       "large-noise-counterexample"
     ],
     "boxes": [],
-    "words": 163,
+    "words": 173,
     "interactive": false,
     "figures": 0
   }

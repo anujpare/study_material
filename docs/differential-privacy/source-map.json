@@ -2,7 +2,7 @@
   {
     "number": 1,
     "id": "survey-and-disclosure",
-    "title": "An exact count exposes Mira",
+    "title": "A count can reveal one person",
     "section": "What differential privacy protects",
     "sources": [
       "L pp. 1–4"
@@ -17,14 +17,14 @@
     "boxes": [
       "promise"
     ],
-    "words": 153,
+    "words": 157,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 2,
     "id": "neighbors-and-events",
-    "title": "Compare two possible reports",
+    "title": "What changes when Mira changes her answer?",
     "section": "What differential privacy protects",
     "sources": [
       "L pp. 3–5"
@@ -41,14 +41,14 @@
     "boxes": [
       "def-neighbors"
     ],
-    "words": 156,
+    "words": 164,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 3,
     "id": "the-universal-bound",
-    "title": "The privacy comparison",
+    "title": "How much change does privacy allow?",
     "section": "What differential privacy protects",
     "sources": [
       "L pp. 4–5",
@@ -66,14 +66,14 @@
     "boxes": [
       "def-dp"
     ],
-    "words": 143,
+    "words": 122,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 4,
     "id": "uncertain-other-records",
-    "title": "Learning with incomplete knowledge",
+    "title": "Even an uncertain total can teach us about Mira",
     "section": "What differential privacy protects",
     "sources": [
       "L pp. 3–4 · teaching example with specified prior"
@@ -87,14 +87,14 @@
       "the-universal-bound"
     ],
     "boxes": [],
-    "words": 107,
+    "words": 118,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 5,
     "id": "determinism-and-support",
-    "title": "Why exact answers disclose",
+    "title": "Why a useful private answer needs randomness",
     "section": "What differential privacy protects",
     "sources": [
       "L p. 4",
@@ -109,14 +109,14 @@
       "the-universal-bound"
     ],
     "boxes": [],
-    "words": 121,
+    "words": 149,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 6,
     "id": "what-the-guarantee-does-not-hide",
-    "title": "The limits of record privacy",
+    "title": "What DP can and cannot hide",
     "section": "What differential privacy protects",
     "sources": [
       "L pp. 3–4",
@@ -133,14 +133,14 @@
       "survey-and-disclosure"
     ],
     "boxes": [],
-    "words": 157,
+    "words": 156,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 7,
     "id": "from-points-to-events",
-    "title": "From answers to events",
+    "title": "Why we can check one answer at a time",
     "section": "Tools for proving privacy",
     "sources": [
       "L p. 5"
@@ -155,14 +155,14 @@
       "the-universal-bound"
     ],
     "boxes": [],
-    "words": 132,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 8,
     "id": "postprocessing-proof",
-    "title": "Round a saved private answer",
+    "title": "You can reuse a private answer",
     "section": "Tools for proving privacy",
     "sources": [
       "L p. 5",
@@ -181,14 +181,14 @@
     "boxes": [
       "thm-postprocessing"
     ],
-    "words": 108,
+    "words": 130,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 9,
     "id": "composition-proof",
-    "title": "Answer a follow-up question",
+    "title": "New questions add privacy costs",
     "section": "Tools for proving privacy",
     "sources": [
       "L pp. 5–6"
@@ -205,14 +205,14 @@
     "boxes": [
       "thm-composition"
     ],
-    "words": 136,
+    "words": 144,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 10,
     "id": "why-conditional-guarantees-matter",
-    "title": "The relationship can reveal a bit",
+    "title": "Two harmless-looking answers can reveal a bit",
     "section": "Tools for proving privacy",
     "sources": [
       "L pp. 5–6 · teaching counterexample to an omitted premise"
@@ -227,14 +227,14 @@
       "composition-proof"
     ],
     "boxes": [],
-    "words": 140,
+    "words": 120,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 11,
     "id": "encryption-and-statistical-privacy",
-    "title": "Test encrypted releases",
+    "title": "Encryption and DP ask different questions",
     "section": "Tools for proving privacy",
     "sources": [
       "W8 Q1(i,ii)",
@@ -250,14 +250,14 @@
       "the-universal-bound"
     ],
     "boxes": [],
-    "words": 146,
+    "words": 148,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 12,
     "id": "group-privacy-proof",
-    "title": "Replace several records",
+    "title": "What if several people change their records?",
     "section": "Tools for proving privacy",
     "sources": [
       "L p. 6"
@@ -273,14 +273,14 @@
     "boxes": [
       "thm-group"
     ],
-    "words": 107,
+    "words": 113,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 13,
     "id": "privacy-and-accuracy-cannot-be-arbitrary",
-    "title": "An unavoidable accuracy cost",
+    "title": "Perfect accuracy and very strong privacy conflict",
     "section": "Tools for proving privacy",
     "sources": [
       "L pp. 4,6 · teaching accuracy argument"
@@ -294,14 +294,14 @@
       "group-privacy-proof"
     ],
     "boxes": [],
-    "words": 124,
+    "words": 123,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 14,
     "id": "sensitivity-as-a-worst-case-change",
-    "title": "Measure one record’s influence",
+    "title": "How far can one person move the answer?",
     "section": "Construct a private release",
     "sources": [
       "L p. 7"
@@ -316,14 +316,14 @@
       "privacy-and-accuracy-cannot-be-arbitrary"
     ],
     "boxes": [],
-    "words": 138,
+    "words": 149,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 15,
     "id": "histogram-change",
-    "title": "Measure histogram changes",
+    "title": "One replacement can move two category counts",
     "section": "Construct a private release",
     "sources": [
       "L p. 7",
@@ -341,14 +341,14 @@
     "boxes": [
       "def-sensitivity"
     ],
-    "words": 137,
+    "words": 126,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 16,
     "id": "query-and-domain-both-matter",
-    "title": "Compare a mean and a median",
+    "title": "An average can be much less sensitive than a median",
     "section": "Construct a private release",
     "sources": [
       "W7 Q4(a,b)"
@@ -370,7 +370,7 @@
   {
     "number": 17,
     "id": "decision-distance-and-paths",
-    "title": "Sensitivity and answer range",
+    "title": "A small neighboring change can hide a large overall range",
     "section": "Construct a private release",
     "sources": [
       "W7 Q4(c,d)"
@@ -385,14 +385,14 @@
       "query-and-domain-both-matter"
     ],
     "boxes": [],
-    "words": 160,
+    "words": 156,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 18,
     "id": "laplace-distribution",
-    "title": "Choose Laplace noise",
+    "title": "Noise that usually stays near zero",
     "section": "Construct a private release",
     "sources": [
       "L pp. 7–8"
@@ -410,14 +410,14 @@
     "boxes": [
       "def-laplace"
     ],
-    "words": 138,
+    "words": 126,
     "interactive": true,
     "figures": 1
   },
   {
     "number": 19,
     "id": "laplace-mechanism",
-    "title": "Calibrate the noise",
+    "title": "Set noise from sensitivity and privacy",
     "section": "Construct a private release",
     "sources": [
       "L pp. 7–9",
@@ -436,14 +436,14 @@
     "boxes": [
       "def-mechanism"
     ],
-    "words": 138,
+    "words": 142,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 20,
     "id": "scalar-laplace-proof",
-    "title": "Bound a shifted density",
+    "title": "Why shifting Laplace noise preserves privacy",
     "section": "Construct a private release",
     "sources": [
       "L pp. 8–9"
@@ -458,14 +458,14 @@
       "laplace-mechanism"
     ],
     "boxes": [],
-    "words": 114,
+    "words": 133,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 21,
     "id": "vector-laplace-proof",
-    "title": "Protect the whole vector",
+    "title": "Why a whole histogram uses one privacy budget",
     "section": "Construct a private release",
     "sources": [
       "L pp. 8–9"
@@ -482,14 +482,14 @@
     "boxes": [
       "thm-laplace"
     ],
-    "words": 95,
+    "words": 112,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 22,
     "id": "disjoint-blocks-share-a-budget",
-    "title": "Use fixed disjoint blocks",
+    "title": "Separate groups can share a privacy budget",
     "section": "Use the privacy theorem",
     "sources": [
       "W8 Q1(v)"
@@ -505,14 +505,14 @@
       "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 122,
+    "words": 133,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 23,
     "id": "clipping-is-not-positive-noise",
-    "title": "Repair a negative answer",
+    "title": "Fix a negative count after adding noise",
     "section": "Use the privacy theorem",
     "sources": [
       "E Q1(d)",
@@ -530,14 +530,14 @@
       "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 116,
+    "words": 138,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 24,
     "id": "laplace-accuracy",
-    "title": "Bound the answer’s error",
+    "title": "How large will the error usually be?",
     "section": "Accuracy of private answers",
     "sources": [
       "L pp. 9–10"
@@ -554,14 +554,14 @@
     "boxes": [
       "laplace-tail"
     ],
-    "words": 117,
+    "words": 129,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 25,
     "id": "many-queries-one-budget",
-    "title": "Keep all answers accurate",
+    "title": "Keep several answers accurate at once",
     "section": "Accuracy of private answers",
     "sources": [
       "L pp. 9–10",
@@ -578,14 +578,14 @@
       "composition-proof"
     ],
     "boxes": [],
-    "words": 123,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 26,
     "id": "private-cluster-counts",
-    "title": "Release private cluster counts",
+    "title": "Private clustering: count everyone’s group",
     "section": "Apply sensitivity and composition",
     "sources": [
       "W8 Q4(a,b)"
@@ -601,14 +601,14 @@
       "histogram-change"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 143,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 27,
     "id": "private-cluster-updates",
-    "title": "Update centers privately",
+    "title": "Private clustering: move the centers",
     "section": "Apply sensitivity and composition",
     "sources": [
       "W8 Q4(c,d)"
@@ -625,14 +625,14 @@
       "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 118,
+    "words": 139,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 28,
     "id": "saved-histogram-answers",
-    "title": "Reuse one private histogram",
+    "title": "Answer from one private histogram",
     "section": "Reuse a private histogram",
     "sources": [
       "E Q2(c.1–2)",
@@ -650,14 +650,14 @@
       "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 121,
+    "words": 117,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 29,
     "id": "sums-of-laplace-noise",
-    "title": "Bound a sum of noises",
+    "title": "Adding noisy bins need not add their worst errors",
     "section": "Reuse a private histogram",
     "sources": [
       "E Q2(c.3)",
@@ -674,14 +674,14 @@
       "laplace-accuracy"
     ],
     "boxes": [],
-    "words": 92,
+    "words": 102,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 30,
     "id": "many-histogram-queries",
-    "title": "Compare histogram reuse",
+    "title": "When is reusing a histogram more accurate?",
     "section": "Reuse a private histogram",
     "sources": [
       "E Q2(c.4–5)",
@@ -698,14 +698,14 @@
       "many-queries-one-budget"
     ],
     "boxes": [],
-    "words": 125,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 31,
     "id": "choosing-queries-after-the-noise",
-    "title": "Choosing after seeing noise",
+    "title": "A private answer can still be statistically misleading",
     "section": "Reuse a private histogram",
     "sources": [
       "E Q2(c.2–4) · teaching boundary example",
@@ -722,14 +722,14 @@
       "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 142,
+    "words": 143,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 32,
     "id": "local-randomized-response",
-    "title": "Protect reports before collection",
+    "title": "What if students do not trust the collector?",
     "section": "Privacy before collection",
     "sources": [
       "L pp. 1–2,6–7",
@@ -746,14 +746,14 @@
       "uncertain-other-records"
     ],
     "boxes": [],
-    "words": 138,
+    "words": 141,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 33,
     "id": "randomized-response-privacy",
-    "title": "Protect every randomized report",
+    "title": "Why collecting more reports does not multiply this privacy cost",
     "section": "Privacy before collection",
     "sources": [
       "L pp. 6–7"
@@ -769,14 +769,14 @@
       "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 107,
+    "words": 124,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 34,
     "id": "debias-randomized-response",
-    "title": "Correct the reporting bias",
+    "title": "Recover the true fraction from distorted reports",
     "section": "Privacy before collection",
     "sources": [
       "L pp. 1–2"
@@ -792,14 +792,14 @@
       "laplace-distribution"
     ],
     "boxes": [],
-    "words": 111,
+    "words": 92,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 35,
     "id": "randomized-response-accuracy",
-    "title": "Bound the corrected error",
+    "title": "Correcting the bias also magnifies random error",
     "section": "Privacy before collection",
     "sources": [
       "L pp. 2,10"
@@ -815,14 +815,14 @@
       "laplace-accuracy"
     ],
     "boxes": [],
-    "words": 94,
+    "words": 99,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 36,
     "id": "compare-equal-privacy",
-    "title": "Compare equal privacy levels",
+    "title": "Compare the same privacy and accuracy confidence",
     "section": "Privacy before collection",
     "sources": [
       "L pp. 1–2,7,9–10"
@@ -837,14 +837,14 @@
       "laplace-accuracy"
     ],
     "boxes": [],
-    "words": 92,
+    "words": 113,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 37,
     "id": "how-many-students-are-needed",
-    "title": "Choose the survey size",
+    "title": "How many students are enough?",
     "section": "Privacy before collection",
     "sources": [
       "L pp. 2,7,9–10"
@@ -858,14 +858,14 @@
       "compare-equal-privacy"
     ],
     "boxes": [],
-    "words": 93,
+    "words": 82,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 38,
     "id": "randomized-reports-and-subset-queries",
-    "title": "Find an inaccurate subset",
+    "title": "Some subsets remain inaccurate",
     "section": "Apply the local guarantee",
     "sources": [
       "W8 Q3(a)",
@@ -882,14 +882,14 @@
       "local-randomized-response"
     ],
     "boxes": [],
-    "words": 112,
+    "words": 130,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 39,
     "id": "randomized-reports-and-reconstruction",
-    "title": "Interpret partial reconstruction",
+    "title": "Recovering three quarters",
     "section": "Apply the local guarantee",
     "sources": [
       "W8 Q3(b,c)",
@@ -905,14 +905,14 @@
       "randomized-reports-and-subset-queries"
     ],
     "boxes": [],
-    "words": 137,
+    "words": 125,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 40,
     "id": "what-an-attack-ratio-proves",
-    "title": "Interpret an attack’s advantage",
+    "title": "An attack can rule out a claimed privacy level",
     "section": "Apply the definition to an attack",
     "sources": [
       "E Q1(e)",
@@ -929,7 +929,7 @@
       "postprocessing-proof"
     ],
     "boxes": [],
-    "words": 121,
+    "words": 125,
     "interactive": false,
     "figures": 0
   }

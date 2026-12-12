@@ -2,7 +2,7 @@
   {
     "number": 1,
     "id": "mpc-goal",
-    "title": "Compute together privately",
+    "title": "Calculate without collecting inputs",
     "section": "Privacy model",
     "sources": [
       "L pp. 1–3,5,9"
@@ -14,14 +14,14 @@
     ],
     "requires": [],
     "boxes": [],
-    "words": 158,
+    "words": 166,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 2,
     "id": "mpc-models",
-    "title": "When participants combine their knowledge",
+    "title": "When people compare messages",
     "section": "Privacy model",
     "sources": [
       "L pp. 2–3,6–8",
@@ -36,14 +36,14 @@
       "mpc-goal"
     ],
     "boxes": [],
-    "words": 147,
+    "words": 158,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 3,
     "id": "random-choices",
-    "title": "How one random message hides a secret",
+    "title": "A random choice can hide one bit",
     "section": "Privacy model",
     "sources": [
       "L p. 3; prerequisite"
@@ -57,14 +57,14 @@
       "mpc-models"
     ],
     "boxes": [],
-    "words": 145,
+    "words": 157,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 4,
     "id": "simulation-test",
-    "title": "What a second message can reveal",
+    "title": "Two messages can reveal a secret",
     "section": "Privacy model",
     "sources": [
       "L pp. 3,5",
@@ -79,14 +79,14 @@
       "random-choices"
     ],
     "boxes": [],
-    "words": 139,
+    "words": 154,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 5,
     "id": "simulation-definition",
-    "title": "Reproduce the complete record",
+    "title": "Recreate the attacker’s record",
     "section": "Privacy model",
     "sources": [
       "L Definition 1, p. 3"
@@ -102,14 +102,14 @@
     "boxes": [
       "def-mpc"
     ],
-    "words": 133,
+    "words": 145,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 6,
     "id": "security-notions",
-    "title": "How close must records be?",
+    "title": "Three kinds of privacy",
     "section": "Privacy model",
     "sources": [
       "L pp. 3,7–8"
@@ -123,14 +123,14 @@
       "simulation-definition"
     ],
     "boxes": [],
-    "words": 157,
+    "words": 153,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 7,
     "id": "field-arithmetic",
-    "title": "Calculate with field remainders",
+    "title": "Our calculations keep remainders",
     "section": "Privacy model",
     "sources": [
       "L pp. 4,10"
@@ -144,14 +144,14 @@
       "security-notions"
     ],
     "boxes": [],
-    "words": 108,
+    "words": 121,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 8,
     "id": "additive-sharing",
-    "title": "Distribute pieces that add to a secret",
+    "title": "Choose random shares, then complete the sum",
     "section": "Shared arithmetic",
     "sources": [
       "L Definition 2, p. 4"
@@ -167,14 +167,14 @@
     "boxes": [
       "def-additive"
     ],
-    "words": 110,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 9,
     "id": "additive-privacy",
-    "title": "Count the possible observations",
+    "title": "Why incomplete shares reveal nothing",
     "section": "Shared arithmetic",
     "sources": [
       "L Lemma 1, p. 4",
@@ -190,14 +190,14 @@
     "boxes": [
       "lemma-additive"
     ],
-    "words": 127,
+    "words": 134,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 10,
     "id": "input-sharing",
-    "title": "Give everyone part of each input",
+    "title": "One share from each owner",
     "section": "Shared arithmetic",
     "sources": [
       "L pp. 4–5"
@@ -211,14 +211,14 @@
       "additive-privacy"
     ],
     "boxes": [],
-    "words": 149,
+    "words": 134,
     "interactive": false,
     "figures": 1
   },
   {
     "number": 11,
     "id": "local-addition",
-    "title": "Calculate the first sum privately",
+    "title": "Add shares without messages",
     "section": "Shared arithmetic",
     "sources": [
       "L pp. 4–5",
@@ -236,14 +236,14 @@
     "boxes": [
       "gmw-gates"
     ],
-    "words": 145,
+    "words": 152,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 12,
     "id": "public-constants",
-    "title": "Calculate with known constants",
+    "title": "Calculate with a known number",
     "section": "Shared arithmetic",
     "sources": [
       "L §2.4, p. 6"
@@ -257,14 +257,14 @@
       "local-addition"
     ],
     "boxes": [],
-    "words": 104,
+    "words": 135,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 13,
     "id": "multiplication-obstacle",
-    "title": "The missing multiplication terms",
+    "title": "Why local multiplication fails",
     "section": "Shared arithmetic",
     "sources": [
       "L §2.5, p. 6"
@@ -278,7 +278,7 @@
       "public-constants"
     ],
     "boxes": [],
-    "words": 103,
+    "words": 94,
     "interactive": true,
     "figures": 0
   },
@@ -299,14 +299,14 @@
       "multiplication-obstacle"
     ],
     "boxes": [],
-    "words": 135,
+    "words": 137,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 15,
     "id": "beaver-identity",
-    "title": "Rewrite the product using differences",
+    "title": "Rewrite the hidden product",
     "section": "Beaver multiplication",
     "sources": [
       "L p. 6"
@@ -320,14 +320,14 @@
       "beaver-triple"
     ],
     "boxes": [],
-    "words": 120,
+    "words": 142,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 16,
     "id": "beaver-protocol",
-    "title": "Use the product identity",
+    "title": "Open differences, then calculate",
     "section": "Beaver multiplication",
     "sources": [
       "L p. 7",
@@ -342,14 +342,14 @@
       "beaver-identity"
     ],
     "boxes": [],
-    "words": 102,
+    "words": 111,
     "interactive": true,
     "figures": 2
   },
   {
     "number": 17,
     "id": "masked-value-privacy",
-    "title": "Account for earlier observations",
+    "title": "The mask must remain unknown",
     "section": "Beaver multiplication",
     "sources": [
       "L pp. 7–8"
@@ -363,14 +363,14 @@
       "beaver-protocol"
     ],
     "boxes": [],
-    "words": 141,
+    "words": 131,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 18,
     "id": "mask-privacy",
-    "title": "Protect the whole opening record",
+    "title": "Check every broadcast together",
     "section": "Beaver multiplication",
     "sources": [
       "L pp. 7–8"
@@ -384,14 +384,14 @@
       "masked-value-privacy"
     ],
     "boxes": [],
-    "words": 157,
+    "words": 156,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 19,
     "id": "online-simulator",
-    "title": "Construct the simulated execution",
+    "title": "Recreate an execution",
     "section": "Beaver multiplication",
     "sources": [
       "L pp. 3,8"
@@ -404,14 +404,14 @@
       "mask-privacy"
     ],
     "boxes": [],
-    "words": 163,
+    "words": 146,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 20,
     "id": "output-refresh",
-    "title": "Make the final messages agree",
+    "title": "Release only the final answer",
     "section": "Beaver multiplication",
     "sources": [
       "L pp. 4,8; teaching addition"
@@ -431,7 +431,7 @@
   {
     "number": 21,
     "id": "mask-reuse",
-    "title": "Why a mask needs one use",
+    "title": "A reused mask reveals a difference",
     "section": "Beaver multiplication",
     "sources": [
       "L p. 7",
@@ -445,14 +445,14 @@
       "output-refresh"
     ],
     "boxes": [],
-    "words": 120,
+    "words": 127,
     "interactive": true,
     "figures": 0
   },
   {
     "number": 22,
     "id": "offline-and-cost",
-    "title": "Preprocessing and communication",
+    "title": "Prepare randomness before computing",
     "section": "Beaver multiplication",
     "sources": [
       "L pp. 7–8",
@@ -467,14 +467,14 @@
       "mask-reuse"
     ],
     "boxes": [],
-    "words": 138,
+    "words": 131,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 23,
     "id": "beaver-square",
-    "title": "Use the structure of a square",
+    "title": "A square needs one opening",
     "section": "Beaver multiplication",
     "sources": [
       "W Q3(b), pp. 3–4"
@@ -488,14 +488,14 @@
       "offline-and-cost"
     ],
     "boxes": [],
-    "words": 136,
+    "words": 142,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 24,
     "id": "polynomial-preprocessing",
-    "title": "Prepare powers for a polynomial",
+    "title": "Prepare powers of one mask",
     "section": "Beaver multiplication",
     "sources": [
       "W Q3(c), p. 4"
@@ -509,14 +509,14 @@
       "beaver-square"
     ],
     "boxes": [],
-    "words": 113,
+    "words": 133,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 25,
     "id": "malicious-guarantees",
-    "title": "When a holder sends false values",
+    "title": "A known sender can still cheat",
     "section": "Malicious behavior",
     "sources": [
       "L pp. 8–9",
@@ -531,14 +531,14 @@
       "polynomial-preprocessing"
     ],
     "boxes": [],
-    "words": 143,
+    "words": 140,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 26,
     "id": "commitments-channel",
-    "title": "Fix messages before revealing them",
+    "title": "Commit before revealing messages",
     "section": "Malicious behavior",
     "sources": [
       "W Q2(b,c), p. 2",
@@ -553,14 +553,14 @@
       "malicious-guarantees"
     ],
     "boxes": [],
-    "words": 155,
+    "words": 151,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 27,
     "id": "authenticated-shares",
-    "title": "Attach a hidden consistency relation",
+    "title": "Give each value a secret tag",
     "section": "Malicious behavior",
     "sources": [
       "W Q2(d), pp. 2–3",
@@ -575,14 +575,14 @@
       "commitments-channel"
     ],
     "boxes": [],
-    "words": 135,
+    "words": 151,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 28,
     "id": "mac-security",
-    "title": "Check without revealing the key",
+    "title": "Check the tag privately",
     "section": "Malicious behavior",
     "sources": [
       "W Q2(e), p. 3"
@@ -595,14 +595,14 @@
       "authenticated-shares"
     ],
     "boxes": [],
-    "words": 144,
+    "words": 138,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 29,
     "id": "mac-forgery",
-    "title": "When can a false opening pass?",
+    "title": "A forgery needs a correct guess",
     "section": "Malicious behavior",
     "sources": [
       "W Q2(e), p. 3"
@@ -616,14 +616,14 @@
       "mac-security"
     ],
     "boxes": [],
-    "words": 143,
+    "words": 152,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 30,
     "id": "threshold-definition",
-    "title": "Recover without every holder",
+    "title": "Recover with fewer holders",
     "section": "Threshold sharing",
     "sources": [
       "L Definition 3, p. 9"
@@ -639,14 +639,14 @@
     "boxes": [
       "def-threshold"
     ],
-    "words": 136,
+    "words": 137,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 31,
     "id": "shamir-generation",
-    "title": "Place the secret in a polynomial",
+    "title": "Put the secret at position zero",
     "section": "Threshold sharing",
     "sources": [
       "L Definition 4, p. 10"
@@ -662,7 +662,7 @@
     "boxes": [
       "def-shamir"
     ],
-    "words": 106,
+    "words": 134,
     "interactive": false,
     "figures": 0
   },
@@ -686,14 +686,14 @@
     "boxes": [
       "lemma-interpolation"
     ],
-    "words": 140,
+    "words": 139,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 33,
     "id": "vandermonde-system",
-    "title": "Read the coefficient equations",
+    "title": "Read the matrix as equations",
     "section": "Threshold sharing",
     "sources": [
       "L p. 10"
@@ -707,7 +707,7 @@
       "interpolation-lemma"
     ],
     "boxes": [],
-    "words": 115,
+    "words": 121,
     "interactive": false,
     "figures": 0
   },
@@ -729,14 +729,14 @@
       "vandermonde-system"
     ],
     "boxes": [],
-    "words": 108,
+    "words": 125,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 35,
     "id": "shamir-privacy",
-    "title": "Compare observation probabilities",
+    "title": "Why too few points reveal nothing",
     "section": "Threshold sharing",
     "sources": [
       "L Lemma 3, p. 11"
@@ -751,14 +751,14 @@
     "boxes": [
       "lemma-shamir"
     ],
-    "words": 94,
+    "words": 106,
     "interactive": true,
     "figures": 1
   },
   {
     "number": 36,
     "id": "group-operations",
-    "title": "Calculate with encoded values",
+    "title": "Calculate with hidden exponents",
     "section": "Threshold signatures",
     "sources": [
       "W Q4(b,c), p. 5"
@@ -773,14 +773,14 @@
       "shamir-privacy"
     ],
     "boxes": [],
-    "words": 138,
+    "words": 129,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 37,
     "id": "exponent-interpolation",
-    "title": "Apply weights to encoded values",
+    "title": "Apply weights inside exponents",
     "section": "Threshold signatures",
     "sources": [
       "W Q4(b), p. 5"
@@ -794,14 +794,14 @@
       "group-operations"
     ],
     "boxes": [],
-    "words": 120,
+    "words": 128,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 38,
     "id": "bls-interface",
-    "title": "Verify a hidden exponent",
+    "title": "Sign with a secret exponent",
     "section": "Threshold signatures",
     "sources": [
       "W Definition 1, p. 5"
@@ -817,14 +817,14 @@
     "boxes": [
       "def-bls"
     ],
-    "words": 137,
+    "words": 125,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 39,
     "id": "threshold-signatures",
-    "title": "Produce a signature together",
+    "title": "Combine partial signatures",
     "section": "Threshold signatures",
     "sources": [
       "W Q4(c), pp. 5–6"
@@ -838,14 +838,14 @@
       "bls-interface"
     ],
     "boxes": [],
-    "words": 135,
+    "words": 130,
     "interactive": false,
     "figures": 0
   },
   {
     "number": 40,
     "id": "checking-signature-shares",
-    "title": "Check each contribution",
+    "title": "Verify before combining signatures",
     "section": "Threshold signatures",
     "sources": [
       "W Q4(c,d), p. 6"
@@ -859,7 +859,7 @@
       "threshold-signatures"
     ],
     "boxes": [],
-    "words": 153,
+    "words": 132,
     "interactive": false,
     "figures": 0
   }
