@@ -2,6 +2,22 @@
 
 [Open all study decks](https://anujpare.github.io/study_material/).
 
+## Digital Signatures
+
+[Choose a lecture](https://anujpare.github.io/study_material/digital-signatures/) or start with [Alice’s first signed update](https://anujpare.github.io/study_material/digital-signatures/lecture-1/#q1). The five decks contain 186 original practice cards. Each lecture starts with the ideas needed for its first question. Worked answers introduce the notation and give the reason for each step.
+
+| Lecture | Learn and check | Multiple choice | Spoken recall |
+| --- | ---: | ---: | ---: |
+| [1 · Signature security](https://anujpare.github.io/study_material/digital-signatures/lecture-1/) | 16 | 5 | 13 |
+| [2 · Hashing and Lamport](https://anujpare.github.io/study_material/digital-signatures/lecture-2/) | 14 | 8 | 16 |
+| [3 · DLog and RSA one-time signatures](https://anujpare.github.io/study_material/digital-signatures/lecture-3/) | 13 | 12 | 15 |
+| [4 · From one signature to many](https://anujpare.github.io/study_material/digital-signatures/lecture-4/) | 12 | 12 | 13 |
+| [5 · RSA and full-domain hashing](https://anujpare.github.io/study_material/digital-signatures/lecture-5/) | 13 | 9 | 15 |
+
+Choose an option to see the reasoning. Incorrect choices and multiple-choice answers revealed without a first attempt go into review. Mark spoken answers yourself with **Got it** or **Review again**. In the bottom menu, choose **Oral practice** to run through the spoken questions alone. Review lists are fixed for the current pass so the slider stays put. Each browser stores its own progress. On the protocol diagrams, **Hide labels** lets you predict the next exchange before tapping the arrow.
+
+The authoring modules in `scripts/signatures/` use the shared compact reader and the existing MathJax renderer. Build the pages with `npm ci` and `npm run build:signatures`. Run `npm run test:signatures` after installing Playwright Chromium, or set `CHROMIUM_PATH` to an available Chromium executable. Tests start their own local server. The published pages include the static equations and diagram defaults, with expandable answers even when JavaScript is unavailable.
+
 ## CS279 · Computational Biology
 
 [Open the CS279 exam deck](https://anujpare.github.io/study_material/cs279/): **107 application questions across 12 examinable lecture topics**, ordered L2–L10 and L12–L14. Each question starts with its answer concealed. Expanded answers introduce the lecture concepts, explain the reasoning, and use original diagrams and interactive experiments. The question style follows the supplied 2026 practice exam. Introduction, project topics, assignment-only content, and explicitly optional material are excluded.
