@@ -60,6 +60,7 @@ This is an editable agreement about how PETS teaches. Read it before changing a 
 
 | Observed failure | Diagnosis | Rule / corrective action |
 | --- | --- | --- |
+| The replay proof moved from one successful run to two without showing how the shared beginning can change the odds. | E2 and V3 were applied too weakly to conditional probability. | Show one row per possible beginning and one mark per possible ending. Fix one row before multiplying probabilities and explain which choices are drawn again. Then account for the chance of reaching that row. |
 | Readers of the Digital Signatures cards had to infer why combining two exponents produces a product and how a second signing procedure can have the same probabilities. | E2 and V3 were applied too weakly in the worked examples. | Before the general rule, count the individual factors in a pairing or compare the possible openings for a fixed digest. Let the learner change one input and see which result stays fixed. |
 | In Digital Signatures, the proof shifted from the signer to a reduction before explaining who has a secret key or why the reduction needs a reply. | S3/E2/V8 were applied too weakly across card boundaries. | Establish the honest exchange, identify the proof’s new task, and say which participant supplies each missing value. Check the first request with actual numbers before moving to the general bound. |
 | “Salt” appeared before it had been taught. | Prerequisite guidance was missing. | S1/S4: define the randomizer before using it and keep terminology consistent. |
