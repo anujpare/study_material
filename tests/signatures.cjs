@@ -16,8 +16,8 @@ const server = http.createServer((req,res)=>{
     res.end(data);
   } catch { res.writeHead(404);res.end(); }
 });
-const counts=[34,38,40,37,37];
-const tools = [1,1,1,2,1];
+const counts=[34,38,40,37,37,40,40,40,40];
+const tools = counts.map(()=>2);
 const errors=[];
 async function check(browser) {
   const origin='http://127.0.0.1:'+server.address().port;
@@ -28,15 +28,29 @@ async function check(browser) {
   page.on('request',req=>{ if (!req.url().startsWith(origin)) errors.push(req.url()); });
   await page.goto(origin);
   assert.equal(await page.locator('#signatures-title').count(),1);
-  assert.equal(await page.locator('.signatures li a').count(),5);
+  assert.equal(await page.locator('.signatures li a').count(),counts.length);
+  const home=await page.locator('.signatures li a').evaluateAll(links=>links.map(a=>a.href));
   await page.locator('#signatures-title a').tap();
   await page.waitForURL(base);
+  assert.deepEqual(home,counts.map((_,i)=>base+'lecture-'+(i+1)+'/'));
+  assert.deepEqual(await page.locator('a.deck').evaluateAll(links=>links.map(a=>a.href)),home);
+  assert.deepEqual(await page.locator('.deck-line span').allTextContents(),counts.map(n=>n+' cards'));
   const staticPage = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:568}});
   for (const [j,total] of counts.entries()) {
     const n=j+1, url=base+'lecture-'+n+'/';
     await page.goto(url);
     const list=page.locator('article');
     assert.equal(await list.count(),total);
+    assert.equal(await list.last().locator('.advance').evaluate(a=>a.href),home[n]||base);
+    assert.equal(await page.locator('article.say .hint').count(),3);
+    const hinted=page.locator('article.say:has(.hint)').first();
+    const jump=await hinted.getAttribute('id');
+    await page.evaluate(id=>window.CompactReader.go(id),jump);
+    await hinted.locator('.hint summary').tap();
+    assert.equal(await hinted.locator('.hint[open]').count(),1);
+    assert.equal(await hinted.locator('details.answer[open]').count(),0);
+    assert.equal(await hinted.locator('[data-grade][aria-pressed=true]').count(),0);
+    await page.evaluate(()=>window.CompactReader.go('q1'));
     assert.equal(await page.locator('article:visible').count(),1);
     assert.equal(await page.locator('details[open]').count(),0);
     assert.equal((await page.locator('.bottom-bar').boundingBox()).height,52);
@@ -67,7 +81,7 @@ async function check(browser) {
     await page.waitForURL(/practice=oral/); await page.waitForFunction(()=>!!window.CompactReader);
     assert.equal(await page.locator('article:not(.say)').count(),0);
     assert(await list.count()>5);
-    await page.locator('article:visible summary').tap();
+    await page.locator('article:visible details.answer summary').tap();
     await page.locator('article:visible [data-grade=again]').tap();
     assert.equal(await page.locator('article:visible [data-grade=again][aria-pressed=true]').count(),1);
     await page.locator('article:visible .advance').tap();
@@ -92,7 +106,7 @@ async function check(browser) {
         for (const c of all(document,'article')) {
           const check=(ok,message)=>{if(!ok) issues.push(c.id+' '+message);};
           window.CompactReader.go(c.id,{replace:true});
-          const answer=c.querySelector('details');
+          const answer=c.querySelector('details.answer');
           const start=answer.getBoundingClientRect().top+52;
           maxFront=Math.max(maxFront,Math.ceil(start));
           if(innerWidth>=375) check(start<=innerHeight,'choices below fold '+start);
@@ -104,12 +118,24 @@ async function check(browser) {
             maxPage=Math.max(maxPage,h);
             check(h<=3*innerHeight,'too tall '+h);
             check(document.documentElement.scrollWidth<=innerWidth,'page overflow');
-            for (const e of all(c,'.table-wrap,.math,.lab,.choice,.exchange,.payload,.mi svg,.math svg,td,th')) {
+            for (const e of all(c,'.table-wrap,.math,.lab,.lab button,.choice,.exchange,.payload,.players>div,.mi svg,.math svg,td,th')) {
               const r=e.getBoundingClientRect();
               if(!r.width) continue;
               check(r.left>=-1 && r.right<=innerWidth+1 && (!e.clientWidth || e.scrollWidth<=e.clientWidth+2),
                 'overflow '+(e.closest('[role=math]')?.getAttribute('aria-label')||e.textContent).slice(0,40));
             }
+          }
+          const hint=c.querySelector('details.hint');
+          if (hint) {
+            hint.querySelector('summary').click();
+            check(hint.open && !answer.open,'hint spoils solution');
+            layout();
+            answer.querySelector('summary').click();
+            check(answer.open && !hint.open,'hint stays open');
+            answer.open=false;
+            hint.open=true;
+            window.CompactReader.go(c.id,{replace:true});
+            check(!hint.open,'hint not reset');
           }
           if (choices.length) {
             check(choices.length===3,'choice count');
@@ -120,6 +146,7 @@ async function check(browser) {
               check(answer.open && b.classList.contains(correct?'right-answer':'miss'),'grade');
               check(c.querySelector('.result').textContent.endsWith(c.querySelector('.right-answer .letter').textContent),'answer letter');
               check(all(c,'.correction:not([hidden])').length===(correct?0:1),'feedback');
+              if (!correct) check(c.querySelector('.correction:not([hidden]) b').textContent==='Why not '+b.querySelector('.letter').textContent+'? ','feedback letter');
               layout();
               answer.open=false;
             }
@@ -168,7 +195,7 @@ async function check(browser) {
     assert.equal(await staticPage.locator('.bottom-bar:visible').count(),0);
   }
   assert.deepEqual(errors,[]);
-  console.log('Passed all five Digital Signatures decks.');
+  console.log('Passed all Digital Signatures decks.');
 }
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

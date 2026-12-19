@@ -60,6 +60,7 @@ This is an editable agreement about how PETS teaches. Read it before changing a 
 
 | Observed failure | Diagnosis | Rule / corrective action |
 | --- | --- | --- |
+| In Digital Signatures, the proof shifted from the signer to a reduction before explaining who has a secret key or why the reduction needs a reply. | S3/E2/V8 were applied too weakly across card boundaries. | Establish the honest exchange, identify the proof’s new task, and say which participant supplies each missing value. Check the first request with actual numbers before moving to the general bound. |
 | “Salt” appeared before it had been taught. | Prerequisite guidance was missing. | S1/S4: define the randomizer before using it and keep terminology consistent. |
 | Too many unrelated font sizes and a hovering Chapters button. | Interface constraints were not enforced. | V7/Q2: two shared size tokens, subtle popup, computed-size and navigation checks. |
 | Dense probability footnotes repeated the same idea from several angles. | Concision was confused with compressed prose. | E1/E2/V6: one connected explanation with the relevant inference; remove duplicate captions. |

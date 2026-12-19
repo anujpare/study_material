@@ -1,0 +1,356 @@
+"""Lecture 6. Page numbers include the PDF's individual reveals.
+The PSS example follows the simplified lecture scheme, with m before the salt
+in both hash calls (pp. 31 and 36). All numbers are classroom examples.
+The oral exercises draw on the GHR and transformation themes in reports 26 and 38.
+"""
+cards = [
+    dict(section="One message, many signatures", title="What Bob recovers", pages="3–7, 21–24",
+         teach=r"Alice signs a number with her secret RSA key. Bob uses her public key to recover it. In this tiny example he cubes the signature and takes the remainder after division by $667$.",
+         q=r"If $35^3=64\cdot667+187$, what does Bob recover?",
+         choices=[
+             (r"$64$", r"This counts how many whole copies of $667$ fit into the cube."),
+             (r"$187$", None),
+             (r"$35$", r"This is the signature Bob started with.")],
+         a=[r"The remainder is $187$. We write $35^3\bmod667=187$. Working **modulo** $667$ means keeping remainders after dividing by $667$. The public key contains that **modulus** and the **exponent** $3$ that tells us to cube.",
+            r"Suppose Alice signed the word “blue”. Bob still needs to know why $187$ represents that word. An **encoding** is the rule for turning the message into a number. We’ll build this very number from “blue” and three random bits."]),
+
+    dict(section="One message, many signatures", title="Alice’s private exponent", pages="3–5, 24",
+         teach=r"Alice forms modulus $N=23\cdot29=667$ from two primes. To undo cubing, she chooses a secret exponent $d$ so $3d$ leaves $1$ modulo the **totient** $(23-1)(29-1)=616$.",
+         q=r"Does $d=411$ work?",
+         choices=[
+             (r"No, the product must equal $1$ exactly.", r"The product can be one more than any multiple of the totient."),
+             (r"No, test the product modulo $667$.", r"The modulus for checking a signature differs from the number used to choose the exponents."),
+             (r"Yes, $3\cdot411=2\cdot616+1$.", None)],
+         a=[r"Each **prime** has exactly two positive divisors, one and itself. Subtract one from each prime and multiply to find the totient. Since $3\cdot411$ leaves $1$ modulo $616$, we call $411$ the **modular inverse** of $3$ for this totient.",
+            r"Alice signs the encoded number $187$ by computing $187^{411}\bmod667=35$.",
+            r"Why does Bob recover the number? Cubing multiplies the exponent by three. The combined exponent is one plus a multiple of the totient. The RSA correctness rule from Lecture 5 says this gives back the starting number modulo $667$."]),
+
+    dict(section="One message, many signatures", title="Signing blue twice", pages="7, 21–24, 40–42",
+         q=r"In RSA full-domain hashing (FDH), a public hash maps “blue” to one fixed number. Alice signs “blue” twice with the same key. Both times she raises that number to her secret exponent. Must the signatures agree?",
+         choices=[
+             (r"Yes, both calculations use identical inputs.", None),
+             (r"No, a hash redraws its output each time.", r"Even an ideal random hash remembers its first answer for a given input."),
+             (r"Only if Bob has already checked one.", r"Bob’s checks have no effect on Alice’s calculation.")],
+         a=[r"FDH is **deterministic**. The same key and message give exactly the same signature. Now imagine Alice has many valid numbers she can sign for “blue”. Choosing among them at random will help the security proof later.",
+            r"That is the idea behind **RSA-PSS**, the Probabilistic Signature Scheme. We’ll use the lecture’s simplified version. Its precise bit layout differs from the standardized version."]),
+
+    dict(section="One message, many signatures", title="What Alice adds", pages="25–31",
+         teach=r"Alice draws a **salt**, a fresh random string of bits. She joins message $m$ and salt $r$ in that order, written $m\parallel r$, then applies a public hash $H$ to get a short result $w$.",
+         q=r"What does Alice hash for “blue” with salt $101$?",
+         choices=[
+             (r"$101$ followed by “blue”", r"The order matters. Alice appends the salt to the message."),
+             (r"“blue” alone", r"Then the random choice would have no effect on the input to this hash."),
+             (r"“blue” followed by $101$", None)],
+         a=[r"Each signing uses an independent draw, with all salts of the chosen length equally likely. Here the bits representing “blue” are followed by $101$. The first hash result is $w=H(m\parallel r)$. Suppose this gives $w=0101$.",
+            r"Bob can hash the same input only if he can recover Alice’s salt. PSS puts enough information in the encoded number for anyone to recover it. The salt can be public."]),
+
+    dict(section="One message, many signatures", title="Two jobs for one hash", pages="26–31",
+         q=r"A second public hash $G$ takes the first hash result $w$. Suppose $G(w)=01111$. Its first three bits form a mask $G_1(w)$ for the salt. The rest form a check value $G_2(w)$. What is the split?",
+         choices=[
+             (r"Mask $011$, check $11$", None),
+             (r"Mask $11$, check $011$", r"The mask comes first and must have the same three-bit length as the salt."),
+             (r"Mask $011$, check $111$", r"Those pieces would need six bits. The two parts never overlap.")],
+         a=[r"Read from the left. The first three bits are $011$, leaving $11$. A **mask** tells Alice which bits of the salt to flip. The check value goes directly into the block, where Bob can compare it against his own calculation.",
+            r"The subscripts in $G_1$ and $G_2$ name parts of a single output. Alice makes just one call to $G$."]),
+
+    dict(section="One message, many signatures", title="A reversible mask", pages="27–31",
+         teach=r"**Exclusive OR** (XOR), written $\oplus$, combines bits in matching positions. A mask bit of $0$ leaves the salt bit alone. A mask bit of $1$ flips it.",
+         q=r"Use mask $011$ on salt $101$. What is $011\oplus101$?",
+         choices=[
+             (r"$010$", r"That would flip all three salt bits. The mask starts with zero."),
+             (r"$110$", None),
+             (r"$101$", r"Keeping the salt unchanged would require an all-zero mask.")],
+         a=[r"Start with salt $101$. Keep the first bit, flip the middle bit from zero to one and flip the last bit from one to zero. The result is $110$.",
+            dict(table=[["Position","First","Middle","Last"],["Salt","1","0","1"],["Mask","0","1","1"],["Result","1","1","0"]]),
+            r"Applying the same mask again flips those two positions back. This is how Bob will recover the salt."]),
+
+    dict(section="Reading a PSS block", title="How much room?", pages="29–31",
+         q=r"A PSS block has $k=10$ bits, the length of the modulus in binary. Reserve one leading zero, $k_1=4$ bits for the first hash and $k_0=3$ for the masked salt. How many bits remain for the check value?",
+         choices=[
+             (r"$3$", r"That count leaves out the initial zero, which occupies a bit too."),
+             (r"$5$", r"Five bits fit after the zero and first hash. The masked salt takes three of them."),
+             (r"$2$", None)],
+         a=[r"The check gets $10-1-4-3=2$ bits. In general it gets $k-1-k_1-k_0$, so $k_0+k_1\le k-1$ is necessary for everything to fit.",
+            r"The first hash $H$ accepts any finite bit string and returns $k_1$ bits. The second hash $G$ takes those $k_1$ bits and returns all $k-1-k_1$ remaining bits, divided between mask and check. Why spend a whole bit on an initial zero?"]),
+
+    dict(section="Reading a PSS block", title="The leading zero", pages="28–31",
+         q=r"The RSA modulus is $667$. A ten-bit number can reach $1023$, but a ten-bit block starting with zero reaches at most $511$. Why does PSS reserve that first bit?",
+         choices=[
+             (r"To keep the encoded number below $667$.", None),
+             (r"To tell Bob whether the salt is random.", r"A fixed zero contains no evidence about how the salt was chosen."),
+             (r"To make the number even.", r"The final bit determines whether a binary number is even.")],
+         a=[r"RSA recovers a remainder. If Alice signed $700$, for example, Bob would recover $700-667=33$ and lose the original block. The leading zero prevents that loss.",
+            r"For any modulus with $k$ binary digits, the first digit is worth $2^{k-1}$. The modulus is at least that large. A block with that digit set to zero has value at most $2^{k-1}-1$, so it always fits."]),
+
+    dict(section="Reading a PSS block", title="Build one block", pages="29–31",
+         q=r"For “blue”, Alice obtained first hash $w=0101$, masked salt $r^\ast=110$ and check bits $\gamma_2=11$. Put them in PSS order, including the leading bit. What number did she sign?",
+         a=[r"Read $\parallel$ as “followed by”. The star marks the masked salt, and $\gamma_2$ (gamma two) is the second part of the mask generator’s output.",
+            r"$$0\parallel w\parallel r^\ast\parallel\gamma_2$$",
+            dict(table=[["Start","Hash","Masked salt","Check"],["0","0101","110","11"]]),
+            r"The block is $0010111011$. Starting at the right, binary places are worth $1,2,4,8$ and so on, doubling each time. Add the places with a one.",
+            r"The three largest give $128+32+16=176$. The others give $8+2+1=11$. Together that makes $176+11=187$.",
+            r"That explains the $187$ Bob recovered by cubing signature $35$ modulo $667$. Now he needs to check that this block belongs to “blue”."]),
+
+    dict(section="Reading a PSS block", title="Recover the salt", pages="32–36",
+         q=r"Bob reads the masked salt $110$ from the recovered block. Applying the second hash to the stored first hash gives him mask $011$. How can he recover Alice’s salt without asking her?",
+         a=[r"Use XOR, written $\oplus$, with the same mask. Every position flipped during signing flips back, and the other positions stay unchanged.",
+            r"$$011\oplus110=101.$$",
+            r"Bob now has the missing input for checking the message hash."]),
+
+    dict(section="Reading a PSS block", title="What Bob must compare", pages="31–36",
+         q=r"The block starts with zero and its check bits match. Alice signed using message $m$ followed by salt $r$. Which final comparison should Bob make with the stored first hash $w$? Here $H$ hashes and $\parallel$ joins strings.",
+         choices=[
+             (r"$H(r\parallel m)=w$", r"This swaps the inputs. A hash can change when the same bits arrive in another order."),
+             (r"$H(m\parallel r)=w$", None),
+             (r"$H(m)=w$", r"That would ignore the recovered salt, which Alice included.")],
+         a=[r"Recreate Alice’s exact input. If Bob recovers $101$ for “blue”, he hashes “blue” followed by $101$ and checks for $0101$.",
+            r"The verification slide reverses the order shown during signing. Using the signing order on both sides resolves the inconsistency. Otherwise an honest signature could fail.",
+            r"All three checks matter. The leading bit enforces the format, the check bits must match the second hash, and this final comparison links the block to the message."]),
+
+    dict(section="Reading a PSS block", title="Draw the PSS exchange", pages="21–36", oral=True,
+         hint=r"Bob can recover the block using only Alice’s public key. Which field can he hash immediately to recreate the mask?",
+         q=r"Draw Alice signing message $m$ and Bob checking it in the lecture’s RSA-PSS scheme. Where does Bob learn the salt?",
+         a=[r"Let $N$ be the RSA modulus, $d$ Alice’s secret exponent and $e$ the public exponent. Alice draws salt $r$. Hash $H$ gives $w$. Hash $G$ gives mask $a$ and check bits $c$. The symbol $\parallel$ joins strings and $\oplus$ means XOR.",
+            dict(flow=[("Alice",r"Knows $d$"),("Bob",r"Knows $N,e$")],
+                 steps=[(0,0,r"$w=H(m\parallel r)$"),(0,0,r"$a\parallel c=G(w)$"),(0,0,r"Masked salt $b=a\oplus r$"),(0,0,r"Block $z=0\parallel w\parallel b\parallel c$"),(0,0,r"Signature $\sigma=z^d\bmod N$"),(0,1,r"$m,\sigma$"),(1,1,r"Read $\sigma^e\bmod N$"),(1,1,r"Recompute $G(w)$ and undo XOR.")]),
+            r"Bob recovers the salt from the block. He accepts only if the leading bit is zero, the check bits match and hashing the message followed by that salt reproduces $w$."]),
+
+    dict(section="Why randomize?", title="A new signature", pages="8–9, 37–42",
+         teach=r"In the **EUF-CMA** game a forger sees the public key, then requests signatures of its choice. To win, it must produce a valid signature on a message it never requested.",
+         q=r"After requesting “blue”, which result wins?",
+         choices=[
+             (r"A valid signature on unrequested “red”", None),
+             (r"A different valid signature on “blue”", r"Another salt can give a new signature, but the message was already requested."),
+             (r"A new encoding of “red” alone", r"Anyone can encode a message. The forger must supply a signature that verifies.")],
+         a=[r"Freshness refers to the **message**. Even if two signatures on “blue” contain different salts, both concern a message already requested.",
+            r"EUF means **existential unforgeability**. One fresh message suffices. CMA means **chosen-message attack**. Requests can depend on previous replies. The proof must account for the forger changing its plans as it goes."]),
+
+    dict(section="Why randomize?", title="Why FDH had to guess", pages="8–16, 39",
+         q=r"An RSA solver gets a random target and must find an input that the public RSA operation sends to it. In the basic FDH proof, it sets one message’s hash to that target. Why hope the forger never asks for a signature on that message?",
+         a=[r"The solver runs the forger and plays both signer and hash service. In the **random oracle model**, the service draws an independent uniform answer for each new input and remembers it. The solver can produce these answers in any way that preserves those rules.",
+            r"For ordinary messages the solver can choose a random signature and use the public operation to get its hash. This works because RSA rearranges all possible remainders. Each hash value is equally likely and the solver knows its signature.",
+            r"For the target itself, the required signature would solve the challenge! The solver cannot supply it and must stop if asked. It needs the forger to provide it. With $q_H$ possible hash positions, a uniform guess matches a winning forgery with probability $1/q_H$."]),
+
+    dict(section="Why randomize?", title="A second encoding", pages="39–42",
+         teach=r"In the PSS proof, the solver arranges for a signature on one encoding to solve its RSA challenge. Then the forger asks it to sign that same message.",
+         q=r"What extra freedom does the salt give the solver?",
+         choices=[
+             (r"Change a hash answer already given.", r"An ideal hash must always repeat its answer for the same input."),
+             (r"Skip a verification check.", r"The forger knows the public verification rules and can check every reply."),
+             (r"Use another encoding with a known signature.", None)],
+         a=[r"Suppose the forger already asked about “blue” with salt $101$. The solver can sign “blue” with a fresh salt, say $001$. These are different hash inputs, so setting up one answer leaves room to choose the other.",
+            r"The solver **simulates** the signer by making replies look like genuine signatures. It can arrange hash answers for the new encoding so it knows a signature, while keeping the earlier encoding useful for solving RSA. What if the fresh salt repeats one already used?"]),
+
+    dict(section="Why randomize?", title="One unlucky salt", pages="30–31, 37–40",
+         q=r"For one message the forger has already asked about three different salts. The signer draws a new three-bit salt uniformly, so all eight strings are equally likely. What is the chance of hitting a previous input?",
+         choices=[
+             (r"$1/8$", r"That counts only one particular salt among the three already used."),
+             (r"$3/8$", None),
+             (r"$5/8$", r"Five choices are still unused. They avoid the previous inputs.")],
+         a=[r"Each previous salt rules out one of eight choices for a completely fresh input. Three choices repeat, giving $3/8$. With $k_0$ bits of salt there are $2^{k_0}$ choices, because each extra bit doubles the number of strings.",
+            r"Previously fixed hash entries can interfere with the simulation. That is a difficulty for this proof. A repeated salt by itself does not mean someone has forged a signature."]),
+
+    dict(section="Why randomize?", title="Read the loss term", pages="37–42",
+         teach=r"A **reduction** uses a hypothetical forger to solve RSA. The PSS theorem subtracts an error bound from the forger’s success chance to give a lower bound for the solver.",
+         q=r"With success $10\%$ and error bound $1\%$, what follows?",
+         choices=[
+             (r"At least $9\%$", None),
+             (r"Exactly $9\%$", r"The proof supplies a floor. The solver may do better."),
+             (r"At most $9\%$", r"A lower bound tells us how well the solver is guaranteed to do. It sets no ceiling.")],
+         a=[r"Subtract one percentage point from ten to get nine. The lecture gives a formula for the error bound $\delta$ (delta). Let $Q$ be the sum of the limits on signing requests and both kinds of hash requests. Let $k_0$ count salt bits and $k_1$ count first-hash bits.",
+            r"$$\delta=(2Q^2+1)(2^{-k_0}+2^{-k_1}).$$",
+            r"A negative power means a reciprocal, so $2^{-k_0}=1/2^{k_0}$. More requests give more chances for conflicts. Longer salts and hash outputs make those conflicts less likely. The theorem counts more than salt repeats alone."]),
+
+    dict(section="Why randomize?", title="State the PSS guarantee", pages="37–46", oral=True,
+         q=r"Under what assumptions is RSA-PSS secure, and in what sense is its proof tighter than the basic proof for RSA-FDH?",
+         a=[r"Assume the ordinary RSA problem is hard and model both hashes as independent random oracles. Then PSS is **EUF-CMA secure** with suitable lengths, for example when both salt and first-hash lengths grow as a fixed fraction of the modulus length.",
+            r"Even with adaptive signing and hash requests, an efficient forger’s success on a fresh message is **negligible**. For every fixed positive integer $c$, this chance eventually stays below $1/k^c$ as the modulus length $k$ grows.",
+            r"Let $\epsilon_A$ be the forger’s success probability and $\epsilon_B$ the RSA solver’s. The basic FDH proof divides by a hash request bound. PSS instead gives $\epsilon_B\ge\epsilon_A-\delta$, where $\delta$ bounds rare problems in the simulation. With long enough salts and hash outputs the loss is tiny.",
+            r"The solver still spends time on simulation. With $Q$ total requests, $k$ modulus bits and equal salt and digest lengths of $k_0$ bits, the lecture bounds the extra work by a constant times $(Q+1)k_0 k^3$.",
+            r"A fixed public hash program already determines every output. Can we prove security without the freedom to choose those outputs?"]),
+
+    dict(section="Strong RSA and GHR", title="Who chooses the exponent?", pages="44–50",
+         teach=r"Ordinary RSA gives modulus $N$, target $y$ and exponent $e$. A solver must return a root $x$ with $x^e\bmod N=y$. In **strong RSA** it receives only $N,y$.",
+         q=r"What must the strong RSA solver return?",
+         choices=[
+             (r"A root and an exponent larger than one", None),
+             (r"A root for every possible exponent", r"The solver may choose a single exponent. Only one valid pair is required."),
+             (r"The target itself and exponent one", r"Every number to the first power equals itself. This trivial choice is excluded.")],
+         a=[r"The solver chooses the exponent too. For example, with $N=55$ and $y=13$, the pair $x=7,e=3$ qualifies because $7^3=343=6\cdot55+13$.",
+            r"In ordinary RSA the challenger chooses the exponent, so a solver cannot simply announce that it used $3$. Why call the new assumption stronger if the solver has more freedom?"]),
+
+    dict(section="Strong RSA and GHR", title="Which claim is stronger?", pages="47–50", oral=True,
+         q=r"State the strong RSA assumption as an experiment. Why does allowing the solver to choose an exponent make the assumption stronger?",
+         a=[r"Choose two distinct large random primes $P,Q$ and form modulus $N=PQ$. Draw target $y$ uniformly from the remainders $0$ through $N-1$. Given $N,y$ and the security parameter $k$ that controls key size, the solver returns a remainder $x$ and an integer exponent $e$.",
+            r"It wins exactly when $e>1$ and $x^e\bmod N=y$. The assumption says every **probabilistic polynomial-time** solver wins with negligible probability over the key, target and solver’s random choices.",
+            r"Such a solver may use randomness and has a polynomial step bound in $k$. Negligible means that for every fixed positive integer $c$, the chance eventually stays below $1/k^c$.",
+            r"The strong RSA problem allows more winning answers. Assuming that even this freedom fails to help an efficient solver is the stronger claim."]),
+
+    dict(section="Strong RSA and GHR", title="What the message controls", pages="51–54",
+         teach=r"In **Gennaro–Halevi–Rabin** (GHR), Bob raises signature $\sigma$ to a prime exponent obtained by hashing the message. The key fixes a target $s$ and modulus $N$.",
+         q=r"If “blue” hashes to $7$, what does Bob check?",
+         choices=[
+             (r"$s^7\bmod N=\sigma$", r"Bob raises the signature to the message’s exponent. The fixed target is the expected result."),
+             (r"$\sigma^7\bmod N=s$", None),
+             (r"$\sigma^s\bmod N=7$", r"This treats the fixed target as an exponent. The message hash supplies the exponent.")],
+         a=[r"Bob checks whether the signature is a seventh root of the public target. For any message $m$ the public hash $h$ supplies the exponent $h(m)$. For another message this could be $13$.",
+            dict(table=[["Scheme","Exponent","Target"],["FDH","Fixed","Message hash"],["GHR","Message hash","Fixed"]]),
+            r"The forger can choose its final message, so the proof learns the final exponent only at the end. That is where the freedom of strong RSA will help."]),
+
+    dict(section="Strong RSA and GHR", title="Which primes can we use?", pages="51–54",
+         q=r"Take modulus $N=5\cdot11=55$. Its totient is $\varphi(N)=4\cdot10=40$. Each prime hash output must be coprime to this totient, meaning they share no factor above one. Which output qualifies?",
+         choices=[
+             (r"$2$", r"Both $2$ and $40$ are even."),
+             (r"$5$", r"Five is prime but divides $40$ exactly."),
+             (r"$7$", None)],
+         a=[r"The only prime factors of $40$ are $2$ and $5$, so $7$ qualifies. Alice needs this condition because signing requires an inverse exponent modulo the totient.",
+            r"For prime factors $P,Q$ of a modulus, the totient is $(P-1)(Q-1)$. A prime larger than both factors of this product cannot divide either one. Requiring sufficiently large prime hash outputs is one way to ensure the condition holds for every message."]),
+
+    dict(section="Strong RSA and GHR", title="Sign with a changing exponent", pages="52–54",
+         q=r"To sign “blue”, Alice needs a seventh root of public target $52$ modulo $55$. The totient is $40$. Why can she raise $52$ to the power $23$? How does Bob check her answer?",
+         a=[r"Alice needs a number that undoes raising to the seventh power. The product $7\cdot23=161=4\cdot40+1$, so $23$ is the inverse of $7$ modulo the totient.",
+            r"She signs by computing $52^{23}\bmod55=28$. Bob gets the prime $7$ by hashing “blue” and checks $28^7\bmod55=52$.",
+            r"The RSA correctness rule explains why this works. Signing and verifying multiply the exponents, giving one plus a multiple of the totient. Alice can repeat this reasoning with each new prime because she knows the totient."]),
+
+    dict(section="Strong RSA and GHR", title="Draw GHR", pages="51–54", oral=True,
+         q=r"An examiner gives you a blank page. Write GHR key generation, signing and verification for message $m$. Which value must Alice keep private?",
+         a=[r"Alice draws distinct random primes $P,Q$, sets $N=PQ$ and draws $s$ uniformly from the remainders modulo $N$. She publishes $(N,s,h)$ with a prime-valued hash $h$. She keeps the totient $T=(P-1)(Q-1)$ and the factors private.",
+            r"Every hash output must be coprime to $T$. For the message exponent $e$, Alice finds its inverse $d$ modulo $T$. The symbol $\equiv$ means equal remainders.",
+            dict(flow=[("Alice",r"Knows $T$"),("Bob",r"Knows $N,s,h$")],
+                 steps=[(0,0,r"$e=h(m)$"),(0,0,r"Find $d$ with $ed\equiv1\pmod T$"),(0,0,r"Sign $\sigma=s^d\bmod N$"),(0,1,r"$m,\sigma$"),(1,1,r"Check $\sigma^{h(m)}\bmod N=s$.")]),
+            r"The lecture’s fractional exponent means this inverse modulo the totient. The final power is evaluated modulo $N$."]),
+
+    dict(section="Two ways to win", title="How to hash to primes", pages="51–54, 75–78",
+         teach=r"To get a prime, start with a hash result (digest), append zero bits to space the results apart, then take the smallest prime strictly above the new number.",
+         q=r"Two zeros turn $3$ into $12$. Which prime do we get?",
+         choices=[
+             (r"$11$", r"Eleven is prime but falls below the starting number."),
+             (r"$13$", None),
+             (r"$17$", r"Seventeen is prime, but thirteen already qualifies.")],
+         a=[r"The digest $3$ is $11$ in binary. Appending two zeros gives $1100$, or $12$. The next prime is $13$.",
+            r"**Collision resistance** means it is hard to find two different messages with the same output. Start with a hash that has this property. Two nearby numbers can have the same next prime. If there is a prime strictly between each pair of consecutive starting numbers, different digests stay distinct.",
+            r"This is a construction sketch. A full argument must justify the spacing and prime sizes. Searching and testing for primes also takes time."]),
+
+    dict(section="Two ways to win", title="When is the list fixed?", pages="55–65",
+         teach=r"In a **non-adaptive chosen-message attack** (naCMA), the forger fixes all signing requests before seeing the key. It can choose what to forge later.",
+         q=r"Which choice is allowed?",
+         choices=[
+             (r"Request “blue”, then decide what to forge.", None),
+             (r"See the key, then request “blue”.", r"Even the first request must be fixed before the key appears."),
+             (r"Base request two on signature one.", r"The entire list is fixed before any reply arrives.")],
+         a=[r"The forger can submit “blue” first, see the public key and signature, then try another message. To win, that message must lie outside the list and its signature must verify.",
+            r"Together these rules define the **EUF-naCMA** game. EUF means existential unforgeability. Any one new message suffices. The timing gives the proof a useful advantage. It knows all the requested messages before it prepares the public key."]),
+
+    dict(section="Two ways to win", title="Two cases for a forgery", pages="55–60",
+         q=r"A forger gets signatures on messages with prime hashes $3,7,13$. It returns a valid signature on a new message. What are the two possibilities for the new message’s hash, and why separate them?",
+         a=[r"**An old prime.** If the new message hashes to $7$, for instance, two different messages have that same hash. This is a collision. The proof calls a win with a matching hash event $E_0$.",
+            r"**A new prime.** A hash of $17$ differs from every prime on the list. A win with this property is event $E_1$. Here we use strong RSA.",
+            r"These events cannot both occur, and every win belongs to one of them. That lets us account for the entire chance of a forgery using two different arguments."]),
+
+    dict(section="Two ways to win", title="When two hashes match", pages="57–60",
+         q=r"A proof helper receives a hash function $h$ and needs two different messages with the same hash. It runs a GHR forger on a key using $h$. If the forgery has an old hash, what should the helper return?",
+         choices=[
+             (r"The new message and its signature", r"The helper’s task requires two hash inputs. A signature is evidence about just one message here."),
+             (r"Two copies of the new message", r"A collision requires different inputs. Repeating an input always gives the same answer."),
+             (r"The new message and the matching old message", None)],
+         a=[r"The helper can generate its own RSA modulus and signing secret. It answers the forger’s advance list honestly using the supplied hash.",
+            r"Suppose “blue” was signed and a valid fresh forgery on “red” has the same hash. The helper returns “blue” and “red”. Freshness guarantees they differ. We still need an argument when the final prime is new."]),
+
+    dict(section="Two ways to win", title="Prepare one public target", pages="61–65",
+         teach=r"A different helper gets a strong RSA target $y=2$ and modulus $N=55$. It knows no signing secret. It wants a public GHR target whose exponent contains all requested primes $3,7,13$ as factors.",
+         q=r"Which exponent does the lecture use?",
+         choices=[
+             (r"$3+7+13=23$", r"The sum need not be divisible by any of the three primes."),
+             (r"$3\cdot7\cdot13=273$", None),
+             (r"$7\cdot13=91$", r"This omits the factor needed for the request with prime three.")],
+         a=[r"Call the product $f$. The helper sets the public GHR target to $s=y^f\bmod N$. Here $s=2^{273}\bmod55=52$. The strong RSA target $2$ stays with the helper. The forger sees $52$ in the public key.",
+            r"Each requested prime divides $273$. That fact will let the helper supply all three signatures, even though it has no totient."]),
+
+    dict(section="Two ways to win", title="Leave one prime out", pages="63–65",
+         q=r"The public target is $2^{273}\bmod55$, with $273=3\cdot7\cdot13$. For “blue” Bob checks by raising the signature to $7$. Which exponent on base $2$ should the proof helper use for this signature?",
+         a=[r"Leave out the $7$. The other primes give $3\cdot13=39$, so the signature is $2^{39}\bmod55=28$. Bob’s seventh power restores the missing factor because $39\cdot7=273$."]),
+
+    dict(section="Why the proof works", title="Does this look genuine?", pages="52–54, 63–65",
+         hint=r"How many starting values would map to each possible target if you could undo every step in the calculation?",
+         q=r"The proof replaces a uniformly random public target $s$ with $y^f\bmod N$. Here $y$ is a uniform random remainder, $N$ is the modulus and $f$ is the product of all requested hash primes. Why is the result still uniform?",
+         a=[r"Each hash prime is coprime to the totient, so their product is too. If a prime divided both the product and the totient, it would divide at least one of the factors, contrary to the key requirement.",
+            r"The RSA correctness rule now gives an inverse for raising to $f$. This makes the operation a **permutation**, a rearrangement of the remainders. Exactly one input gives each output. Since each input has chance $1/N$, so does each target.",
+            r"Each requested exponent also gives a permutation. There is only one possible valid signature for that request, so the helper’s reply agrees with the real signer’s."]),
+
+    dict(section="Why the proof works", title="Why insist on primes?", pages="66–71",
+         q=r"The product of the requested primes is $f=3\cdot7\cdot13$. The forged message hashes to a different prime $e=17$. What does the proof know about $e$ and $f$?",
+         choices=[
+             (r"Their greatest common divisor is one.", None),
+             (r"The new prime divides the product.", r"A prime dividing this product would have to be one of its prime factors."),
+             (r"The product must itself be prime.", r"The product already has three prime factors.")],
+         a=[r"The only factors of $17$ are $1$ and $17$. Since $17$ is absent from the product, their greatest common divisor is one. We write $\gcd(e,f)=1$ and call the numbers **coprime**.",
+            r"Distinct outputs alone would be insufficient. If a composite output such as $21$ were allowed, it would be different from all three listed values but still share factors $3$ and $7$ with the product. The next algebra step needs coprime exponents."]),
+
+    dict(section="Why the proof works", title="What verification gives us", pages="66–71",
+         q=r"The GHR target is $y^f$ modulo $N$, with challenge $y$, old prime product $f$ and modulus $N$. A forgery has signature $S$ and new prime $e$. Which equality follows? Here $\equiv$ means equal remainders.",
+         choices=[
+             (r"$S^e\equiv y\pmod N$", r"That would already give a root of the original target. The public key contains a power of that target."),
+             (r"$S^f\equiv y^e\pmod N$", r"The verifier raises the signature to the new message’s prime. The old primes were used to set the target."),
+             (r"$S^e\equiv y^f\pmod N$", None)],
+         a=[r"Call the public target $s$. Verification means that raising $S$ to $e$ gives $s$ modulo $N$. The helper also knows how it formed $s$. Putting the two facts together gives",
+            r"$$S^e\equiv s\equiv y^f\pmod N.$$",
+            r"Strong RSA asks for a root of $y$ itself. We have one for $y^f$. How can coprime exponents help remove that extra power?"]),
+
+    dict(section="Why the proof works", title="Make the exponent one", pages="69–74",
+         teach=r"The new prime $e=17$ and old product $f=273$ are coprime. **Bézout’s identity** says some integer multiples of them, possibly negative, add up to one.",
+         q=r"How many copies of $17$ should we subtract from $273$ to leave one?",
+         choices=[
+             (r"$15$", r"Fifteen copies give $255$, leaving $18$. There is still a full group of $17$ to remove."),
+             (r"$16$", None),
+             (r"$17$", r"Seventeen copies make $289$. That overshoots by $16$.")],
+         a=[r"Sixteen copies of $17$ make $272$. Subtract them from $273$ and one remains. In symbols, we want integers $a,b$ with $ae+bf=1$. Here $a=-16$ and $b=1$ work.",
+            r"The **extended Euclidean algorithm** finds such coefficients for any coprime pair. We need exactly one because turning a power of the target into its first power recovers the target itself."]),
+
+    dict(section="Why the proof works", title="Explain Shamir’s trick", pages="69–74", oral=True,
+         q=r"Let $N$ be the modulus, $y$ the challenge, $S$ the forgery signature, $e$ its prime exponent and $f$ the old product. Suppose $S^e\equiv y^f\pmod N$ and $e,f$ are coprime. How does Shamir’s trick finish the proof?",
+         a=[r"First consider the usual case where $y$ and $S$ have inverses modulo $N$. A negative power then means taking the inverse before raising to the corresponding positive power. All the arithmetic below is modulo $N$.",
+            r"By Bézout’s identity choose integers $a,b$ with $ae+bf=1$. The lecture’s lemma uses the candidate root $x=y^a S^b$. To check it, raise both factors to $e$.",
+            r"$$x^e\equiv y^{ae}(S^e)^b.$$",
+            r"Substitute the verification equality $S^e\equiv y^f$. Powers of the same base multiply by adding their exponents.",
+            r"$$x^e\equiv y^{ae+bf}=y.$$",
+            r"Thus $(x,e)$ meets the strong RSA condition since a prime exceeds one. If $y$ is invertible, so is $S$ because its power equals an invertible value.",
+            r"**What if $y$ has no inverse?** Zero has root zero. Otherwise the greatest common divisor of $y$ and $N$ is one of the two prime factors. The helper then knows the totient. The ordinary signing rule applies to $y$ because $e$ is coprime to that totient. As in Lecture 5, the powers cancel modulo each prime, including the zero remainder. This covers every target."]),
+
+    dict(section="Why the proof works", title="Draw the strong RSA reduction", pages="61–74", oral=True,
+         hint=r"Start with just the challenge. What must you know before you can form the exponent of the public target? Think of why you left one prime out.",
+         q=r"Draw the proof when the forged prime is new. Which information has to arrive before the helper publishes the GHR public key?",
+         a=[r"The challenger supplies modulus $N$ and target $y$. Using prime hash $h$, the helper multiplies the requested primes to get $f$ and sets $s=y^f\bmod N$. For each requested prime $p$, its reply omits that factor.",
+            dict(flow=[("sRSA","Challenge"),("Helper","No secret"),("Forger","List first")],
+                 steps=[(0,1,r"$N,y$"),(2,1,r"Message list"),(1,1,r"Compute $f,s$"),(1,2,r"Key $(N,s,h)$"),(1,2,r"Each $y^{f/p}\bmod N$"),(2,1,r"Fresh message and signature"),(1,1,r"Apply Shamir’s trick"),(1,0,r"Root and new prime")]),
+            r"The message list must arrive before the key because it determines the product in $s$. An adaptive forger could wait to see $s$ before choosing any requests. This proof would then have no list when it needed one."]),
+
+    dict(section="Security guarantees", title="State the GHR theorem", pages="55–62, 74", oral=True,
+         q=r"State the GHR security theorem precisely. If a forger wins with probability $8\%$, what can we say about the two proof helpers?",
+         a=[r"With collision resistance of the prime hash and the strong RSA assumption, GHR is **EUF-naCMA secure**. Every efficient forger that fixes its signing requests before seeing the public key has negligible probability of producing a valid signature on an unrequested message.",
+            r"For any such forger $A$ with success probability $\epsilon_A$, there are efficient algorithms $B$ for finding a collision and $C$ for strong RSA. Each runs the forger once plus the work of its simulation. Their respective success probabilities $\epsilon_B,\epsilon_C$ satisfy",
+            r"$$\epsilon_B+\epsilon_C\ge\epsilon_A.$$",
+            r"Every win either reuses a signed message’s prime or uses a new one. The two helpers account for these disjoint cases. If both had success below $4\%$, their sum would be below $8\%$. At least one must reach $4\%$, though we cannot tell which from the total alone."]),
+
+    dict(section="Security guarantees", title="Handle an adaptive request", pages="79–83", oral=True,
+         q=r"GHR covers signing requests fixed before the key appears. Alice wants to sign updates chosen later. How can she use the one-time key construction from Lecture 4 to do that?",
+         a=[r"Alice keeps a long-term GHR key. Each time an update arrives she creates a fresh one-time key pair. She signs the new public key with GHR, producing a **certificate**, and signs the update with the one-time secret.",
+            dict(chain=["Trusted GHR public key","Check the certificate on the one-time public key","Use that key to check the update"]),
+            r"Bob needs the one-time public key and both signatures. He checks both links. In the proof, the one-time keys can be generated in advance, so the long-term signer can certify a fixed list even though the updates arrive later.",
+            r"The one-time scheme needs security for one request made before its key appears. The update is already chosen when its new key is revealed. A fresh copy of the non-adaptively secure scheme itself can serve this role."]),
+
+    dict(section="Security guarantees", title="A different route from RSA", pages="79–84",
+         teach=r"In **selective security**, the forger commits to the signing list and the message it will forge before seeing the key. The next step allows a non-adaptive attack.",
+         q=r"Which restriction disappears?",
+         choices=[
+             (r"The need for a valid final signature", r"Even the weakest of these games requires verification to pass."),
+             (r"Fixing the signing list in advance", r"That freedom comes at the later step to adaptive security."),
+             (r"Fixing the forgery message in advance", None)],
+         a=[r"The lecture sketches another route from ordinary RSA. It starts with a selective guarantee for GHR, where knowing the forgery message early lets the proof plan for its hash exponent. The first transformation removes that early commitment to the target, yielding the non-adaptively secure Hohenberger–Waters construction.",
+            r"The next transformation allows adaptive requests. This route gives compact signatures under ordinary RSA without random oracles. The lecture describes a cost in prime searches and repeated exponentiations. These steps require new constructions beyond the direct GHR proof."]),
+
+    dict(section="Security guarantees", title="Choose the right theorem", pages="37–46, 51–57, 79–84", oral=True,
+         q=r"An examiner asks for an RSA scheme with adaptive security, then asks what changes if ideal hashes are forbidden. How would you compare PSS with the direct GHR construction?",
+         a=[r"**PSS** uses a fixed RSA exponent and a random salt. Its proof gives adaptive security under ordinary RSA when both hash functions are modeled as random oracles. Many encodings of one message help the proof avoid guessing one special hash position.",
+            r"**GHR** uses a fixed target and a prime exponent chosen by hashing the message. Its direct proof uses strong RSA and a collision-resistant prime hash without random oracles. It needs the signing list in advance to build the public target.",
+            r"If both adaptive security and freedom from random oracles are required, add the one-time certificate construction to GHR. That still relies on strong RSA. The separate Hohenberger–Waters route addresses the ordinary RSA requirement."]),
+]

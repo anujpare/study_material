@@ -1,4 +1,4 @@
-"""Generate the five static GitHub Pages quizzes from the lecture modules."""
+"""Generate the static GitHub Pages quizzes from the lecture modules."""
 import hashlib
 from html import escape as esc
 import importlib
@@ -14,7 +14,11 @@ DECKS = [
     ('Hashing and Lamport signatures', 'Sign a long file with a short digest, then see which secrets a one-time signature reveals.'),
     ('One-time signatures from DLog and RSA', 'Work through small numbers before explaining how a second signature can expose a secret.'),
     ('From one signature to many', 'Certify a fresh key for each message and trace a short path through a Merkle tree.'),
-    ('RSA and full-domain hashing', 'Check RSA signatures, simulate a random oracle and explain the cost of guessing the wrong message.')
+    ('RSA and full-domain hashing', 'Check RSA signatures, simulate a random oracle and explain the cost of guessing the wrong message.'),
+    ('RSA-PSS and GHR signatures', 'Recover a hidden salt, then see how GHR gives each message its own RSA exponent.'),
+    ('Chameleon hashes and signatures', 'Keep a digest fixed while changing a message. Who can do this, and what can a recipient prove?'),
+    ('Strong unforgeability', 'Decide when a second signature counts as a forgery, then follow a construction that protects the entire pair.'),
+    ('Pairings and BLS signatures', 'Check a short signature using a pairing and compare the work of checking many signatures together.')
 ]
 VERSION = hashlib.sha256(b''.join(p.read_bytes() for p in (OUT/'quiz.css',OUT/'quiz.js',OUT.parent/'compact-reader.css',OUT.parent/'compact-reader.js'))).hexdigest()[:10]
 
@@ -77,7 +81,7 @@ def navigation(lec,cards):
 <p class="progress-label"></p>
 <div class="routes"><a href="./#q1">Start from the beginning</a><a href="?practice=oral" class="oral-link">Oral practice</a>
 <a href="?practice=review" class="review-link" hidden>Review mistakes</a><a href="./" class="full-link" hidden>Return to the full lecture</a></div>
-<div class="menu-links"><a href="../">All five lectures</a><a href="../../">Study material</a></div></section>
+<div class="menu-links"><a href="../">All lectures</a><a href="../../">Study material</a></div></section>
 <footer class="bottom-bar js-only" aria-label="Card navigation"><div class="bar-inner">
 <button id="menu-toggle" class="icon-button" aria-label="Open lecture menu" aria-controls="chapter-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <button id="previous" class="icon-button" aria-label="Previous card" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -94,6 +98,9 @@ def article(n,c,i,count):
     kind = 'learn' if c.get('teach') else 'pick' if choices else 'say'
     label = dict(learn='Learn &amp; check',pick='Choose one',say='Oral exam' if c.get('oral') else 'Say it aloud')[kind]
     teach = '<p class="intro">'+prose(c['teach'])+'</p>' if c.get('teach') else ''
+    assert not c.get('hint') or not choices
+    hint = (f'<details class="hint" name="support-{i}"><summary>Hint</summary><p>{prose(c["hint"])}</p></details>'
+            if c.get('hint') else '')
     options = feedback = ''
     if choices:
         assert len(choices)==3 and len(set(v for v,_ in choices))==3 and sum(w is None for v,w in choices)==1
@@ -110,14 +117,14 @@ def article(n,c,i,count):
     answer = ''.join(block(s) for s in c['a']) + (lab() if lab else '')
     action = 'Show explanation' if choices else 'Show model answer'
     onward = (f'<a href="#q{i+1}" class="advance">Next question →</a>' if i<count else
-              f'<a href="../lecture-{n+1}/" class="advance">Lecture {n+1} →</a>' if n<5 else '<a href="../" class="advance">All lectures →</a>')
+              f'<a href="../lecture-{n+1}/" class="advance">Lecture {n+1} →</a>' if n<len(DECKS) else '<a href="../" class="advance">All lectures →</a>')
     return f'''<article class="lesson-card {kind}" id="q{i}" data-number="{i}" data-title="{esc(c['title'])}" data-section="{topic}" aria-labelledby="question-{i}">
 <div class="kicker"><a href="../" aria-label="All digital signatures lectures">L{n:02d}</a><span>{topic}</span></div>
 <div class="lesson-body">
 <div class="format">{label}</div>
 {teach}<h1 id="question-{i}" tabindex="-1">{prose(c['q'])}</h1>
-{options}
-<details class="answer"><summary><span class="closed">{action}</span><span class="opened">Hide answer</span></summary>
+{options}{hint}
+<details class="answer" name="support-{i}"><summary><span class="closed">{action}</span><span class="opened">Hide answer</span></summary>
 <div class="answer-content"><div role="status">{feedback}</div>{answer}</div>
 <div class="js-only grading" role="group" aria-label="How did you do?">
 <button data-grade="again" aria-pressed="false">Review again</button>
@@ -151,7 +158,7 @@ def index(counts):
 <span class="deck-line"><b>Lecture {n:02d}</b><span>{counts[n-1]} cards</span></span>
 <h2>{esc(title)}</h2><p>{esc(description)}</p>
 <div class="progress"><div></div></div><div class="start"><span>Start lecture</span> →</div></a></li>'''
-    (OUT/'index.html').write_text(header('Oral exam practice','Five mobile quiz decks for lectures 1–5.','./')+f'''</head>
+    (OUT/'index.html').write_text(header('Oral exam practice','Mobile practice for lectures 1–9, from signing an update to verifying BLS signatures.','./')+f'''</head>
 <body><main class="directory"><a class="back" href="../">← Study material</a>
 <h1>Digital Signatures</h1>
 <p>Choose an answer or try saying it aloud. Open the explanation to see each step. The menu lets you practise spoken questions or revisit mistakes.</p>

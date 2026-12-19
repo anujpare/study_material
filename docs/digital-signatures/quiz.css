@@ -158,3 +158,14 @@ td,th {overflow-wrap:anywhere}
  .exchange.masked .payload {visibility:visible}
  .exchange.masked::before {display:none}
 }
+
+details.hint {font-size:var(--text-box);margin-top:8px}
+.hint summary {color:#6240a2;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:650;min-height:44px}
+.hint summary::before {content:"+";display:grid;place-items:center;width:22px;height:22px;background:#ece6fc;border-radius:50%}
+.hint[open] summary::before {content:"−"}
+.hint p {padding:10px 12px;border-left:3px solid #9473d5;background:#f1edfc;color:#432a75;border-radius:0 10px 10px 0}
+
+/* Seven choices fit in two rows on a narrow phone. */
+@media(max-width:425px) {
+  .lab-controls:has(button:nth-child(7)) button {flex-basis:21%}
+}

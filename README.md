@@ -4,7 +4,7 @@
 
 ## Digital Signatures
 
-[Choose a lecture](https://anujpare.github.io/study_material/digital-signatures/) or start with [Alice’s first signed update](https://anujpare.github.io/study_material/digital-signatures/lecture-1/#q1). The five decks contain 186 original practice cards. Each lecture starts with the ideas needed for its first question. Worked answers introduce the notation and give the reason for each step.
+[Choose a lecture](https://anujpare.github.io/study_material/digital-signatures/) or start with [Alice’s first signed update](https://anujpare.github.io/study_material/digital-signatures/lecture-1/#q1). The nine decks contain 346 original practice cards. Each lecture starts with the ideas needed for its first question. Worked answers introduce the notation and give the reason for each step.
 
 | Lecture | Learn and check | Multiple choice | Spoken recall |
 | --- | ---: | ---: | ---: |
@@ -13,8 +13,12 @@
 | [3 · DLog and RSA one-time signatures](https://anujpare.github.io/study_material/digital-signatures/lecture-3/) | 13 | 12 | 15 |
 | [4 · From one signature to many](https://anujpare.github.io/study_material/digital-signatures/lecture-4/) | 12 | 12 | 13 |
 | [5 · RSA and full-domain hashing](https://anujpare.github.io/study_material/digital-signatures/lecture-5/) | 13 | 9 | 15 |
+| [6 · RSA-PSS and GHR](https://anujpare.github.io/study_material/digital-signatures/lecture-6/) | 14 | 10 | 16 |
+| [7 · Chameleon hashes and signatures](https://anujpare.github.io/study_material/digital-signatures/lecture-7/) | 14 | 10 | 16 |
+| [8 · Strong unforgeability](https://anujpare.github.io/study_material/digital-signatures/lecture-8/) | 13 | 15 | 12 |
+| [9 · Pairings and BLS](https://anujpare.github.io/study_material/digital-signatures/lecture-9/) | 14 | 10 | 16 |
 
-Choose an option to see the reasoning. Incorrect choices and multiple-choice answers revealed without a first attempt go into review. Mark spoken answers yourself with **Got it** or **Review again**. In the bottom menu, choose **Oral practice** to run through the spoken questions alone. Review lists are fixed for the current pass so the slider stays put. Each browser stores its own progress. On the protocol diagrams, **Hide labels** lets you predict the next exchange before tapping the arrow.
+Choose an option to see the reasoning. A wrong answer puts the card in review. Revealing the answer on a new question does too. On selected spoken questions, **Hint** gives you a starting point and leaves your score alone. Mark spoken answers yourself with **Got it** or **Review again**. In the bottom menu, choose **Oral practice** to run through the spoken questions alone. Review lists are fixed for the current pass so the slider stays put. Each browser stores its own progress. On the protocol diagrams, **Hide labels** lets you predict the next exchange before tapping the arrow.
 
 The authoring modules in `scripts/signatures/` use the shared compact reader and the existing MathJax renderer. Build the pages with `npm ci` and `npm run build:signatures`. Run `npm run test:signatures` after installing Playwright Chromium, or set `CHROMIUM_PATH` to an available Chromium executable. Tests start their own local server. The published pages include the static equations and diagram defaults, with expandable answers even when JavaScript is unavailable.
 

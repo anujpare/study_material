@@ -114,11 +114,15 @@
       if (!marks[card.id]) mark(card,'again');
     } else {
       const right = correct === pick;
-      result.textContent = right ? 'Correct · ' + letter : 'The answer is ' + letter;
+      result.textContent = right ? 'Correct · ' + letter : 'You chose ' + find(pick,'.letter').textContent + ' · Correct answer ' + letter;
       result.classList.add(right ? 'yes' : 'no');
       if (!right) {
         pick.classList.add('miss');
-        find(card,'[data-why="'+pick.dataset.key+'"]').hidden = false;
+        const correction = find(card,'[data-why="'+pick.dataset.key+'"]');
+        const prefix = find(correction,'b') || document.createElement('b');
+        prefix.textContent = 'Why not ' + find(pick,'.letter').textContent + '? ';
+        correction.prepend(prefix);
+        correction.hidden = false;
       }
       mark(card, right ? 'got' : 'again');
     }
@@ -141,7 +145,7 @@
     find(flow,'.later').setAttribute('aria-label',step===rows.length-1 ? 'Restart diagram' : (hidden ? 'Reveal the next label' : 'Highlight the next step'));
   }
   for (const [i,card] of active.entries()) {
-    const details = find(card,'details');
+    const details = find(card,'details.answer');
     const link = find(card,'.advance');
     if (i<active.length-1) {
       link.href = '#' + active[i+1].id;
@@ -175,14 +179,15 @@
   menu.addEventListener('click', e=>{
     if (e.target.closest('[href="#q1"]') && window.CompactReader) {
       e.preventDefault();
-      find(active[0],'details').open = false;
+      find(active[0],'details.answer').open = false;
       window.CompactReader.go('q1',{focus:true});
     }
   });
   progress();
   document.addEventListener('compact-reader:show',event=>{
     const card = event.detail.card;
-    if (!find(card,'details').open) shuffle(card);
+    for (const hint of all(main,'.hint[open]')) hint.open = false;
+    if (!find(card,'details.answer').open) shuffle(card);
     sync(card);
     for (const flow of all(card,'.sequence')) {
       flow.classList.remove('rehearsing');
@@ -202,7 +207,7 @@
     const card = button.closest('article');
     if (button.matches('.choice')) {
       if (button.getAttribute('aria-disabled')) return;
-      const details = find(card,'details');
+      const details = find(card,'details.answer');
       answer(card,button);
       details.open = true;
       // Keep the selection visible, moving just enough to expose its feedback.
