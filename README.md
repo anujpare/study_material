@@ -4,7 +4,7 @@
 
 ## Digital Signatures
 
-[Choose a lecture](https://anujpare.github.io/study_material/digital-signatures/) or start with [Alice’s first signed update](https://anujpare.github.io/study_material/digital-signatures/lecture-1/#q1). The nine decks contain 346 original practice cards. Each lecture starts with the ideas needed for its first question. Worked answers introduce the notation and give the reason for each step.
+[Choose a lecture](https://anujpare.github.io/study_material/digital-signatures/) or start with [Alice’s first signed update](https://anujpare.github.io/study_material/digital-signatures/lecture-1/#q1). The 13 decks contain 506 original practice cards, 43 diagrams you can step through and 34 interactive examples. Each lecture starts with the ideas needed for its first question. Worked answers introduce the notation and give the reason for each step.
 
 | Lecture | Learn and check | Multiple choice | Spoken recall |
 | --- | ---: | ---: | ---: |
@@ -17,6 +17,10 @@
 | [7 · Chameleon hashes and signatures](https://anujpare.github.io/study_material/digital-signatures/lecture-7/) | 14 | 10 | 16 |
 | [8 · Strong unforgeability](https://anujpare.github.io/study_material/digital-signatures/lecture-8/) | 13 | 15 | 12 |
 | [9 · Pairings and BLS](https://anujpare.github.io/study_material/digital-signatures/lecture-9/) | 14 | 10 | 16 |
+| [10 · Schnorr and Fiat–Shamir](https://anujpare.github.io/study_material/digital-signatures/lecture-10/) | 15 | 10 | 15 |
+| [11 · The Fiat–Shamir proof and ECDSA](https://anujpare.github.io/study_material/digital-signatures/lecture-11/) | 16 | 11 | 13 |
+| [12 · Lattice signatures and short vectors](https://anujpare.github.io/study_material/digital-signatures/lecture-12/) | 14 | 14 | 12 |
+| [13 · Multi-signatures and threshold signatures](https://anujpare.github.io/study_material/digital-signatures/lecture-13/) | 14 | 10 | 16 |
 
 Choose an option to see the reasoning. A wrong answer puts the card in review. Revealing the answer on a new question does too. On selected spoken questions, **Hint** gives you a starting point and leaves your score alone. Mark spoken answers yourself with **Got it** or **Review again**. In the bottom menu, choose **Oral practice** to run through the spoken questions alone. Review lists are fixed for the current pass so the slider stays put. Each browser stores its own progress. On the protocol diagrams, **Hide labels** lets you predict the next exchange before tapping the arrow.
 

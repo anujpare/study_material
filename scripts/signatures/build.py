@@ -18,7 +18,11 @@ DECKS = [
     ('RSA-PSS and GHR signatures', 'Recover a hidden salt, then see how GHR gives each message its own RSA exponent.'),
     ('Chameleon hashes and signatures', 'Keep a digest fixed while changing a message. Who can do this, and what can a recipient prove?'),
     ('Strong unforgeability', 'Decide when a second signature counts as a forgery, then follow a construction that protects the entire pair.'),
-    ('Pairings and BLS signatures', 'Check a short signature using a pairing and compare the work of checking many signatures together.')
+    ('Pairings and BLS signatures', 'Check a short signature using a pairing and compare the work of checking many signatures together.'),
+    ('Schnorr signatures and the Fiat–Shamir transform', 'Follow Alice through three messages with Bob. Then turn their conversation into a signature anyone can check.'),
+    ('The Fiat–Shamir proof and ECDSA', 'See which replies a proof can reuse, then add points on a curve and check an ECDSA signature.'),
+    ('Lattice signatures and short vectors', 'Work through a tiny matrix, check a signature and see why a signer sometimes starts over.'),
+    ('Multi-signatures and threshold signatures', 'Let any two of three participants approve a message. Combine their contributions into one signature.')
 ]
 VERSION = hashlib.sha256(b''.join(p.read_bytes() for p in (OUT/'quiz.css',OUT/'quiz.js',OUT.parent/'compact-reader.css',OUT.parent/'compact-reader.js'))).hexdigest()[:10]
 
@@ -158,7 +162,7 @@ def index(counts):
 <span class="deck-line"><b>Lecture {n:02d}</b><span>{counts[n-1]} cards</span></span>
 <h2>{esc(title)}</h2><p>{esc(description)}</p>
 <div class="progress"><div></div></div><div class="start"><span>Start lecture</span> →</div></a></li>'''
-    (OUT/'index.html').write_text(header('Oral exam practice','Mobile practice for lectures 1–9, from signing an update to verifying BLS signatures.','./')+f'''</head>
+    (OUT/'index.html').write_text(header('Oral exam practice','Mobile practice for lectures 1–13, from signing an update to threshold signatures.','./')+f'''</head>
 <body><main class="directory"><a class="back" href="../">← Study material</a>
 <h1>Digital Signatures</h1>
 <p>Choose an answer or try saying it aloud. Open the explanation to see each step. The menu lets you practise spoken questions or revisit mistakes.</p>

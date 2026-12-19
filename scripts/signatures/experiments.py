@@ -217,14 +217,251 @@ def pairing_count():
     return experiment("Pairing counts",r"How many messages need checking? Compare just the pairing operations.",
                       [str(v) for v in values], [counts(v) for v in values],1)
 
+def seventh_power():
+    assert pow(28,2,55)==14 and pow(28,4,55)==31 and pow(28,7,55)==52
+    def step(eq,note):
+        return f'<div class="equation">{eq}</div><p>{note}</p>'
+    return experiment("Check a seventh power",
+        "How can Bob check a seventh power without multiplying seven large numbers? Keep the remainder after each step.",
+        ["Square","Fourth","Seventh"], [
+        step(r"$28^2=14\cdot55+14$", "The square is 784. Subtract 14 copies of 55. The 14 left over is the number we square next."),
+        step(r"$14^2=3\cdot55+31$", r"Squaring a square gives the fourth power. So $28^4$ leaves remainder 31, even though we only had to square 14."),
+        step(r"$31\cdot14\cdot28\bmod55=52$",r"Multiplying powers adds their exponents. Since $4+2+1=7$, use the remainders for those three powers. The result matches the public target.")])
+
+def uniform_choices():
+    def shifted(m):
+        delta=((1-m)*3)%5
+        if delta>2:
+            delta-=5
+        vals=[(i+delta)%5 for i in range(5)]
+        assert sorted(vals)==list(range(5)) and all((1+2*i)%5==(m+2*v)%5 for i,v in enumerate(vals))
+        rows=''.join(f'<tr><th scope="row">{title}</th>'+''.join(f'<td class="{"seen" if v==0 else ""}">{v}</td>' for v in ns)+'</tr>'
+                     for title,ns in [('Old',range(5)),('New',vals)])
+        action = 'Subtract 1' if delta==-1 else f'Add {delta}' if delta else 'Keep the old value'
+        return (f'<table class="matrix"><tbody>{rows}</tbody></table><p>{action} in every column, working modulo 5. '
+                f'The new row still contains one zero, highlighted in blue. Exactly one old choice, {vals.index(0)}, leads to it.</p>')
+    msgs=[1,3,4]
+    return experiment("Which choices stay equally likely?",
+        "The old message is 1 and the secret exponent is 2. Choose the new message and follow the five possible random choices.",
+        [str(m) for m in msgs],[shifted(m) for m in msgs],1)
+
+def opening_roles():
+    def show(inner,outer,note):
+        return f'''<table class="matrix"><thead><tr><th>Inner hash</th><th>Outer hash</th></tr></thead>
+<tbody><tr><td class="{'sent' if inner=='Adjust' else ''}">{inner}</td>
+<td class="{'sent' if outer=='Adjust' else ''}">{outer}</td></tr></tbody></table><p>{note}</p>'''
+    return experiment("Which opening changes?", "Who adjusts an opening for update 7?",
+        ["Alice","Simulator","Bob"],[
+        show("Adjust","Draw","Alice signs 42. She adjusts the inner opening to make update 7 joined to Blue give 12. The outer step still maps 12 to 42."),
+        show("Draw","Adjust","The simulator signs 42 first. When the inner result is 12, it adjusts the outer opening so 12 gives 42 in place of the temporary input 30."),
+        show("Read","Read","Bob receives both openings. He computes 12, then 42, then checks Blue on 42. He needs neither secret trapdoor.")])
+
+def split_pairing():
+    def grid(a,b):
+        cell = r'<td class="seen">$T$</td>'
+        rows = ('<tr>'+cell*b+'</tr>')*a
+        return (f'<table class="matrix" aria-label="{a} rows of {b} factors"><tbody>{rows}</tbody></table>'
+                rf'<p>Multiply {a} rows of {b} factors to get $T^{{{a}\cdot {b}}}=T^{{{a*b}}}$.</p>')
+    pairs=[(1,3),(2,2),(2,3)]
+    return experiment("Count the pairing factors",
+        r"Pick the exponents $a,b$. Each cell is one factor $T=e(g,g)$.",
+        [f"{a} × {b}" for a,b in pairs],[grid(a,b) for a,b in pairs],2)
+
+def schnorr_numbers():
+    def test(z):
+        left = pow(3,z,11)
+        right = (3*pow(9,3,11))%11
+        assert (left==right)==(z==2)
+        return (rf'<div class="equation">$3^{z}\bmod11={left}$</div>'
+                rf'<p><strong>{"Accept" if left==right else "Reject"}.</strong> The right side stays $3\cdot 9^3\bmod11={right}$. The left side {"agrees" if left==right else "does not match"} for response {z}.</p>')
+    return experiment("Check a Schnorr response",
+        "Choose the response Bob receives. His public inputs are generator 3, public power 9, commitment 3 and challenge 3.",
+        list('01234'), [test(z) for z in range(5)],2)
+
+def protocol_order():
+    def route(steps,note):
+        body=''.join(f'<tr><th scope="row">{i}</th><td>{s}</td></tr>' for i,s in enumerate(steps,1))
+        return f'<table class="matrix"><colgroup><col style="width:16%"><col></colgroup><tbody>{body}</tbody></table><p>{note}</p>'
+    return experiment("When does the challenge become known?",
+        "What comes first when you make a convincing record of the conversation?",
+        ["Live exchange","Simulation"],[
+        route(["Alice sends a commitment.","Bob chooses a challenge.","Alice sends a response."],
+              "Alice commits before Bob reveals his choice. She must be ready for any challenge."),
+        route(["Start with a given challenge.","Choose a response.","Compute a matching commitment."],
+              "The simulator knows the challenge before preparing the commitment. It can put the three values back in the usual order for the record.")])
+
+def signature_hash():
+    def lookup(commitment,msg,e,reason):
+        return f'''<table class="matrix"><thead><tr><th>First<br>value</th><th>Message</th><th>Hash</th></tr></thead>
+<tbody><tr><td>3</td><td>Blue</td><td>3</td></tr>
+<tr class="seen"><td>{commitment}</td><td>{msg}</td><td>{e}</td></tr></tbody></table><p>{reason}</p>'''
+    return experiment("Recompute a challenge",
+        "The first value is the commitment. In this tiny hash table, which inputs does Bob look up?",
+        ["Repeat","New file","New first value"],[
+        lookup(3,'Blue',3,"Bob looks up the same two inputs, so he must get the same challenge."),
+        lookup(3,'Red',1,"The message changed. This pair has its own entry. In this example the challenge changes too."),
+        lookup(9,'Blue',3,"The commitment changed, so this is a different entry. A small hash can happen to give the same answer on two different inputs.")])
+
+
+def replay():
+    def display(j):
+        head=''.join(f'<th>{i}</th>' for i in [1,2,3])
+        replay=''.join('<td class="seen">Keep</td>' if i<j else '<td class="sent">Draw</td>' for i in [1,2,3])
+        note=['No earlier answer is fixed.', 'Only the first answer must stay the same.', 'The first two answers stay the same.'][j-1]
+        return f'''<table class="matrix"><thead><tr>{head}</tr></thead><tbody><tr>{replay}</tr></tbody></table>
+<p>{note} The input at position {j} is unchanged. From this point on, a fresh draw can change the next question. A repeated input always gets its stored reply.</p>'''
+    return experiment("Replay in a security proof",
+        "Three different hash inputs appeared in order. With the same program and private randomness, where should the second run first draw again?",
+        ["First","Second","Third"], [display(i) for i in (1,2,3)],1)
+
+def curve_sum():
+    # Real curve for the chord rule only. A squared step near the leftmost
+    # root keeps the curve smooth by the vertical tangent.
+    from math import sqrt
+    root=-1.324717957244746
+    xs=[root+(1.68-root)*(i/150)**2 for i in range(151)]
+    pts=[(x,sqrt(max(0,x**3-x+1))) for x in xs]
+    curve=' '.join(f'{150+64*x:.2f},{122-64*y:.2f}' for x,y in pts[::-1]+[(x,-y) for x,y in pts])
+    def draw(step,caption):
+        chord='<path d="M24 58H269" stroke="#ae4a22" stroke-width="2"/>' if step else ''
+        third='<circle cx="86" cy="58" r="5" fill="#ae4a22"/><text x="15" y="46">Third</text>' if step else ''
+        reflect='''<path d="M86 66V178m-6 -7 6 8 6 -8" fill="none" stroke="#07654d" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="86" cy="186" r="5" fill="#07654d"/><text x="10" y="211">P + Q</text>''' if step==2 else ''
+        return f'''<svg viewBox="0 0 300 244" role="img" aria-label="{caption}" style="display:block;width:100%;max-width:330px;margin:auto;background:white;border-radius:10px;overflow:hidden">
+<path d="M10 122H290M150 0V244" stroke="#afbed3" stroke-width="1.5"/>
+<polyline points="{curve}" fill="none" stroke="#275092" stroke-width="2.5"/>{chord}
+<g fill="#183259" font-size="18" font-weight="650" stroke="white" stroke-width="3" paint-order="stroke">
+<text x="279" y="143">x</text><text x="158" y="17">y</text><text x="129" y="28">P</text><text x="193" y="45">Q</text>
+<circle cx="150" cy="58" r="5" fill="#184995"/><circle cx="214" cy="58" r="5" fill="#184995"/>{third}{reflect}</g></svg><p>{caption}</p>'''
+    return experiment("Adding two points",
+        r"On $y^2=x^3-x+1$ over the real numbers, where does the third point go?",
+        ["Points","Line","Reflect"],[
+        draw(0,'The points P = (0, 1) and Q = (1, 1) have the same height.'),
+        draw(1,'The line at height 1 meets the curve again at (−1, 1). That is the third point.'),
+        draw(2,'Reflect the third point across the horizontal axis. The sum is (−1, −1).')])
+
+def ecdsa_point():
+    def check(e,coords):
+        u=(e*10)%19
+        v=(10*10)%19
+        multiple=(u+2*v)%19
+        assert (multiple,coords) in [(12,(0,11)),(3,(10,6)),(13,(16,4))]
+        x,y=coords
+        assert (y*y-(x**3+2*x+2))%17==0
+        conclusion = ("Accept" if x==10 else "Reject")
+        return (rf'<p>Multiply the hash by 10, the inverse of 2 modulo 19. The remainder is ${u}$. The second multiplier stays 5.</p>'
+                rf'<div class="equation">${u}G+{v}Y={multiple}G$</div>'
+                rf'<p>Since $Y=2G$, the combined multiplier is ${u}+2\cdot {v}$ reduced modulo 19. The point is $({x},{y})$. <strong>{conclusion}.</strong> Its first coordinate {x} {"matches" if x==10 else "differs from"} the required 10.</p>')
+    return experiment("ECDSA verification",
+        r"Bob keeps signature $(10,2)$ and public point $Y=2G$. Change the message hash. Does the same signature still verify?",
+        ["4","5","6"],[check(4,(0,11)),check(5,(10,6)),check(6,(16,4))],1)
+
+
+def matrix_rows():
+    rows = [(1,2,0),(0,1,1)]
+    secret = (1,-1,1)
+    def row(i):
+        terms = [v*w for v,w in zip(rows[i],secret)]
+        total=sum(terms)
+        assert total%7 == (6,0)[i]
+        grid=''.join('<tr><th scope="row">'+label+'</th>'+''.join(f'<td>{str(x).replace("-","−")}</td>' for x in vals)+'</tr>'
+                     for label,vals in [('Row',rows[i]),('Secret',secret),('Product',terms)])
+        return (f'<table class="matrix"><colgroup><col style="width:31%"><col><col><col></colgroup><tbody>{grid}</tbody></table>'
+                f'<p>The products in row {i+1} add up to {str(total).replace("-","−")}. '
+                +("Adding 7 gives 6, the first public coordinate." if i==0 else "The second public coordinate is already in range, so it stays 0.")+'</p>')
+    return experiment("Matrix multiplication", "Multiply matching entries down each column, then add the products. Which matrix row should we use?",
+                      ["First row","Second row"], [row(0),row(1)])
+
+def vector_check():
+    def panel(c):
+        def mat(v):
+            a,b,d=v
+            return ((a+2*b)%7,(b+d)%7)
+        y,secret=(1,1,0),(1,-1,1)
+        z=tuple(v+c*s for v,s in zip(y,secret))
+        product=mat(z)
+        adjust=tuple(c*t for t in mat(secret))
+        recovered=tuple((a-b)%7 for a,b in zip(product,adjust))
+        assert recovered==mat(y)==(3,1)
+        note = ("No secret term was added. The product already equals the commitment." if not c else
+                "Subtract the public target. In the first position, 2 minus 6 gives −4, which becomes 3 modulo 7. The commitment is unchanged.")
+        return (rf'<table class="matrix"><tbody><tr><th>Response $\mathbf{{z}}$</th><td>{z}</td></tr>'
+                rf'<tr><th>$\mathbf{{A}}\mathbf{{z}}$</th><td>{product}</td></tr>'
+                f'<tr><th>Subtract</th><td>{adjust}</td></tr><tr class="seen"><th>Result</th><td>{recovered}</td></tr></tbody></table><p>{note}</p>')
+    return experiment("An honest response", "Change only the challenge bit. Can Bob recover the same commitment in both cases?",
+                      ["Bit 0","Bit 1"],[panel(0),panel(1)],1)
+
+def sampling_window():
+    def trial(s):
+        vals=range(s-2,s+3)
+        assert [x for x in vals if abs(x)<=1]==[-1,0,1]
+        cells = ''.join(f'<td class="{"seen" if abs(x)<=1 else "sent"}">{str(x).replace("-","−")}</td>' for x in vals)
+        return f'''<table class="matrix" aria-label="Possible responses"><tbody><tr>{cells}</tr></tbody></table>
+<p>With secret {str(s).replace("-","−")}, keep the blue values −1, 0 and 1. Each had one chance in five. Among the three kept outcomes, each now has one chance in three.</p>'''
+    return experiment("A uniform toy distribution",
+        "Choose a secret. The challenge is 1, so add the secret to each equally likely draw from −2 to 2.",
+        ["−1","0","1"],[trial(s) for s in (-1,0,1)],2)
+
+
+def fixed_share():
+    def graph(s):
+        slope=(4-s)%7
+        values=[(s+slope*i)%7 for i in range(4)]
+        assert values[1]==4
+        lines=''.join(f'<path stroke="#c6d6e5" d="M37 {160-23*i}H267"/><text x="15" y="{165-23*i}">{i}</text>' for i in range(7))
+        marks=''.join(f'<text x="{55+i*64}" y="182">{i}</text><circle cx="{55+i*64}" cy="{160-23*v}" r="6" fill="{color}"/>'
+                      for i,(v,color) in enumerate(zip(values,["#165fa9","#b44521","#557479","#557479"])))
+        label=f"Secret {s} at zero. Shares at labels 1, 2 and 3 are {values[1]}, {values[2]} and {values[3]}."
+        return f'''<svg viewBox="0 0 280 191" role="img" aria-label="{label}" style="display:block;width:100%;max-width:320px;margin:auto;background:white;border-radius:10px">
+<g fill="#183259" font-size="16" text-anchor="middle" font-weight="600">
+<g>{lines}</g>{marks}</g></svg>
+<p>With secret {s} at label 0, the only slope that keeps share 1 at 4 is {slope}. Adding them gives {s+slope}{", which leaves 4 modulo 7" if s+slope>6 else ""}. Each slope has one chance in seven.</p>'''
+    return experiment("Privacy of a single share",
+        "Keep the orange point at (1, 4). Change the blue secret. Labels run across and values run up.",
+        [str(s) for s in range(7)], [graph(s) for s in range(7)],3)
+
+def weighted_shares():
+    def show(i,j):
+        a,b=((-j*pow(i-j,-1,7))%7,(-i*pow(j-i,-1,7))%7)
+        assert (a+b)%7==1 and (a*i+b*j)%7==0
+        total=(i+3)*a+(j+3)*b
+        assert total%7==3
+        return (f'<table class="matrix"><thead><tr><th>Label</th><th>Share</th><th>Weight</th></tr></thead>'
+                f'<tbody><tr><td>{i}</td><td>{i+3}</td><td>{a}</td></tr><tr><td>{j}</td><td>{j+3}</td><td>{b}</td></tr></tbody></table>'
+                rf'<div class="equation">${a}\cdot{i+3}+{b}\cdot{j+3}={total}$</div>'
+                rf'<p>The sum leaves 3 modulo 7. The weights add to 8, which leaves 1. The weighted labels add to ${a}\cdot{i}+{b}\cdot{j}={a*i+b*j}$. That leaves 0, so the slope drops out.</p>')
+    pairs=[(1,2),(1,3),(2,3)]
+    return experiment("Reconstruct at zero",
+        "Pick two labels. The shares stay fixed. Which weights bring you back to the same secret?",
+        [f"{i} and {j}" for i,j in pairs],[show(*pair) for pair in pairs])
+
+def weighted_signatures():
+    def show(a,b):
+        total=4*a+5*b
+        power=total%7
+        why={(1,1):"Multiplication alone adds the shares. It leaves the slope in the exponent.",
+             (6,2):"The weights belong to particular labels. Swapping them changes the exponent.",
+             (2,6):"The first share gets weight 2 and the second gets 6. The result is the ordinary signature for secret 3."}
+        assert (power==3)==((a,b)==(2,6))
+        return (rf'<div class="equation">$(B^4)^{a}(B^5)^{b}=B^{{{total}}}$</div>'
+                rf'<p>Exponents repeat every 7, so this gives $B^{power}$. {why[a,b]}</p>')
+    return experiment("Combine partial signatures",
+        r"The message hashes to a group element $B$ of order 7. For partial signatures $B^4$ and $B^5$, which weights produce $B^3$?",
+        ["Both 1","6 then 2","2 then 6"],[show(1,1),show(6,2),show(2,6)])
+
+
 LABS = {
     1: {"Reading both halves": signing_access, "Fresh or replayed?": freshness},
     2: {"Which case applies?": digest_cases, "Signing 101": lamport},
     3: {"How to divide": division, "Sign a number": dlog},
     4: {"Two ways to forge": certificates, "The four-leaf path": merkle},
     5: {"Signing without the key": fdh, "The cost of guessing": guessing_cost},
-    6: {"Recover the salt": recover_salt, "Leave one prime out": ghr_product},
-    7: {"Keep the same hash": chameleon, "Can Bob prove the price?": offer},
-    8: {"Which game counts it?": pair_game, "Three possible cases": proof_cases},
-    9: {"A seven-element check": pairing_check, "Count the pairings": pairing_count},
+    6: {"Sign with a changing exponent": seventh_power, "Recover the salt": recover_salt, "Leave one prime out": ghr_product},
+    7: {"Does every choice occur?": uniform_choices, "Keep the same hash": chameleon, "Can Bob prove the price?": offer},
+    8: {"Finish the alternative reply": opening_roles, "Which game counts it?": pair_game, "Three possible cases": proof_cases},
+    9: {"Move a power": split_pairing, "A seven-element check": pairing_check, "Count the pairings": pairing_count},
+    10: {"Bob checks the numbers": schnorr_numbers, "Who chooses first?": protocol_order, "Hash the right inputs": signature_hash},
+    11: {"Which replies stay fixed?": replay, "Where is the sum?": curve_sum, "Check the point": ecdsa_point},
+    12: {"Read the public target": matrix_rows, "Check both challenges": vector_check, "Which responses survive?": sampling_window},
+    13: {"What can one share tell us?": fixed_share, "Which weights fit this pair?": weighted_shares, "Combine two partial signatures": weighted_signatures},
 }

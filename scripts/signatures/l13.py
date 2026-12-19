@@ -1,0 +1,358 @@
+"""Lecture 13. PDF pages count overlays. The handwritten companion expands
+Lagrange interpolation and the static threshold BLS proof. Here q denotes
+the prime order and p(X) the polynomial. We allow zero coefficients.
+"""
+
+cards = [
+    dict(section="Who must approve?", title="One club, one signature", pages="4–14, 30–31",
+         teach=r"A club signs a contract with a secret key. Anyone can check the signature with the club’s public key. Alice, Ben and Cara want to share responsibility. They each keep a private number called a **share**.",
+         q=r"Why avoid giving everyone the whole secret key?",
+         choices=[
+             (r"Checking would need three keys.", r"Copies of the same secret key still correspond to one public key."),
+             (r"One person could sign alone.", None),
+             (r"The contract would become secret.", r"A signature lets people check a message. It does not conceal that message.")],
+         a=[r"Anyone with a complete signing key can sign a contract alone. A verifier cannot tell from the signature whether the others agreed.",
+            r"Suppose we require two approvals. We want any two members to be able to sign together, while one member acting alone cannot feasibly sign a new contract. What exactly should they combine?"]),
+
+    dict(section="Who must approve?", title="What should travel?", pages="8–17, 26–29",
+         q=r"Alice and Ben can sign together. They want the computer combining their work to learn the signature without learning the club’s secret key. What should each send it?",
+         choices=[
+             (r"Their private share", r"Enough shares in one place let that computer reconstruct the key."),
+             (r"Just the public key", r"Everyone knows this key. It cannot demonstrate either member’s approval."),
+             (r"A partial signature on the contract", None)],
+         a=[r"Each member uses a share locally to produce a **partial signature**, a contribution for this contract. A **combiner** collects enough contributions and merges them into the final signature. That merging step is called **aggregation**.",
+            r"Reconstructing the secret on one computer and signing there could give a correct result, but the whole key would exist on that machine during signing. Our goal is to do the signing calculation on shares."]),
+
+    dict(section="Who must approve?", title="A list of signatures", pages="15–29",
+         teach=r"This lecture calls the case where **all** members must sign a **multi-signature**. A simple solution gives each member a separate key and sends every individual signature on the same contract.",
+         q=r"If membership doubles, what happens to that list?",
+         choices=[
+             (r"It contains twice as many signatures.", None),
+             (r"It still contains just one signature.", r"The simple method keeps every person’s signature in the list."),
+             (r"It can drop half the approvals.", r"The rule still requires everyone’s approval. There are now twice as many members.")],
+         a=[r"The verifier needs one public key and one check per member, and accepts only if **all** checks pass. Nobody has to talk to another member to calculate their signature. The cost is that the public key list and signature list grow with the group.",
+            r"The goal is one ordinary key pair and one ordinary signature, all of fixed size as membership grows. The verifier then sees the same format as for a single signer. The number of shares and the work of collecting contributions can still grow."]),
+
+    dict(section="Who must approve?", title="One member is away", pages="30–39",
+         teach=r"In a **threshold signature** with parameters $(n,t)$, $n$ counts all members and $t$ is the number needed. Any $t$ can sign. Fewer should find it infeasible to sign a new message alone.",
+         q=r"Which club rule tolerates one absence but prevents solo signing?",
+         choices=[
+             (r"$(3,3)$", r"All three members must take part. One absence stops signing."),
+             (r"$(3,1)$", r"One member already meets this threshold and could sign alone."),
+             (r"$(3,2)$", None)],
+         a=[r"With three members and a threshold of two, Alice and Ben can sign while Cara is away. If Ben is away instead, Alice and Cara can sign.",
+            r"The ability to keep signing when some members are unavailable is **liveness**. Choosing the threshold balances liveness against how many members must cooperate. With $t=n$ we get the lecture’s multi-signature case."]),
+
+    dict(section="Who must approve?", title="Describe the three stages", pages="25–40", oral=True,
+         q=r"Explain how a threshold signature can look ordinary to a verifier. What happens at setup, during signing and when the contributions are combined?",
+         a=[r"At setup a trusted **dealer** generates one ordinary key pair. The dealer publishes the verification key and runs **Share** to give each member a private share of the signing key.",
+            r"Enough members agree on the same message. Each uses their share in the partial signing protocol **pSign**. Depending on the scheme they may exchange messages.",
+            r"The combiner uses **Agg** to turn their partial signatures into one ordinary signature. **Correctness** means the usual verifier accepts an honestly produced result. The security goal is that fewer than the threshold cannot feasibly sign a fresh message alone.",
+            r"Before we design partial signatures, how can the dealer distribute the key?"]),
+
+    dict(section="Sharing a number", title="Arithmetic with remainders", pages="42–48",
+         teach=r"For a small example, our secret is a number. Work **modulo 7**, keeping the remainder from 0 to 6. Adding or subtracting seven leaves the same remainder. For instance, 9 represents 2.",
+         q=r"Which remainder represents $3-6$?",
+         choices=[
+             (r"3", r"The difference is negative. Its distance from zero alone does not give its remainder."),
+             (r"4", None),
+             (r"6", r"Six represents a difference of negative one, since adding seven to negative one gives six.")],
+         a=[r"The difference is $-3$. Add 7 to reach 4. We write $-3\equiv4\pmod 7$, meaning they give the same remainder. Check by adding 6 back. We get 10, which leaves 3.",
+            r"Seven is prime, meaning only 1 and 7 divide it exactly among positive integers. With a prime modulus, every nonzero remainder has an **inverse**, a number you can multiply it by to get 1. For example, $2\cdot4=8$ leaves 1. Dividing by 2 means multiplying by 4.",
+            r"These remainders form a **field**, a number system where we can add, subtract, multiply and divide by nonzero values."]),
+
+    dict(section="Sharing a number", title="The dealer’s last share", pages="42–48",
+         q=r"First require all three members. In **additive sharing**, their private numbers must add to the secret modulo 7. The secret is 3. Alice gets 2 and Ben gets 4. What goes to Cara?",
+         choices=[
+             (r"4", None),
+             (r"3", r"Adding the secret itself to 2 and 4 gives 9, which leaves 2."),
+             (r"6", r"Six is the sum so far. The last share must bring that sum back to 3 modulo 7.")],
+         a=[r"The first shares add to 6. Cara gets $3-6$, which is 4 modulo 7. Together the shares give $2+4+4=10$, leaving 3. Two members may receive the same number.",
+            r"For $n$ members, draw the first $n-1$ shares independently and uniformly. Each draw gives every field value the same chance, regardless of earlier draws. Set the last share to the secret minus the sum of those draws. Adding all the shares cancels everything we subtracted."]),
+
+    dict(section="Sharing a number", title="Does the last share leak?", pages="46–52",
+         q=r"In three-person additive sharing, Alice and Ben get independent uniform numbers modulo 7. Cara gets the secret minus their sum. Why do Alice and Cara together learn nothing about the secret?",
+         a=[r"Suppose Alice sees 2 and Cara sees 4. For secret 3, Ben’s missing share would be 4. For secret 5, it would be 6. Both were equally likely draws.",
+            r"For **every** proposed secret, exactly one value of Ben’s share fits the two visible shares. Since all seven values were equally likely, seeing Cara’s share gives no reason to favor one secret over another.",
+            r"The same argument works whenever any random share is absent. If the last share is absent, only independent random draws are visible. This privacy holds even with unlimited computation. But if Ben is away, the club still wants two members to be enough."]),
+
+    dict(section="Sharing a number", title="A different way to share", pages="53–56",
+         teach=r"For two approvals, try **Shamir sharing**. A dealer hides secret $s$ in the rule $p(X)=s+aX$ modulo 7. The slope $a$ is random. A member’s public label replaces $X$ to give their private share.",
+         q=r"With $s=3$ and $a=1$, what does label 2 receive?",
+         choices=[
+             (r"2", r"That is the label. The dealer has to evaluate the rule there."),
+             (r"3", r"The secret is the rule’s value at zero. Label 2 gets a different value in this example."),
+             (r"5", None)],
+         a=[r"Substitute 2 for $X$. Ben’s share is $p(2)=3+1\cdot2=5$. The slope tells us how much to add when the label increases by one. The dealer draws it once and uses the same rule for all members.",
+            dict(table=[["Member","Label","Private share"],["Alice","1",r"$p(1)=4$"],["Ben","2",r"$p(2)=5$"],["Cara","3",r"$p(3)=6$"]]),
+            r"This table shows the dealer’s view. Each person receives only their own share. We use tiny numbers to see the arithmetic."]),
+
+    dict(section="Sharing a number", title="Choose the labels", pages="53–62, 69",
+         q=r"A dealer uses $p(X)=s+aX$ modulo 7 with secret $s$, random slope $a$ and label $X$. Which labels give three distinct points and leave the secret’s label zero unused?",
+         choices=[
+             (r"0, 1, 2", r"The member at zero would receive the secret directly because multiplying the slope by zero removes it."),
+             (r"1, 2, 3", None),
+             (r"1, 2, 8", r"Eight and one are the same remainder modulo 7, so two members get the same point.")],
+         a=[r"The secret sits at $p(0)=s$. Zero is reserved. The public labels must be distinct and nonzero **in the field**. The private share values themselves may repeat or equal zero.",
+            r"For $n$ members and a prime modulus $q$, labels 1 through $n$ work if $n<q$. The lecture writes the share for label $i$ as $\mathrm{sk}_i$. We write $s_i=p(i)$."]),
+
+    dict(section="Sharing a number", title="What can one share tell us?", pages="53–56",
+         q=r"At label $X=1$, Alice sees $p(1)=4$ for the rule $p(X)=s+aX$ modulo 7. The dealer drew the slope $a$ uniformly from 0 through 6. Why does this share tell her nothing about the secret $s$?",
+         a=[r"At label 1 we have $s+a=4$ modulo 7. Secret 3 needs slope 1. Secret 4 needs slope 0. For each possible secret exactly one slope works.",
+            r"Each slope has a one-in-seven chance, so Alice is equally likely to see 4 for **each** secret. If we excluded slope zero, seeing 4 would rule out secret 4."]),
+
+    dict(section="Sharing a number", title="What do two points determine?", pages="53–62",
+         teach=r"Alice and Cara hold the points $(1,4)$ and $(3,6)$. Each lists the label $X$ and its share $p(X)=s+aX$ modulo 7. Both use the same secret $s$ and slope $a$.",
+         q=r"What remains when we subtract Alice’s share from Cara’s?",
+         choices=[
+             (r"Twice the slope $a$", None),
+             (r"Twice the secret $s$", r"The secret appears once in each share. Subtracting removes it."),
+             (r"Just the slope $a$", r"The labels differ by 2. A single step in the label would give one copy of the slope.")],
+         a=[r"Cara has $s+3a$ and Alice has $s+a$. Subtracting leaves $2a$. The shares differ by $6-4=2$, so $2a=2$ modulo 7. Multiply both sides by 4, the inverse of 2. This gives $a=1$.",
+            r"Alice’s value now gives $s+1=4$, so $s=3$. Any two distinct labels work because their nonzero difference has an inverse. We are checking the sharing rule here. During signing we want to combine contributions without collecting private shares."]),
+
+    dict(section="From two to many", title="How many coefficients?", pages="57–62, 69",
+         teach=r"A **polynomial** adds powers of input $X$ with multipliers. Threshold three needs powers through $X^2$ and secret $s$ at zero. Draw independent random multipliers $a,b$.",
+         q=r"Which rule $p(X)$ meets both requirements?",
+         choices=[
+             (r"$p(X)=s+aX$", r"This has room for only one random multiplier. Two points already determine the rule."),
+             (r"$p(X)=s+aX+bX^2$", None),
+             (r"$p(X)=a+sX+bX^2$", r"At zero, both terms involving the input vanish. This puts a random multiplier where the secret belongs.")],
+         a=[r"At zero, both $aX$ and $bX^2$ vanish, leaving $s$. These multipliers are called **coefficients**. The highest power with a nonzero coefficient gives the **degree**.",
+            r"In general, threshold $t$ uses degree **at most** $t-1$. A threshold of three allows powers through $3-1=2$. Draw the coefficients independently and uniformly, including zero. The lecture’s degree shorthand allows a lower actual degree. Insisting on a nonzero highest coefficient would change the privacy guarantee."]),
+
+    dict(section="From two to many", title="Act as the dealer", pages="42–45, 56–59, 69", oral=True,
+         q=r"Describe Shamir sharing for $n$ people when any $t$ should suffice. What does the dealer choose, what does each person receive and what should fewer than $t$ shares reveal?",
+         a=[r"Use arithmetic modulo a prime $q$ larger than $n$. Keep zero for the secret $s$ and assign distinct public labels 1 through $n$. Choose a polynomial $p$ with input $X$ and constant term $s$.",
+            r"For each power $X^j$ with index $j$ from 1 through $t-1$, draw a fresh independent uniform field value $a_j$ as its coefficient. The symbol $\sum$ means add all these terms.",
+            r"$$p(X)=s+\sum_{j=1}^{t-1}a_jX^j.$$",
+            r"Privately send member $i$ the share $s_i=p(i)$. Any $t$ labelled shares should determine $p(0)=s$, while fewer give no information about $s$. When $t=1$ the sum is empty and each share is the secret. How can we combine shares for larger groups?"]),
+
+    dict(section="From two to many", title="Keep one point", pages="60–67",
+         teach=r"**Lagrange interpolation** builds a polynomial from its values at chosen labels. We want a helper rule that keeps the first share and removes the second.",
+         q=r"Which rule of input $X$ gives 1 at label 1 and 0 at label 2?",
+         choices=[
+             (r"$X-1$", r"This vanishes at label 1 and gives 1 at label 2. It keeps the other contribution."),
+             (r"$X-2$", r"This gives zero at 2 as required, but at 1 it gives negative one."),
+             (r"$2-X$", None)],
+         a=[r"At label 1 we get $2-1=1$. At label 2 we get $2-2=0$. Call this helper $\ell_1(X)$, read “ell one”. For the other label use $\ell_2(X)=X-1$.",
+            dict(table=[["Input",r"$\ell_1$",r"$\ell_2$"],["1","1","0"],["2","0","1"]]),
+            r"Multiplying a share by 1 preserves it, and multiplying by 0 removes it. Now we can build a single rule that matches both shares."]),
+
+    dict(section="From two to many", title="Fit both values", pages="62–68",
+         q=r"Alice has share 4 at label 1 and Ben has 5 at label 2. The helper $2-X$ picks out label 1 and $X-1$ picks out label 2. Which polynomial in input $X$ matches both shares modulo 7?",
+         choices=[
+             (r"$4(2-X)+5(X-1)$", None),
+             (r"$5(2-X)+4(X-1)$", r"The helper active at label 1 is multiplied by 5. This exchanges the two shares."),
+             (r"$4(2-X)\cdot5(X-1)$", r"At either label one factor is zero, so the whole product vanishes.")],
+         a=[r"Try the labels. At 1 the sum is $4\cdot1+5\cdot0=4$. At 2 it is $4\cdot0+5\cdot1=5$. The chosen share survives because the other term vanishes.",
+            r"This is the original sharing rule. Expanding gives $8-4X+5X-5=3+X$, and only one line fits both points. We care most about its value at zero. Can we get that value without expanding?"]),
+
+    dict(section="From two to many", title="Which weights fit this pair?", pages="65–69",
+         q=r"For the participating labels $S=\{1,2\}$, the two helpers are $2-X$ and $X-1$ at input $X$. What weights do we get by evaluating them at zero modulo 7?",
+         a=[r"The first weight is 2. The second is $-1$, or 6 modulo 7. Shares 4 and 5 give $2\cdot4+6\cdot5=38$, leaving the secret 3.",
+            r"We write $\lambda_{i,S}$ (“lambda”) for the **Lagrange weight** of label $i$ in the set $S$. Change the participants and the helpers change too. The weights depend only on public labels."]),
+
+    dict(section="From two to many", title="Build any helper", pages="63–68",
+         hint=r"Which factor vanishes at another label? After multiplying such factors, divide by the result you get at your own label.",
+         q=r"Let $S$ contain $t$ distinct labels in a field. How can we build a polynomial $\ell_i(X)$ in input $X$ that gives 1 at label $i$ and 0 at every other label in $S$?",
+         a=[r"For each other label $j$, the factor $X-j$ vanishes there. At our chosen label $i$ it gives $i-j$. Divide by that value so the factor gives 1 at $i$. The division is legal because distinct labels have nonzero difference.",
+            r"The symbol $\prod$ means multiply. Use one factor for each $j$ in $S$ except $i$.",
+            r"$$\ell_i(X)=\prod_{j\in S,\ j\ne i}\frac{X-j}{i-j}.$$",
+            r"At $i$ all factors give 1. At every other label one factor gives zero. There are $t-1$ factors, each with one power of $X$, so the degree is $t-1$. With one label the empty product is 1."]),
+
+    dict(section="From two to many", title="Why is the fit unique?", pages="60–69", oral=True,
+         q=r"Suppose a set $S$ has $t$ distinct labels, each label $i$ carrying a share $s_i$. Why does only one polynomial $p$ of degree at most $t-1$ fit? How can we write its value at zero?",
+         a=[r"Let $\ell_i(X)$ be the helper that equals 1 at label $i$ and 0 at the other selected labels. At input $X$ add the shares multiplied by their helpers. The sum fits each point because only its own term survives there.",
+            r"$$p(X)=\sum_{i\in S}s_i\ell_i(X).$$",
+            r"If two polynomials fit, their difference vanishes at all $t$ labels. By the **factor theorem**, a zero at label $i$ gives a factor $X-i$. For a nonzero difference, $t$ distinct factors would require degree at least $t$. But the degree is at most $t-1$, so the difference must be zero everywhere.",
+            r"At zero the helper values are the weights $\lambda_{i,S}=\ell_i(0)$. Thus the secret is",
+            r"$$p(0)=\sum_{i\in S}s_i\lambda_{i,S}.$$"]),
+
+    dict(section="From two to many", title="Is possibility enough?", pages="42–45, 57–62, 69",
+         q=r"Suppose $t-1$ distinct nonzero Shamir labels and their shares are visible, one short of the threshold $t$. What shows the shares reveal no information about the secret?",
+         choices=[
+             (r"Several secrets still fit.", r"A few possibilities could remain even if the shares ruled out many others."),
+             (r"Every secret is still possible.", r"An observation can favor one secret over another even if it rules out none."),
+             (r"The shares are equally likely for every secret.", None)],
+         a=[r"Fix the visible shares and try **any** secret at label zero. That gives $t$ points at distinct labels. Exactly one polynomial of degree at most $t-1$ fits. So precisely one list of the $t-1$ random coefficients would produce those shares for that secret.",
+            r"All coefficient lists are equally likely because each entry is drawn independently and uniformly. So the chance of these visible shares is the same for every secret. Seeing fewer shares cannot give more information. What can we do with enough members while keeping the shares private?"]),
+
+    dict(section="Threshold BLS", title="Adding inside a power", pages="74–79",
+         teach=r"To combine signatures, we will add private numbers **inside exponents**. In a cyclic group of order 7, powers of a generator $g$ repeat every seven steps. Multiplying powers adds their exponents.",
+         q=r"Which power equals $g^4\cdot g^5$?",
+         choices=[
+             (r"$g^6$", r"Multiplying the exponents gives 20, which leaves 6. That would be raising a power to a power."),
+             (r"$g^2$", None),
+             (r"$g^1$", r"Subtracting the exponents would correspond to dividing powers.")],
+         a=[r"Four copies of $g$ times five more give nine copies. Seven make a full cycle back to 1, so $g^9=g^2$. Raising a power to a power works differently. For instance $(g^4)^2=g^4g^4=g^8$.",
+            r"A **group** lets us multiply, divide and use an identity element 1 that leaves values unchanged. A **generator** reaches every element by its powers. Our signature scheme uses a group whose size $q$ is a large prime. Exponents and Shamir shares both use arithmetic modulo $q$."]),
+
+    dict(section="Threshold BLS", title="What ordinary BLS signs", pages="74–77",
+         teach=r"In Boneh–Lynn–Shacham (**BLS**) signatures, keep a nonzero secret exponent $s$ and publish a generator $g$ and $Y=g^s$. The hash $H$ maps message $m$ to a group element. Raise that element to the secret exponent.",
+         q=r"Which value is the signature?",
+         choices=[
+             (r"$H(m)^s$", None),
+             (r"$g^s$", r"This is already public and is the same for every message."),
+             (r"$H(m)$", r"Anyone can compute the hash. It has not yet been combined with the secret.")],
+         a=[r"The signature is $\sigma=H(m)^s$, where $\sigma$ is read “sigma”. The public key and signature use the same exponent on different inputs. The verifier needs a way to check that relationship.",
+            r"Choose $s$ uniformly from the nonzero remainders modulo the group’s prime order. The lecture models the hash as a **random oracle**. Each new message gets a uniform group element, and a repeated message gets the same answer. This lecture writes the whole group as the output set. Lecture 9 excludes the identity."]),
+
+    dict(section="Threshold BLS", title="The public check", pages="74–77", oral=True,
+         q=r"For message $m$, BLS uses hash $H(m)$, public generator $g$, public key element $Y=g^s$ and signature $\sigma=H(m)^s$ for secret $s$. How does a pairing let us check an honest signature?",
+         a=[r"A **pairing** $e$ combines two group elements into one element of a target group $G_T$. The lecture uses a symmetric pairing. Both inputs come from the same group $G$, which has the same prime size as $G_T$.",
+            r"**Bilinearity** means a power on either input becomes a power on the result. The verifier compares $e(\sigma,g)$ with $e(H(m),Y)$. Substitute the honest signature on the left and the public key on the right.",
+            r"$$e(H(m)^s,g)=e(H(m),g)^s,$$",
+            r"$$e(H(m),g^s)=e(H(m),g)^s.$$",
+            r"Both computations agree. The verifier checks this without knowing the secret."]),
+
+    dict(section="Threshold BLS", title="One member’s contribution", pages="69, 71–79",
+         q=r"A trusted dealer shares a BLS secret $s$ using Shamir sharing. Alice gets share $s_1$ and agrees to sign message $m$ with hash $H(m)$. What should she send to the combiner?",
+         choices=[
+             (r"Her share $s_1$", r"The share stays on Alice’s device. The combiner needs a contribution tied to this message."),
+             (r"The partial signature $H(m)^{s_1}$", None),
+             (r"The full signature $H(m)^s$", r"Alice knows only her own share. The full signature is the goal of combining enough contributions.")],
+         a=[r"Alice uses her private share as the exponent. Each participating member $i$ independently computes a partial signature $\sigma_i=H(m)^{s_i}$ using their own share $s_i$. Everyone hashes the same message.",
+            r"Unlike the full secret, a share may equal zero. Its power then gives the group identity. The formula still works. Signing is **non-interactive** here because members need no messages from one another to compute their contributions."]),
+
+    dict(section="Threshold BLS", title="Combine two partial signatures", pages="69, 78–79",
+         q=r"Let $H(m)$ be the hash of message $m$ in a group of order 7. Alice and Ben send $H(m)^4$ and $H(m)^5$. Their Lagrange weights are 2 and 6. Which power results after weighting and multiplying?",
+         a=[r"Raise the first partial signature to 2 and the second to 6. The exponents become $4\cdot2=8$ and $5\cdot6=30$. Multiplying the powers adds them to 38, leaving 3 modulo 7.",
+            r"The result is $H(m)^3$, the ordinary signature for secret 3. The combiner only needs the two group elements and the public weights."]),
+
+    dict(section="Threshold BLS", title="Draw the signing protocol", pages="69, 71–79", oral=True,
+         q=r"Draw threshold BLS for two of three members. Which values does the dealer send privately? Which values can Alice and Ben later send to the combiner?",
+         a=[r"The dealer publishes an ordinary BLS public key and shares its secret $s$ with a random line through $s$ at zero. Member $i$ gets share $s_i$. Cara gets $s_3$ but sits out this contract.",
+            dict(flow=[("Alice","Label 1"),("Dealer","Setup"),("Ben","Label 2")],
+                 steps=[(1,0,r"Private share $s_1$"),(1,2,r"Private share $s_2$")]),
+            r"For the same message $m$ and public hash $H$, the combiner uses the Lagrange weights 2 and $-1$ for labels 1 and 2. Call the partial signatures $\sigma_1,\sigma_2$.",
+            dict(flow=[("Alice","Signs"),("Combiner","Weights"),("Ben","Signs")],
+                 steps=[(0,1,r"$\sigma_1=H(m)^{s_1}$"),(2,1,r"$\sigma_2=H(m)^{s_2}$"),(1,1,r"$\sigma_1^2\sigma_2^{-1}$")]),
+            r"The negative power means use the group inverse. The final result goes to an ordinary BLS verifier."]),
+
+    dict(section="Threshold BLS", title="Why do the weights work?", pages="68–69, 78–79", oral=True,
+         hint=r"First write one partial signature raised to its weight. What happens to the exponents when powers of the same hash are multiplied?",
+         q=r"Let $S$ contain enough participating labels. Member $i$ uses share $s_i$ to sign the hash $H(m)$ of message $m$. Why do Lagrange weights $\lambda_{i,S}$ produce the ordinary BLS signature for the club secret $s$?",
+         a=[r"The partial signature is $\sigma_i=H(m)^{s_i}$. The combiner raises it to its weight, multiplying the exponent by that weight. To form the final signature $\sigma$, it multiplies the results over all labels $i$ in $S$. The symbol $\prod$ means multiply and $\sum$ means add.",
+            r"$$\sigma=\prod_{i\in S}\sigma_i^{\lambda_{i,S}}$$",
+            r"$$=H(m)^{\sum_{i\in S}s_i\lambda_{i,S}}.$$",
+            r"By interpolation the weighted sum is the polynomial’s value at zero, namely $s$. This still works with more than the minimum number of members because the polynomial already fits every point. Thus $\sigma=H(m)^s$ and the ordinary verifier accepts. This is **interpolation in the exponent**. It proves correctness. Could too few members still sign a new message?"]),
+
+    dict(section="The security test", title="Who may see shares?", pages="80–90, 94–96",
+         teach=r"In the **distributed security game**, the attacker or **adversary** chooses members whose shares it will see. These **corrupted** members must number fewer than the threshold. The choice is **static**, made before setup.",
+         q=r"For a two-of-three club, which choice fits this game?",
+         choices=[
+             (r"Choose Alice before setup.", None),
+             (r"Choose Alice and Ben before setup.", r"Two members already meet the threshold. They are allowed to sign together."),
+             (r"Choose Alice after the first reply.", r"Choosing after observing replies belongs to an adaptive corruption model.")],
+         a=[r"The adversary fixes a set $C$ of corrupted labels. If the threshold is $t$, the number of labels in $C$, written $|C|$, must satisfy $|C|<t$. The tester then generates the keys and shares.",
+            r"The adversary sees the public key and shares for all labels in $C$. It can also request partial signatures from honest members. Those requests can depend on previous replies even though the corrupted set stays fixed. Can it produce a signature on a message it never requested?"]),
+
+    dict(section="The security test", title="Does one request count?", pages="85–90",
+         q=r"The adversary asks honest Ben for one partial signature on contract A. Nobody is asked about contract B. Which result wins the lecture’s distributed security game?",
+         choices=[
+             (r"A full valid signature on A", r"One request to an honest member already puts A on the list of queried messages."),
+             (r"A rejected full signature on B", r"The message is fresh, but the ordinary verifier must also accept the result."),
+             (r"A full valid signature on B", None)],
+         a=[r"The game requires a valid **full** signature on a message never queried. Asking any honest member for a partial signature counts. It makes no difference whether the adversary collected enough replies to finish signing A.",
+            r"The name **EUF-CMA** means existential unforgeability under chosen-message attack. The adversary gets to choose messages for requests. One successful forgery on any fresh message is enough to win."]),
+
+    dict(section="The security test", title="Draw the distributed game", pages="80–91", oral=True,
+         q=r"Draw the distributed chosen-message security game for threshold BLS. What is fixed before setup, which requests are allowed, and how small must the chance of winning be?",
+         a=[r"Let $t$ be the threshold and $C$ the set of corrupted labels. The bars in $|C|$ count those labels. Member $i$ returns partial signature $\sigma_i$ on message $m$. Stars mark the proposed forgery.",
+            dict(flow=[("Tester","Runs setup"),("Adversary","Chooses members")],
+                 steps=[(1,0,r"Set $C$ with $|C|<t$"),(0,0,r"Generate keys and shares"),(0,1,r"Public key and shares in $C$"),(1,0,r"Message $m$, honest label $i$"),(0,1,r"Partial signature $\sigma_i$"),(1,0,r"Message $m^\ast$, signature $\sigma^\ast$")]),
+            r"Requests may repeat and depend on prior replies. The final signature must verify on a message never requested.",
+            r"For every efficient adversary the chance of winning over all random choices must be **negligible**. At security level $k$ this means eventually below $1/k^a$ for every fixed positive integer $a$. Efficient algorithms may use randomness and their running time is bounded by a polynomial in $k$.",
+            r"Can we prove this by assuming ordinary BLS already protects fresh messages?"]),
+
+    dict(section="The security test", title="Simulate the exposed shares", pages="57–69, 84–91",
+         q=r"A simulator receives an ordinary BLS public key and can request ordinary signatures. It lacks the secret. How can it supply the corrupted members’ shares when their number is below the threshold?",
+         choices=[
+             (r"Give everyone the number zero.", r"Real shares can be zero, but they are not always zero. The adversary could tell the difference."),
+             (r"Draw independent uniform shares.", None),
+             (r"Use the public key as a share.", r"A public key is a group value. A share is a number used as an exponent.")],
+         a=[r"A **simulator** must reproduce what the adversary sees in the real game. For threshold $t$, any list of $t-1$ shares has the same chance for every fixed secret. Each list corresponds to exactly one equally likely polynomial through that secret.",
+            r"Draw $t-1$ shares for distinct nonzero labels, including the corrupted ones. If fewer members are corrupted, keep the extra values private. Together with the unknown secret at zero these choices fix one polynomial. Can the simulator answer for the other labels without knowing that polynomial?"]),
+
+    dict(section="The security test", title="Where is the missing point?", pages="64–69, 78–79, 91",
+         teach=r"The sharing polynomial $p$ hides the secret $s=p(0)$. For message $m$ and hash $H$, an ordinary BLS signer returns $H(m)^s$. Imagine the polynomial’s values appear only as exponents of $H(m)$.",
+         q=r"Which label does that ordinary signature represent?",
+         choices=[
+             (r"The reserved label 0", None),
+             (r"The first honest member", r"That member’s exponent would be the polynomial evaluated at their own nonzero label."),
+             (r"The last corrupted member", r"The ordinary signer uses the club secret. A corrupted member has an individual share.")],
+         a=[r"The ordinary signature gives $H(m)^{p(0)}$. The simulator also has $t-1$ sampled shares for threshold $t$. From each known share $s_i$ at label $i$ it can calculate $H(m)^{s_i}$.",
+            r"That makes **$t$ labelled powers** of the same hash. Earlier we used member labels to evaluate at zero. Now we have zero and other labels, and want to evaluate at an honest member’s label. The interpolation rule works in either direction."]),
+
+    dict(section="The security test", title="Answer for an honest member", pages="63–69, 78–79, 91",
+         q=r"For threshold two, let $p$ be the sharing line. For message $m$, write $h=H(m)$ for its hash. The simulator has an ordinary signature $U=h^{p(0)}$ and a sampled member’s contribution $V=h^{p(1)}$. How can it answer for label 2?",
+         a=[r"Each step along a line adds the same amount. Going from label 0 to 1 adds $p(1)-p(0)$. Add that once more to get",
+            r"$$p(2)=2p(1)-p(0).$$",
+            r"Squaring $V$ doubles its exponent. Dividing by $U$ subtracts the exponent at zero. So $V^2/U=h^{p(2)}$, exactly the required partial signature.",
+            r"For any threshold, let $D$ contain zero and the sampled labels. To answer at label $i$, use the Lagrange helpers for $D$. For each label $j$ in $D$, raise its group element to its helper’s value $\ell_j(i)$, then multiply the results. Reusing the same sampled shares keeps all replies consistent with one polynomial."]),
+
+    dict(section="The security test", title="Finish the BLS reduction", pages="78–91", oral=True,
+         q=r"Explain how security of ordinary BLS implies security of threshold BLS in this game. Why would the distributed adversary’s final answer also win the ordinary game?",
+         a=[r"A **reduction** uses a distributed forger to play the ordinary game. The forger fixes corrupted labels $C$ before setup and may request message $m$ at honest label $i$. Stars mark the final message and signature.",
+            dict(flow=[("BLS","Ordinary game"),("Simulator","No secret"),("Forger","Distributed")],
+                 steps=[(2,1,r"Set $C$"),(0,1,r"Public key"),(1,2,r"Key and shares in $C$"),(2,1,r"$m,i$"),(1,0,r"$m$"),(0,1,r"Full signature"),(1,1,r"Interpolate at $i$"),(1,2,r"Partial signature"),(2,1,r"$m^\ast,\sigma^\ast$"),(1,0,r"$m^\ast,\sigma^\ast$")]),
+            r"Sampled shares and interpolated replies have the real distribution. The simulator uses the same public key and requests ordinary signatures only on messages the forger queried. A fresh valid result is therefore fresh and valid in both games. One run plus efficient work preserves the win probability, which ordinary BLS security makes negligible."]),
+
+    dict(section="The security test", title="What does the theorem cover?", pages="89–96",
+         q=r"The threshold BLS theorem assumes static corruption and non-interactive signing. Which behavior fits its **semi-honest**, or honest-but-curious, model?",
+         choices=[
+             (r"Choosing new members to corrupt later", r"The set of corrupted members is fixed before setup. Changing that set requires an adaptive corruption model."),
+             (r"Sending deliberately malformed replies", r"Departing from the protocol belongs to the malicious model."),
+             (r"Following the protocol while studying replies", None)],
+         a=[r"**Semi-honest** members follow the protocol while the adversary studies everything available to them. **Malicious** members may deviate. The theorem only covers members who follow the protocol.",
+            r"The game also asks for a fresh message. **Strong unforgeability** would count a new valid message-signature pair even on an earlier message. That is a different claim. A further change comes with signing protocols where members have to talk to each other."]),
+
+    dict(section="Threshold Schnorr", title="A fresh number per signature", pages="97–99",
+         teach=r"Schnorr uses secret $s$, generator $g$ and a fresh secret **nonce** $k$. Hash commitment $R=g^k$ with message $m$ to get challenge $e=H(R,m)$. Respond with $z=k+es$.",
+         q=r"With $k=2$, $e=2$, $s=3$, what is $z$ modulo 7?",
+         choices=[
+             (r"1", None),
+             (r"0", r"Multiplying the challenge by the nonce would give 7 before reduction. In this lecture the challenge multiplies the signing secret."),
+             (r"3", r"Three is the secret. The response includes both a fresh nonce and a multiple of that secret.")],
+         a=[r"The response is $2+2\cdot3=8$, leaving 1 modulo 7. The signature is $(R,z)$. Here $H$ returns a number for exponent arithmetic. In BLS the hash produced a group element.",
+            r"With prime group order $q$, choose the secret and each fresh nonce uniformly from the nonzero remainders modulo $q$. Model the hash as a random oracle into those same numbers. Lecture 10 allows zero for the secret, nonce and challenge. Lecture 13 excludes zero for these three, but the response can still be zero.",
+            r"The verifier recomputes $e$ and uses public key element $Y=g^s$ to check",
+            r"$$g^z=R\,Y^e.$$",
+            r"This holds because $g^{k+es}=g^k(g^s)^e$. How can several members agree on one commitment?"]),
+
+    dict(section="Threshold Schnorr", title="One challenge for everyone", pages="99–104",
+         q=r"Alice and Ben share a Schnorr signing key. Each response must use the same challenge, obtained by hashing a commitment and the contract. What should the members agree on before calculating responses?",
+         choices=[
+             (r"A separate commitment for each member", r"Different commitments can give different challenges. We need one common factor when combining responses."),
+             (r"One public commitment to a shared nonce", None),
+             (r"The full secret nonce, sent to everyone", r"The complete nonce must stay private even after signing. The members only need shares and its public commitment.")],
+         a=[r"Everyone must hash the same commitment with the same message. The commitment is public, but knowledge of the complete nonce alongside a signature would compromise the long-term key.",
+            r"At setup we assumed a trusted dealer. Relying on one member to draw the whole nonce for every signature would put that member in a new position of trust. We need a way to generate a fresh shared number **during** signing."]),
+
+    dict(section="Threshold Schnorr", title="What does DKG produce?", pages="100–105",
+         teach=r"In **distributed key generation** (DKG), members interact to create a fresh secret nonce $k$. Each signer $i$ gets a private Shamir share $k_i$ and everyone gets commitment $R=g^k$ for public generator $g$.",
+         q=r"Which value should no single member receive?",
+         choices=[
+             (r"Their own share $k_i$", r"This is the local input that member needs to form a response."),
+             (r"The commitment $R$", r"All signers need that public value to compute the same challenge."),
+             (r"The entire nonce $k$", None)],
+         a=[r"For a threshold above one, nobody needs the entire nonce. The signing members run DKG to obtain compatible nonce shares and one public commitment. The lecture specifies these outputs and leaves the internal rounds of DKG unspecified.",
+            r"For an arithmetic check, imagine the hidden nonce is 2 and its sharing rule is $2+2X$ modulo 7 at label $X$. Alice at label 1 gets 4 and Ben at label 2 gets 6. These are fresh nonce shares. Each member also keeps a separate long-term key share."]),
+
+    dict(section="Threshold Schnorr", title="Combine the responses", pages="99–105", oral=True,
+         hint=r"Apply each member’s weight to the whole response. Which number is identical for all members and can come outside the sum?",
+         q=r"Member $i$ holds nonce share $k_i$ and signing share $s_i$. Everyone uses the same challenge $e$. Why does combining the responses $z_i=k_i+es_i$ with Lagrange weights give an ordinary Schnorr response?",
+         a=[r"The slides write the response as $s_i$. Here $s_i$ means a key share and $z_i$ means a response. Each member sends the common commitment with their response.",
+            r"Let $S$ contain enough participating labels. For each label $i$ in $S$, write $w_i$ for its Lagrange weight. The combiner multiplies each response by its weight and adds them to get $z$. The sums run over these labels.",
+            r"$$z=\sum_i w_i(k_i+es_i)$$",
+            r"$$=\sum_i w_i k_i+e\sum_i w_i s_i.$$",
+            r"The common challenge comes outside the second sum. With the same weights, interpolation gives the nonce $k$ and signing secret $s$ in the two sums. Thus $z=k+es$ modulo the group order.",
+            r"Try challenge 2 modulo 7. Nonce shares 4 and 6 with key shares 4 and 5 give responses $4+2\cdot4=12$ and $6+2\cdot5=16$, leaving 5 and 2. Weights 2 and 6 yield $2\cdot5+6\cdot2=22$, leaving 1 as in ordinary signing."]),
+
+    dict(section="Threshold Schnorr", title="What changes in the proof?", pages="78–79, 90–105", oral=True,
+         q=r"Compare threshold BLS and threshold Schnorr. What does the verifier receive in each? Why can’t we cite the lecture’s BLS security proof for the Schnorr construction?",
+         a=[r"In **threshold BLS**, each member independently raises the message hash to their share. The combiner multiplies weighted partial signatures. The verifier receives one ordinary BLS signature. The proof covers static, semi-honest corruption and individual requests for partial signatures.",
+            r"In **threshold Schnorr**, members first interact to share a fresh nonce and agree on its commitment. The combiner adds weighted responses. The verifier receives the common commitment and one ordinary response.",
+            r"That calculation proves correctness. A security game must also describe the interaction, including any rounds prepared in advance. If signing starts but stops before the last reply, does that message still count as fresh? The answer depends on the game. The lecture gives no security proof for this interactive construction."]),
+]

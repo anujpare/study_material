@@ -16,8 +16,8 @@ const server = http.createServer((req,res)=>{
     res.end(data);
   } catch { res.writeHead(404);res.end(); }
 });
-const counts=[34,38,40,37,37,40,40,40,40];
-const tools = counts.map(()=>2);
+const counts=[34,38,40,37,37,40,40,40,40,40,40,40,40];
+const tools = [2,2,2,2,2,3,3,3,3,3,3,3,3];
 const errors=[];
 async function check(browser) {
   const origin='http://127.0.0.1:'+server.address().port;
