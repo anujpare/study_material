@@ -8,7 +8,7 @@ import subprocess
 RENDER = Path(__file__).resolve().parents[1]/'render-cs279-math.cjs'
 FORMULA = re.compile(r'(\${1,2})([^$]+?)\1([,.?!:;)]+)?')
 
-def typeset(body):
+def typeset(body, *, selectable=False):
     expressions = sorted({html.unescape(m[2]) for m in FORMULA.finditer(body)})
     proc = subprocess.run(['node',str(RENDER)],input=json.dumps(expressions),text=True,capture_output=True)
     if proc.returncode:
@@ -26,7 +26,9 @@ def typeset(body):
     def insert(m):
         cls,tag = ('mi','span') if m[1]=='$' else ('math','div')
         tex = html.unescape(m[2])
-        result = f'<{tag} class="{cls}" role="math" aria-label="{html.escape(tex)}">{rendered[tex]}</{tag}>'
+        # MathJax draws glyphs as paths. Supply text when a learner copies a passage.
+        copy = f'<span aria-hidden="true" class="sr-only">{html.escape(tex)}</span>' if selectable else ''
+        result = f'<{tag} class="{cls}" role="math" aria-label="{html.escape(tex)}">{copy}{rendered[tex]}</{tag}>'
         return f'<span class="unit">{result}{m[3]}</span>' if m[3] else result
     defs = ''.join(path.replace('<path ',f'<path id="{key}" ') for path,key in glyphs.items())
     cache = f'<svg class="glyphs" width="0" height="0" aria-hidden="true"><defs>{defs}</defs></svg>'

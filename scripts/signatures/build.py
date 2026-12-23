@@ -149,7 +149,7 @@ def build(n,cards):
 {navigation(n,cards)}
 <main class="reader" data-compact-reader data-deck-id="ds-lecture-{n}" data-lecture="{n}" data-deck-label="Digital Signatures · L{n}">
 <noscript><p class="no-js-note"><a href="../">Lectures</a> · Read in order and expand each answer to check yourself. Turn on JavaScript for scoring, card navigation and diagrams you can change.</p></noscript>
-{typeset(body)}</main></body></html>'''
+{typeset(body, selectable=n in (1, 2, 3))}</main></body></html>'''
     path = OUT/f'lecture-{n}'/'index.html'
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(markup)

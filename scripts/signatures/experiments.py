@@ -9,16 +9,29 @@ def experiment(name, question, labels, states, start=0):
 <div class="lab-controls" role="group" aria-label="{escape(name)}">{buttons}</div>
 <div class="states" aria-live="polite" aria-atomic="true">{panels}</div></figure>'''
 
+def signed_data():
+    def state(name, bits, explanation):
+        return (f'<table class="matrix"><thead><tr><th>Copy</th><th>Name</th><th>Bits</th></tr></thead>'
+                f'<tbody><tr><th>Alice</th><td>update.bin</td><td>1010</td></tr>'
+                f'<tr><th>Bob</th><td>{name}</td><td class="{"seen" if bits=="1010" else "sent"}">{bits}</td></tr>'
+                f'</tbody></table><p>{explanation}</p>')
+    return experiment("What the signature covers",
+        "Suppose the file holds just four bits. Bob keeps Alice’s signature. Which change affects the message?",
+        ["Rename file","Edit one bit"],[
+        state("new.bin","1010","Bob checks the same four bits Alice signed, so the signature still verifies."),
+        state("update.bin","1011","Alice signed 1010. Bob now checks 1011. The last bit changed even though the name stayed the same.")])
+
+
 def freshness():
     def attempt(m,valid):
         fresh = m != "7"
         checks = ''.join(f'<span class="{"yes" if flag else "no"}">{"✓" if flag else "×"} {test}</span>'
                          for flag,test in [(valid,"Valid signature"),(fresh,"New message")])
-        why = ("The challenger already signed 7. Sending the same pair again is a replay." if not fresh else
-               "The message is new, but a rejected signature earns no win." if not valid else
-               "The verifier accepts a signature for 8, which the challenger never signed. Both conditions hold.")
+        why = ("Eve requested update 7, so the message is not fresh." if not fresh else
+               "Update 8 is fresh, but the signature fails verification." if not valid else
+               "The signature verifies and Eve never requested update 8.")
         return f'<div class="checks">{checks}</div><p><strong>{"Win" if valid and fresh else "No win"}.</strong> {why}</p>'
-    return experiment("Forgery game", "Only update 7 was signed. Which submission wins?",
+    return experiment("Forgery game", "Eve requested a signature on update 7 only. Which submission wins?",
                       ["7 · valid", "8 · invalid", "8 · valid"],[attempt("7",True),attempt("8",False),attempt("8",True)])
 
 def lamport():
@@ -32,21 +45,21 @@ def lamport():
             s += '</tr>'
         diff = [str(i) for i,(l,r) in enumerate(zip("101",bits),1) if l != r]
         msg = ("This is the original signature. All three required secrets are already visible." if not diff else
-               ("You need a new secret in column "+diff[0]+"." if len(diff)==1 else "You need new secrets in columns "+", ".join(diff)+".")+
-               " The signature on 101 never revealed "+("it." if len(diff)==1 else "them."))
+               ("The new message selects a different entry in column "+diff[0]+"." if len(diff)==1 else "The new message selects different entries in columns "+", ".join(diff)+".")+
+               " The signature on 101 did not disclose "+("it." if len(diff)==1 else "them."))
         return s+'</tbody></table><p>'+msg+'</p>'
     options = ["101","111","001","010"]
-    return experiment("Lamport secrets", "Which secrets would the chosen message reveal? Look at the shaded cells.", options,[grid(b) for b in options])
+    return experiment("Lamport secrets", "Alice signed 101. Choose a message to highlight the secrets it would require.", options,[grid(b) for b in options])
 
 def dlog():
     def check(s):
         residue = (1+2*s)%5
         v = (3*pow(9,s,11))%11
         assert v == pow(3,residue,11)
-        reason = "The verifier gets 4, the required public value." if v == 4 else "The verifier needs 4. This candidate fails."
+        reason = "The verifier gets 4, the required public value." if v == 4 else "The result differs from the public target 4."
         return (rf'<div class="equation">$3^1\cdot9^{s}\bmod 11={v}$</div>'
                 rf'<p><strong>{"Accept" if v==4 else "Reject"}.</strong> {reason} The exponent of $3$ is $1+2\cdot{s}$, which leaves {residue} modulo $5$.</p>')
-    return experiment("DLog verification","The message is 1. Which signature makes the public check pass?",
+    return experiment("DLog verification","The message is 1. Which signature gives the public target 4?",
                       list('01234'),[check(s) for s in range(5)],4)
 
 def certificates():
@@ -90,34 +103,34 @@ def fdh():
 
 def signing_access():
     rows = [
-        ('No', 'No', 'Eve sees the public key. She can check guesses, but she gets no signatures from Alice.'),
-        ('Yes', 'No', 'Eve can ask for both planned files. She must send the whole list before seeing the public key or any signature.'),
-        ('Yes', 'Yes', 'Eve can still request both files. She can also wait for the public key and use it to pick a file, or wait for the first reply before choosing the second.'),
+        ('No', 'No', 'Eve sees the public key and can verify signatures herself. Alice does not sign any messages for her.'),
+        ('Yes', 'No', 'Eve submits the entire list of files before seeing the public key or any signatures.'),
+        ('Yes', 'Yes', 'Eve sees the public key before choosing the first file. She may use the first signature to decide which file to submit next.'),
     ]
     def compare(first,second,why):
-        return f'''<table class="matrix"><thead><tr><th>Fixed list</th><th>Choose after key</th></tr></thead>
+        return f'''<table class="matrix"><thead><tr><th>List in advance</th><th>After seeing the key</th></tr></thead>
 <tbody><tr><td class="{'sent' if first=='No' else 'seen'}">{first}</td>
 <td class="{'sent' if second=='No' else 'seen'}">{second}</td></tr></tbody></table><p>{why}</p>'''
-    return experiment("Signing access", "Keep the goal fixed. When can Eve request signatures?",
+    return experiment("Signing access", "When may Eve choose the messages she wants signed?",
                       ['NMA','naCMA','CMA'], [compare(*v) for v in rows])
 
 def digest_cases():
     def case(d):
-        note = ("No request used this digest. The signature on it wins the base game." if d=='10' else
+        note = ("The signer never signed this digest. A valid signature on it is a forgery against the base scheme." if d=='10' else
                 "The "+("first" if d=='01' else "second")+" file and the new file give the same digest. This pair wins the collision game.")
         return f'''<table class="matrix"><thead><tr><th>First</th><th>Second</th><th>New file</th></tr></thead>
 <tbody><tr><td class="{'seen' if d=='01' else ''}">01</td><td class="{'seen' if d=='11' else ''}">11</td>
 <td class="{'sent' if d=='10' else 'seen'}">{d}</td></tr></tbody></table><p>{note}</p>'''
     options = ['01','11','10']
-    return experiment("Digest comparison","A new file passes verification. Pick its digest and find any match.",
+    return experiment("Digest comparison","Suppose a signature verifies on a new file. Compare its digest with those of the two files Alice signed.",
                       options, [case(d) for d in options])
 
 def division():
     def trial(s):
         residue = (2*s)%5
-        note = {1:'This makes 1, so you found the inverse of 2. Multiply that inverse by the desired result, 3, to solve the question.',
-                3:'This makes 3, the value we wanted. You found the solution to the equation.'}.get(residue,
-                'This makes neither 1 nor 3. Try another multiplier.')
+        note = {1:'This is the inverse of 2 because the product leaves 1.',
+                3:'The product leaves 3, so this is the solution.'}.get(residue,
+                'The remainder is neither 1 nor 3.')
         return (rf'<div class="equation">$2\cdot{s}\bmod 5={residue}$</div>'
                 rf'<p>{note}</p>')
     return experiment("Division modulo five",r"Choose a multiplier $s$. Which one gives 1 and which one gives 3?",
@@ -617,7 +630,7 @@ def weighted_signatures():
 
 
 LABS = {
-    1: {"Reading both halves": signing_access, "Fresh or replayed?": freshness},
+    1: {"One changed instruction": signed_data, "Reading both halves": signing_access, "Fresh or replayed?": freshness},
     2: {"Which case applies?": digest_cases, "Signing 101": lamport},
     3: {"How to divide": division, "Sign a number": dlog},
     4: {"Two ways to forge": certificates, "The four-leaf path": merkle},

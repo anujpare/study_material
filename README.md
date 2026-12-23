@@ -4,7 +4,7 @@
 
 ## Digital Signatures
 
-[Choose a lecture](https://anujpare.github.io/study_material/digital-signatures/) or start with [Alice’s first signed update](https://anujpare.github.io/study_material/digital-signatures/lecture-1/#q1). The 13 decks contain 506 original practice cards, 43 diagrams you can step through and 39 interactive examples. Each lecture starts with the ideas needed for its first question. Worked answers introduce the notation and give the reason for each step.
+[Choose a lecture](https://anujpare.github.io/study_material/digital-signatures/) or start with [Alice’s first signed update](https://anujpare.github.io/study_material/digital-signatures/lecture-1/#q1). The 13 decks contain 506 original practice cards, 43 diagrams you can step through and 40 interactive examples. Each lecture starts with the ideas needed for its first question. Worked answers introduce the notation and give the reason for each step.
 
 | Lecture | Learn and check | Multiple choice | Spoken recall |
 | --- | ---: | ---: | ---: |

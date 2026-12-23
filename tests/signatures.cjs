@@ -17,7 +17,7 @@ const server = http.createServer((req,res)=>{
   } catch { res.writeHead(404);res.end(); }
 });
 const counts=[34,38,40,37,37,40,40,40,40,40,40,40,40];
-const tools = [2,2,2,2,2,3,3,3,3,4,5,4,4];
+const tools = [3,2,2,2,2,3,3,3,3,4,5,4,4];
 const errors=[];
 async function check(browser) {
   const origin='http://127.0.0.1:'+server.address().port;
@@ -41,6 +41,12 @@ async function check(browser) {
     await page.goto(url);
     const list=page.locator('article');
     assert.equal(await list.count(),total);
+    if (n <= 3) {
+      // SVG glyphs alone disappear from plain text when copying a solution.
+      assert(await page.locator('[role=math]').evaluateAll(nodes =>
+        nodes.length > 0 && nodes.every(el =>
+          el.querySelector(':scope > .sr-only')?.textContent === el.getAttribute('aria-label'))));
+    }
     assert.equal(await list.last().locator('.advance').evaluate(a=>a.href),home[n]||base);
     assert.equal(await page.locator('article.say .hint').count(),3);
     const hinted=page.locator('article.say:has(.hint)').first();
