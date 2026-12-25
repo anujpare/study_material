@@ -102,11 +102,12 @@ async function check(browser) {
     await page.keyboard.press('End');
     assert(page.url().endsWith('#q'+total));
     await page.keyboard.press('Home');
-    assert(page.url().endsWith('#q1'));
+    await page.waitForURL(/#q1$/);
     for (const [width,height] of [[320,568],[375,650],[375,812],[1280,900]]) {
       await page.setViewportSize({width,height});
       const stats=await page.evaluate(()=>{
         const issues=[];
+        const introductory=Number(document.querySelector('[data-lecture]').dataset.lecture)<=3;
         const all=(c,s)=>Array.from(c.querySelectorAll(s));
         let maxFront=0,maxPage=0;
         for (const c of all(document,'article')) {
@@ -119,6 +120,13 @@ async function check(browser) {
           check(!answer.open,'solution starts open');
           check(!c.innerText.includes('$'),'unrendered math');
           const choices=all(c,'.choice');
+          const initialHeights=choices.map(b=>b.offsetHeight);
+          const toggleHeight=answer.querySelector('summary').offsetHeight;
+          if(introductory) {
+            check(!c.querySelector('h1 strong'),'emphasis inside question');
+            check(!all(c,'.answer-content > p, .lab > strong').some(p=>p.textContent.trim().endsWith('?')),
+              'question left at the end of an explanation');
+          }
           function layout() {
             const h=document.documentElement.scrollHeight;
             maxPage=Math.max(maxPage,h);
@@ -149,6 +157,7 @@ async function check(browser) {
               window.CompactReader.go(c.id,{replace:true});
               const correct=b.dataset.key===c.querySelector('.result').dataset.correct;
               b.click();
+              if(introductory) check(choices.every((e,i)=>e.offsetHeight===initialHeights[i]),'choice height changed after selection');
               check(answer.open && b.classList.contains(correct?'right-answer':'miss'),'grade');
               check(c.querySelector('.result').textContent.endsWith(c.querySelector('.right-answer .letter').textContent),'answer letter');
               check(all(c,'.correction:not([hidden])').length===(correct?0:1),'feedback');
@@ -160,6 +169,16 @@ async function check(browser) {
           window.CompactReader.go(c.id,{replace:true});
           answer.open=true;
           layout();
+          if(introductory) {
+            check(answer.querySelector('summary').offsetHeight===toggleHeight,'answer control changed height');
+            const bodyStyle=getComputedStyle(c.querySelector('.answer-content > p'));
+            check(bodyStyle.fontSize===getComputedStyle(c.querySelector('h1')).fontSize,'answer changed text size');
+            check(bodyStyle.fontWeight==='400','bold answer paragraph');
+            // A word broken mid-letter can still pass a bounding-box check.
+            for(const cell of all(c,'.table-wrap td,.table-wrap th,.players>div')) {
+              check(getComputedStyle(cell).overflowWrap==='normal','mid-word wrapping enabled');
+            }
+          }
           for (const flow of all(c,'.sequence')) {
             const count=all(flow,'.exchange').length;
             flow.querySelector('.rehearse').click();

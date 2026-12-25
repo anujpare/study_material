@@ -97,11 +97,14 @@ def article(n,c,i,count):
     choices = c.get('choices')
     assert all(c.get(key) for key in ('title','q','pages','a','section'))
     assert not c.get('teach') or choices
+    assert not (c.get('teach') and c.get('setup'))
     assert not (choices and c.get('oral'))
     topic = esc(c['section'])
     kind = 'learn' if c.get('teach') else 'pick' if choices else 'say'
     label = dict(learn='Learn &amp; check',pick='Choose one',say='Oral exam' if c.get('oral') else 'Say it aloud')[kind]
-    teach = '<p class="intro">'+prose(c['teach'])+'</p>' if c.get('teach') else ''
+    # A scenario can precede a short question in any of the three practice modes.
+    intro = c.get('teach') or c.get('setup')
+    teach = f'<p class="intro">{prose(intro)}</p>' if intro else ''
     assert not c.get('hint') or not choices
     hint = (f'<details class="hint" name="support-{i}"><summary>Hint</summary><p>{prose(c["hint"])}</p></details>'
             if c.get('hint') else '')
@@ -120,6 +123,8 @@ def article(n,c,i,count):
     lab = LABS[n].get(c['title'])
     answer = ''.join(block(s) for s in c['a']) + (lab() if lab else '')
     action = 'Show explanation' if choices else 'Show model answer'
+    if n <= 3:
+        action = 'Show answer'
     onward = (f'<a href="#q{i+1}" class="advance">Next question →</a>' if i<count else
               f'<a href="../lecture-{n+1}/" class="advance">Lecture {n+1} →</a>' if n<len(DECKS) else '<a href="../" class="advance">All lectures →</a>')
     return f'''<article class="lesson-card {kind}" id="q{i}" data-number="{i}" data-title="{esc(c['title'])}" data-section="{topic}" aria-labelledby="question-{i}">
@@ -145,6 +150,10 @@ def build(n,cards):
     assert len({c['title'] for c in cards})==len(cards)
     body = '\n'.join(article(n,c,i,len(cards)) for i,c in enumerate(cards,1))
     head = header(f'Lecture {n} · {title}',description)
+    if n <= 3:
+        style = 'first-lectures.css'
+        version = hashlib.sha256((OUT/style).read_bytes()).hexdigest()[:10]
+        head += f'<link rel="stylesheet" href="../{style}?v={version}">'
     markup = f'''{head}<script defer src="../../compact-reader.js?v={VERSION}"></script></head><body>
 {navigation(n,cards)}
 <main class="reader" data-compact-reader data-deck-id="ds-lecture-{n}" data-lecture="{n}" data-deck-label="Digital Signatures · L{n}">

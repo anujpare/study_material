@@ -1,0 +1,50 @@
+/* Same reading order and type scale for the three introductory decks. */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
+.reader { --reading-line:1.425 }
+.lesson-body .intro, .lesson-card h1, .answer-content {
+  line-height:var(--reading-line);
+  letter-spacing:normal;
+}
+.lesson-body .intro { margin:0 0 10px }
+.lesson-card h1 { font-weight:600; text-wrap:balance; margin-bottom:13px }
+.answer-content { font-size:var(--text-standard); padding-top:12px }
+.lesson-body .answer-content p { margin:0 0 11px }
+.lesson-body .answer-content .result,
+.lesson-body .correction, .hint, .lab, .sequence, .chain, .table-wrap {
+  font-size:var(--text-box)
+}
+.lesson-body .answer-content .lab p { margin:8px 0 0 }
+.lesson-body strong { font-weight:600 }
+.lesson-body .lab > strong { font-weight:400; display:block }
+.lesson-body .lab .state strong { font-weight:600 }
+.lesson-body .result { font-weight:600 }
+.lesson-body .correction b { font-weight:600 }
+.lesson-body .intro, .choice { font-weight:400 }
+.lesson-body .choice { min-width:0 }
+.lesson-body .right-answer::after, .lesson-body .miss::after { content:none }
+.right-answer .letter, .miss .letter { position:relative }
+.right-answer .letter::after, .miss .letter::after {
+  position:absolute; bottom:-5px; right:-5px; content:"✓"; font-weight:700;
+  font-size:13px; width:17px; height:17px; border-radius:50%;
+  display:grid; place-items:center; background:white; color:var(--teal);
+  box-shadow:0 0 0 1px currentColor; line-height:1;
+}
+.miss .letter::after { content:"×"; color:var(--rust) }
+.lesson-card details.answer > summary, .lesson-card details.hint > summary {
+  border-radius:11px; min-height:46px; padding:10px 14px; font-weight:600;
+}
+.lesson-card details.answer > summary { background:var(--tint) }
+.lesson-card details.hint > summary { background:#f4f1fb }
+.lesson-card details[open] > summary { border-radius:11px 11px 0 0 }
+.lesson-body .hint p { margin:0; border-radius:0 0 11px 11px; border:0; padding:0 14px 12px; background:#f4f1fb }
+.lesson-body .answer-content { border-top:0 }
+.lesson-body .table-wrap :is(td,th) { padding:7px 5px; overflow-wrap:normal }
+.lesson-body .table-wrap td:has(> strong:only-child) { background:#d5e7ff; color:#113e83 }
+.lesson-body .table-wrap th { font-weight:600 }
+.lesson-body .math { margin:5px 0 10px; padding:2px 0 }
+@media (min-width:500px) { .reader { --reading-line:1.48 } }
+.lesson-card .players > div { overflow-wrap:normal }
+@media (max-width:350px) {
+  .lesson-body .table-wrap :is(td,th) { padding-inline:3px }
+  .reader { padding-inline:13px }
+}

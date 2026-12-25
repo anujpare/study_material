@@ -16,10 +16,10 @@ def signed_data():
                 f'<tr><th>Bob</th><td>{name}</td><td class="{"seen" if bits=="1010" else "sent"}">{bits}</td></tr>'
                 f'</tbody></table><p>{explanation}</p>')
     return experiment("What the signature covers",
-        "Suppose the file holds just four bits. Bob keeps Alice’s signature. Which change affects the message?",
+        "Compare the four signed bits with the bits Bob receives.",
         ["Rename file","Edit one bit"],[
         state("new.bin","1010","Bob checks the same four bits Alice signed, so the signature still verifies."),
-        state("update.bin","1011","Alice signed 1010. Bob now checks 1011. The last bit changed even though the name stayed the same.")])
+        state("update.bin","1011","The last bit changed from 0 to 1. Bob now checks a different message, so the original signature should fail.")])
 
 
 def freshness():
@@ -31,7 +31,7 @@ def freshness():
                "Update 8 is fresh, but the signature fails verification." if not valid else
                "The signature verifies and Eve never requested update 8.")
         return f'<div class="checks">{checks}</div><p><strong>{"Win" if valid and fresh else "No win"}.</strong> {why}</p>'
-    return experiment("Forgery game", "Eve requested a signature on update 7 only. Which submission wins?",
+    return experiment("Forgery game", "Compare the two checks for each submission.",
                       ["7 · valid", "8 · invalid", "8 · valid"],[attempt("7",True),attempt("8",False),attempt("8",True)])
 
 def lamport():
@@ -44,7 +44,7 @@ def lamport():
                 s += f'<td{attr}>$x_{{{i},{b}}}$</td>'
             s += '</tr>'
         diff = [str(i) for i,(l,r) in enumerate(zip("101",bits),1) if l != r]
-        msg = ("This is the original signature. All three required secrets are already visible." if not diff else
+        msg = ("The highlighted cells are the three secrets Alice sent for 101." if not diff else
                ("The new message selects a different entry in column "+diff[0]+"." if len(diff)==1 else "The new message selects different entries in columns "+", ".join(diff)+".")+
                " The signature on 101 did not disclose "+("it." if len(diff)==1 else "them."))
         return s+'</tbody></table><p>'+msg+'</p>'
@@ -59,7 +59,7 @@ def dlog():
         reason = "The verifier gets 4, the required public value." if v == 4 else "The result differs from the public target 4."
         return (rf'<div class="equation">$3^1\cdot9^{s}\bmod 11={v}$</div>'
                 rf'<p><strong>{"Accept" if v==4 else "Reject"}.</strong> {reason} The exponent of $3$ is $1+2\cdot{s}$, which leaves {residue} modulo $5$.</p>')
-    return experiment("DLog verification","The message is 1. Which signature gives the public target 4?",
+    return experiment("DLog verification","Keep the message at 1 and change the signature.",
                       list('01234'),[check(s) for s in range(5)],4)
 
 def certificates():
@@ -105,13 +105,13 @@ def signing_access():
     rows = [
         ('No', 'No', 'Eve sees the public key and can verify signatures herself. Alice does not sign any messages for her.'),
         ('Yes', 'No', 'Eve submits the entire list of files before seeing the public key or any signatures.'),
-        ('Yes', 'Yes', 'Eve sees the public key before choosing the first file. She may use the first signature to decide which file to submit next.'),
+        ('Yes', 'Yes', 'Eve may plan a list and follow it after seeing the key. She can also use the key and earlier replies to change her choices.'),
     ]
     def compare(first,second,why):
-        return f'''<table class="matrix"><thead><tr><th>List in advance</th><th>After seeing the key</th></tr></thead>
+        return f'''<table class="matrix"><thead><tr><th>Can plan a list</th><th>Can use the key to choose</th></tr></thead>
 <tbody><tr><td class="{'sent' if first=='No' else 'seen'}">{first}</td>
 <td class="{'sent' if second=='No' else 'seen'}">{second}</td></tr></tbody></table><p>{why}</p>'''
-    return experiment("Signing access", "When may Eve choose the messages she wants signed?",
+    return experiment("Signing access", "Compare when Eve can choose her requests.",
                       ['NMA','naCMA','CMA'], [compare(*v) for v in rows])
 
 def digest_cases():
@@ -122,7 +122,7 @@ def digest_cases():
 <tbody><tr><td class="{'seen' if d=='01' else ''}">01</td><td class="{'seen' if d=='11' else ''}">11</td>
 <td class="{'sent' if d=='10' else 'seen'}">{d}</td></tr></tbody></table><p>{note}</p>'''
     options = ['01','11','10']
-    return experiment("Digest comparison","Suppose a signature verifies on a new file. Compare its digest with those of the two files Alice signed.",
+    return experiment("Digest comparison","Change the new file’s digest to see which case applies.",
                       options, [case(d) for d in options])
 
 def division():
@@ -130,10 +130,10 @@ def division():
         residue = (2*s)%5
         note = {1:'This is the inverse of 2 because the product leaves 1.',
                 3:'The product leaves 3, so this is the solution.'}.get(residue,
-                'The remainder is neither 1 nor 3.')
+                'This value neither undoes multiplication by 2 nor solves the equation.')
         return (rf'<div class="equation">$2\cdot{s}\bmod 5={residue}$</div>'
                 rf'<p>{note}</p>')
-    return experiment("Division modulo five",r"Choose a multiplier $s$. Which one gives 1 and which one gives 3?",
+    return experiment("Division modulo five",r"Compare the remainders for different choices of $s$.",
                       list('01234'),[trial(s) for s in range(5)],3)
 
 def guessing_cost():
